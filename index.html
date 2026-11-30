@@ -1005,6 +1005,109 @@
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://toise.dev/#org",
+            "name": "Toise",
+            "url": "https://toise.dev/",
+            "logo": "https://toise.dev/logo-full.svg",
+            "sameAs": ["https://github.com/toise-dev/toise"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://toise.dev/#website",
+            "name": "Toise",
+            "url": "https://toise.dev/",
+            "inLanguage": "en",
+            "publisher": {"@id": "https://toise.dev/#org"}
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://toise.dev/#software",
+            "name": "Toise",
+            "description": "Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant. Open source, Apache 2.0.",
+            "url": "https://toise.dev/",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Infrastructure observability",
+            "operatingSystem": "Linux, macOS",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "sameAs": ["https://github.com/toise-dev/toise"],
+            "downloadUrl": "https://github.com/toise-dev/toise/releases",
+            "softwareHelp": {
+              "@type": "CreativeWork",
+              "url": "https://toise.dev/docs/latest/"
+            },
+            "keywords": "OpenTelemetry, infrastructure inventory, topology, CMDB alternative, MCP server, GraphQL, event sourcing, bi-temporal graph",
+            "publisher": {"@id": "https://toise.dev/#org"},
+            "image": "https://toise.dev/assets/og-image.png?v=2"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://toise.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Toise ready for production?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Toise is pre-1.0, so the data model and APIs can still change between releases — but it is well past a prototype: bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, operational endpoints, release binaries and a Docker image all ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments. Follow the roadmap to track the path to 1.0."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Toise collect data from my devices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Toise ingests OpenTelemetry entity events from any OTLP producer; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is this different from a CMDB?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is MCP?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Toise tied to a particular agent or vendor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Any OpenTelemetry producer works. senhub-agent is one example among others — Toise speaks the standard, not a proprietary protocol."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does it fit in the observability stack?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>

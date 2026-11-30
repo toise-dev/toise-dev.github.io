@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://toise.dev/sitemap.xml
+Sitemap: https://toise.dev/docs/latest/sitemap.xml

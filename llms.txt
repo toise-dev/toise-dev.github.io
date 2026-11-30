@@ -1,0 +1,27 @@
+# Toise
+
+> Toise maintains a live, queryable graph of your infrastructure: what exists, how it connects, and how that changed over time. It is OpenTelemetry-native, event-sourced and bi-temporal, and it ships a native MCP server so an AI assistant can query it directly. Open source, Apache 2.0.
+
+Toise ingests OpenTelemetry entity events (OTLP) from any producer, appends every observation to a durable event log, and projects that log into an in-memory graph of entities and typed relationships. The same graph is read through a GraphQL API and a Model Context Protocol (MCP) server over HTTP and stdio. Toise runs no collectors and speaks no device protocols itself: emitting entity events is the producers' job.
+
+It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Toise is pre-1.0: the data model and APIs can still change between releases.
+
+## Documentation
+
+- [Overview](https://toise.dev/docs/latest/overview/): what Toise is and how the pieces fit
+- [Installation](https://toise.dev/docs/latest/installation/): release binaries, Docker image, first run
+- [Data model](https://toise.dev/docs/latest/data-model/): entities, relationships, identity and history
+- [Ingesting data (OTLP)](https://toise.dev/docs/latest/ingestion/): the entity events Toise accepts
+- [Querying](https://toise.dev/docs/latest/querying/): GraphQL, MCP and the debug UI
+- [Write a producer](https://toise.dev/docs/latest/write-a-producer/): emit entity events from your own code
+- [Producer directory](https://toise.dev/docs/latest/producers/): producers known to work with Toise
+- [Configuration](https://toise.dev/docs/latest/configuration/): server settings, auth and TLS
+- [Troubleshooting](https://toise.dev/docs/latest/troubleshooting/)
+- [API stability](https://toise.dev/docs/latest/api-stability/): what may change before 1.0
+
+## Project
+
+- [Source code](https://github.com/toise-dev/toise): Go, Apache 2.0
+- [Releases](https://github.com/toise-dev/toise/releases): Linux and macOS binaries
+- [Roadmap](https://github.com/toise-dev/toise/blob/main/docs/roadmap.md)
+- [Blog](https://toise.dev/blog/): release announcements ([Atom feed](https://toise.dev/blog/feed.xml))
