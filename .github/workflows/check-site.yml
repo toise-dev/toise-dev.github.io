@@ -20,10 +20,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Unit tests
-        run: python3 -m unittest scripts/test_check_site.py
+        run: python3 -m unittest scripts/test_check_site.py scripts/test_build_blog_index.py
       - name: Check pages, posts, index and sitemap
         run: python3 scripts/check-site.py
       - name: Blog index and sitemap are up to date
         run: |
           python3 scripts/build-blog-index.py
-          git diff --exit-code -- blog/index.html sitemap.xml
+          git diff --exit-code -- blog/ sitemap.xml
+          test -z "$(git status --porcelain -- blog/ sitemap.xml)"
