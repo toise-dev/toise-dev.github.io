@@ -92,9 +92,15 @@ def apply_posts_list(s, posts):
     return LIST_RE.sub(lambda m: m.group(1) + render(posts) + m.group(3), s, count=1)
 
 
+def require_head_end(s, where):
+    if not HEAD_END_RE.search(s):
+        sys.exit(f"{where}: no </head> to insert generated tags before")
+
+
 def ensure_alternate_link(s):
     if ATOM_LINK in s:
         return s
+    require_head_end(s, INDEX)
     return HEAD_END_RE.sub(lambda m: ATOM_LINK + "\n" + m.group(0), s, count=1)
 
 
@@ -145,6 +151,7 @@ def apply_seo(s, post):
     block = seo_block(post)
     if SEO_BLOCK_RE.search(s):
         return SEO_BLOCK_RE.sub(lambda m: block, s, count=1)
+    require_head_end(s, post["path"])
     return HEAD_END_RE.sub(lambda m: block + "\n" + m.group(0), s, count=1)
 
 
@@ -212,19 +219,17 @@ def main():
         key=lambda p: p["key"],
         reverse=True,
     )
+    out = {}
     for p in posts:
-        s = open(p["path"], encoding="utf-8").read()
-        open(p["path"], "w", encoding="utf-8").write(apply_seo(s, p))
+        out[p["path"]] = apply_seo(open(p["path"], encoding="utf-8").read(), p)
     s = open(INDEX, encoding="utf-8").read()
-    s = apply_posts_list(s, posts)
-    s = ensure_alternate_link(s)
-    open(INDEX, "w", encoding="utf-8").write(s)
+    out[INDEX] = ensure_alternate_link(apply_posts_list(s, posts))
     s = open(SITEMAP, encoding="utf-8").read()
-    s, added = update_sitemap_text(s, posts, date.today().isoformat())
-    open(SITEMAP, "w", encoding="utf-8").write(s)
-    open(FEED, "w", encoding="utf-8").write(build_feed(posts))
+    out[SITEMAP], added = update_sitemap_text(s, posts, date.today().isoformat())
+    out[FEED] = build_feed(posts)
+    for path, text in out.items():
+        open(path, "w", encoding="utf-8").write(text)
     print(f"{len(posts)} posts listed; sitemap additions: {', '.join(added) or 'none'}")
-
 
 if __name__ == "__main__":
     main()

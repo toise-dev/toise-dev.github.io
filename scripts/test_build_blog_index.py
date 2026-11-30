@@ -136,6 +136,11 @@ def extract_jsonld(s):
 
 
 class SeoTests(unittest.TestCase):
+    def test_missing_head_end_exits(self):
+        s = post_html("0.1.0", "hello", "2026-01-02", "d", "o").replace("</head>", "")
+        with self.assertRaises(SystemExit):
+            mod.apply_seo(s, make_post())
+
     def test_insert_then_idempotent(self):
         p = make_post()
         s = post_html("0.1.0", "hello", "2026-01-02", "A description", "An og summary")
