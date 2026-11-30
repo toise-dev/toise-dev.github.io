@@ -12,11 +12,15 @@ Served via GitHub Pages, deployed automatically on push to `main`.
    Keep the `<h1>` form "Announcing Toise X.Y.Z — title", the date in
    `<p class="meta">`, the `og:description`, and the Blog link in the header.
 2. Run `python3 scripts/build-blog-index.py` from the repository root. It
-   rebuilds the list in `blog/index.html` and adds the post to `sitemap.xml`.
+   rebuilds the list in `blog/index.html`, adds the post to `sitemap.xml`,
+   writes the Atom feed `blog/feed.xml`, and refreshes the generated block
+   between `seo:begin` and `seo:end` in each post (Open Graph image and
+   BlogPosting structured data). Never edit that block by hand.
 3. Run `python3 scripts/check-site.py`. It checks every page outside `docs/`
    for broken internal links, absolute self-links, missing title or viewport,
    and every post for its metadata and its presence in the index and sitemap.
-   Its tests run with `python3 -m unittest scripts/test_check_site.py`.
+   The tests run with
+   `python3 -m unittest scripts/test_check_site.py scripts/test_build_blog_index.py`.
 4. Open a pull request against `main`.
 
 The homepage Blog link points to `/blog/`, so it does not change per release.
