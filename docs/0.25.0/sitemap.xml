@@ -1,143 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://toise.dev/docs/0.25.0/</loc>
+         <loc>https://toise.dev/docs/latest/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/api-stability/</loc>
+         <loc>https://toise.dev/docs/latest/api-stability/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/configuration/</loc>
+         <loc>https://toise.dev/docs/latest/configuration/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/data-model/</loc>
+         <loc>https://toise.dev/docs/latest/data-model/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/ingestion/</loc>
+         <loc>https://toise.dev/docs/latest/ingestion/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/installation/</loc>
+         <loc>https://toise.dev/docs/latest/installation/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/overview/</loc>
+         <loc>https://toise.dev/docs/latest/overview/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/producers/</loc>
+         <loc>https://toise.dev/docs/latest/producers/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/troubleshooting/</loc>
+         <loc>https://toise.dev/docs/latest/troubleshooting/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/write-a-producer/</loc>
+         <loc>https://toise.dev/docs/latest/write-a-producer/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/operations/backups/</loc>
+         <loc>https://toise.dev/docs/latest/operations/backups/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/operations/performance/</loc>
+         <loc>https://toise.dev/docs/latest/operations/performance/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/operations/saas/</loc>
+         <loc>https://toise.dev/docs/latest/operations/saas/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/operations/storage-sizing/</loc>
+         <loc>https://toise.dev/docs/latest/operations/storage-sizing/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/querying/</loc>
+         <loc>https://toise.dev/docs/latest/querying/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/querying/debug-ui/</loc>
+         <loc>https://toise.dev/docs/latest/querying/debug-ui/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/querying/graphql/</loc>
+         <loc>https://toise.dev/docs/latest/querying/graphql/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/querying/mcp/</loc>
+         <loc>https://toise.dev/docs/latest/querying/mcp/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.10.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.10.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.11.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.11.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.12.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.12.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.13.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.13.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.14.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.14.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.15.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.15.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.16.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.16.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.17.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.17.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.2.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.2.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.3.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.3.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.4.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.4.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.5.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.5.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.6.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.6.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.7.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.7.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.8.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.8.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
     <url>
-         <loc>https://toise.dev/docs/0.25.0/whats-new/0.9.0/</loc>
+         <loc>https://toise.dev/docs/latest/whats-new/0.9.0/</loc>
          <lastmod>2026-11-13</lastmod>
     </url>
 </urlset>
