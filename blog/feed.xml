@@ -31,7 +31,7 @@
     <link href="https://toise.dev/blog/v0.24.0/" />
     <published>2026-11-09T00:00:00Z</published>
     <updated>2026-11-09T00:00:00Z</updated>
-    <summary>The portal gains a Cartography page, reading a page no longer copies and sorts the whole fleet, and the 0.24 patches harden pagination.</summary>
+    <summary>A Cartography page for an authenticated web portal, reading a page no longer copies and sorts the whole fleet, and the 0.24 patches harden pagination.</summary>
   </entry>
   <entry>
     <title>Announcing Toise 0.23.0 — writes need a decision, metrics answer per token</title>
