@@ -6,7 +6,7 @@
     <title>Announcing Toise 0.23.0 — writes need a decision, metrics answer per token</title>
     <meta
       name="description"
-      content="Toise 0.23.0 refuses a write unless a decision allows it, authenticates /metrics and scopes it to the caller&#x27;s token, registers cloud.resource for Azure resources, and adds toise_start_time_seconds. Two upgrade notes for scrapes and production profiles."
+      content="Toise 0.23.0 requires a recorded decision for every write, authenticates /metrics and scopes it to the caller&#x27;s token, registers cloud.resource for Azure resources, and adds toise_start_time_seconds. Two upgrade notes for scrapes and production profiles."
     />
     <link rel="canonical" href="https://toise.dev/blog/v0.23.0/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -178,7 +178,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Announcing Toise 0.23.0 — writes need a decision, metrics answer per token",
-        "description": "Toise 0.23.0 refuses a write unless a decision allows it, authenticates /metrics and scopes it to the caller's token, registers cloud.resource for Azure resources, and adds toise_start_time_seconds. Two upgrade notes for scrapes and production profiles.",
+        "description": "Toise 0.23.0 requires a recorded decision for every write, authenticates /metrics and scopes it to the caller's token, registers cloud.resource for Azure resources, and adds toise_start_time_seconds. Two upgrade notes for scrapes and production profiles.",
         "datePublished": "2026-11-05",
         "url": "https://toise.dev/blog/v0.23.0/",
         "mainEntityOfPage": "https://toise.dev/blog/v0.23.0/",
@@ -226,7 +226,8 @@
 
         <p class="lead">
           This release closes two surfaces that answered more than they should.
-          A write is now refused unless a decision allows it, and
+          A write now needs a recorded
+          decision, and
           <code>/metrics</code> answers only what the caller's token may see.
           It also gives Azure resources an entity type and gives alert rules a
           clean way to ask how long Toise has been up.
@@ -248,8 +249,9 @@
 
         <h2>A write needs a decision</h2>
         <p>
-          Writing is now refused by default unless a decision explicitly allows
-          it, on every transport, and we recommend upgrading. The one write the
+          A write now needs a recorded decision, on every transport. Before, an
+          instance with no token accepted <code>annotate_entity</code> from anybody,
+          with no way to refuse it. We recommend upgrading. The one write the
           read surface exposes is <code>annotate_entity</code>, on MCP and on
           GraphQL. What decides is <code>allow_unauthenticated_writes</code>: on by
           default, so an instance on a trusted network keeps the one write its
