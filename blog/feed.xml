@@ -5,10 +5,42 @@
   <id>https://toise.dev/blog/</id>
   <link rel="alternate" href="https://toise.dev/blog/" />
   <link rel="self" href="https://toise.dev/blog/feed.xml" />
-  <updated>2026-10-17T00:00:00Z</updated>
+  <updated>2026-11-16T00:00:00Z</updated>
   <author>
     <name>Toise</name>
   </author>
+  <entry>
+    <title>Announcing Toise 0.26.0 — one refused producer no longer costs the others</title>
+    <id>https://toise.dev/blog/v0.26.0/</id>
+    <link href="https://toise.dev/blog/v0.26.0/" />
+    <published>2026-11-16T00:00:00Z</published>
+    <updated>2026-11-16T00:00:00Z</updated>
+    <summary>A refused producer no longer makes the others lose their data, the resurrection bound becomes configurable, and the tenant allowlist now covers the default tenant.</summary>
+  </entry>
+  <entry>
+    <title>Announcing Toise 0.25.0 — what changed just before the alert</title>
+    <id>https://toise.dev/blog/v0.25.0/</id>
+    <link href="https://toise.dev/blog/v0.25.0/" />
+    <published>2026-11-13T00:00:00Z</published>
+    <updated>2026-11-13T00:00:00Z</updated>
+    <summary>change_digest reads the minutes before an alert and folds them into groups a person can read. Toise also emits its own traces and names its exact build.</summary>
+  </entry>
+  <entry>
+    <title>Announcing Toise 0.24.0 — a Cartography page, and pages that no longer sort the fleet</title>
+    <id>https://toise.dev/blog/v0.24.0/</id>
+    <link href="https://toise.dev/blog/v0.24.0/" />
+    <published>2026-11-09T00:00:00Z</published>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <summary>The portal gains a Cartography page, reading a page no longer copies and sorts the whole fleet, and the 0.24 patches harden pagination.</summary>
+  </entry>
+  <entry>
+    <title>Announcing Toise 0.23.0 — writes need a decision, metrics answer per token</title>
+    <id>https://toise.dev/blog/v0.23.0/</id>
+    <link href="https://toise.dev/blog/v0.23.0/" />
+    <published>2026-11-05T00:00:00Z</published>
+    <updated>2026-11-05T00:00:00Z</updated>
+    <summary>Writes now need an explicit decision, /metrics answers only what the caller's token may see, and Azure resources get an entity type.</summary>
+  </entry>
   <entry>
     <title>Announcing Toise 0.22.0 — no more answers it would not give</title>
     <id>https://toise.dev/blog/v0.22.0/</id>
