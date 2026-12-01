@@ -1111,7 +1111,7 @@
                 "name": "Is Toise tied to a particular agent or vendor?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the data model). toise-probe ships with every release, and senhub-agent is one external producer."
+                  "text": "No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the data model); the accept_unknown_types option also accepts other types, still validated for shape and counted on /metrics. toise-probe ships with every release, and senhub-agent is one external producer."
                 }
               },
               {
@@ -1734,7 +1734,10 @@ query {
               <p>
                 No. Any producer that emits OpenTelemetry entity events over OTLP
                 works, for the entity and relation types in Toise's registry
-                (listed in the <a href="/docs/latest/data-model/">data model</a>).
+                (listed in the <a href="/docs/latest/data-model/">data model</a>);
+                the <code>accept_unknown_types</code> option also accepts other
+                types, still validated for shape and counted on
+                <code>/metrics</code>.
                 <code>toise-probe</code> ships with every release, and
                 <a href="https://agent.senhub.io">senhub-agent</a> is one external
                 producer.
