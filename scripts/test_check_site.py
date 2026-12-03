@@ -73,7 +73,7 @@ class CheckSiteTests(unittest.TestCase):
         )
         self.blog_index_with_posts(root, ["0.1.0"])
         self.write(root, "blog/v0.1.0/index.html", self.valid_post("0.1.0", "x"))
-        self.write(root, "docs/0.1.0/index.html", "<!doctype html><title>doc</title>")
+        self.write_docs_index(root)
         self.sitemap_with_posts(root, ["0.1.0"])
 
     def docs_page(self, canonical=None):
@@ -89,6 +89,14 @@ class CheckSiteTests(unittest.TestCase):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"{urls}\n</urlset>\n",
         )
+
+    def write_docs_index(self, root):
+        page = (
+            '<!doctype html><title>doc</title>'
+            '<link rel="canonical" href="https://toise.dev/docs/latest/">'
+        )
+        self.write(root, "docs/0.1.0/index.html", page)
+        self.write(root, "docs/latest/index.html", page)
 
     def make_latest_symlink(self, root, target):
         try:
@@ -133,7 +141,7 @@ class CheckSiteTests(unittest.TestCase):
                 "index.html",
                 self.minimal_page(body='<a href="/docs/0.1.0/deep/page/">x</a>'),
             )
-            self.write(root, "docs/0.1.0/index.html", "<!doctype html><title>doc</title>")
+            self.write_docs_index(root)
             self.assertEqual([], check_site.check(root))
 
             self.write(
