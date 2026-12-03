@@ -76,6 +76,26 @@ class CheckSiteTests(unittest.TestCase):
         self.write(root, "docs/0.1.0/index.html", "<!doctype html><title>doc</title>")
         self.sitemap_with_posts(root, ["0.1.0"])
 
+    def docs_page(self, canonical=None):
+        head = f'<link rel="canonical" href="{canonical}">' if canonical else ""
+        return self.minimal_page(head=head)
+
+    def docs_sitemap(self, root, version, locs):
+        urls = "".join(f"<url><loc>{loc}</loc></url>" for loc in locs)
+        self.write(
+            root,
+            f"docs/{version}/sitemap.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}\n</urlset>\n",
+        )
+
+    def make_latest_symlink(self, root, target):
+        try:
+            os.symlink(target, os.path.join(root, "docs", "latest"))
+        except OSError as exc:
+            self.skipTest(f"symlinks unavailable: {exc}")
+
     def test_clean_site_reports_nothing(self):
         with tempfile.TemporaryDirectory() as root:
             self.build_clean_site(root)
@@ -259,6 +279,135 @@ class CheckSiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             self.write(root, "docs/x/index.html", '<a href="/missing/">')
             self.write(root, ".cache/page.html", '<a href="/missing/">')
+            self.assertEqual([], check_site.check(root))
+
+    def test_clean_docs_tree_reports_nothing(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            for version in ("0.1.0", "0.2.0"):
+                self.write(
+                    root,
+                    f"docs/{version}/index.html",
+                    self.docs_page("https://toise.dev/docs/latest/index.html"),
+                )
+                self.write(
+                    root,
+                    f"docs/{version}/guide/index.html",
+                    self.docs_page("https://toise.dev/docs/latest/guide/"),
+                )
+                self.write(root, f"docs/{version}/404.html", self.minimal_page())
+                self.docs_sitemap(
+                    root,
+                    version,
+                    [
+                        "https://toise.dev/docs/latest/index.html",
+                        "https://toise.dev/docs/latest/guide/",
+                    ],
+                )
+            self.write(root, "docs/index.html", self.minimal_page())
+            self.write(root, "docs/versions.json", "{}")
+            self.make_latest_symlink(root, "0.2.0")
+            self.assertEqual([], check_site.check(root))
+
+    def test_self_canonical_docs_version_is_aggregated(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(
+                root,
+                "docs/0.1.0/index.html",
+                self.docs_page("https://toise.dev/docs/0.1.0/index.html"),
+            )
+            self.make_latest_symlink(root, "0.1.0")
+            self.assertEqual(
+                [
+                    "docs/0.1.0: 1 pages with a canonical outside docs/latest/ "
+                    "(first: docs/0.1.0/index.html, href https://toise.dev/docs/0.1.0/index.html)"
+                ],
+                check_site.check(root),
+            )
+
+    def test_docs_page_without_canonical_is_reported(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(root, "docs/0.1.0/index.html", self.docs_page())
+            self.make_latest_symlink(root, "0.1.0")
+            self.assertEqual(
+                [
+                    "docs/0.1.0: 1 pages with a canonical outside docs/latest/ "
+                    "(first: docs/0.1.0/index.html, href none)"
+                ],
+                check_site.check(root),
+            )
+
+    def test_missing_latest_is_reported(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(root, "docs/0.1.0/404.html", self.minimal_page())
+            self.assertEqual(
+                ["docs/latest: missing or not a directory"],
+                check_site.check(root),
+            )
+
+    def test_docs_canonical_missing_from_latest_is_reported(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(
+                root,
+                "docs/0.1.0/index.html",
+                self.docs_page("https://toise.dev/docs/latest/missing.html"),
+            )
+            self.make_latest_symlink(root, "0.1.0")
+            self.assertEqual(
+                [
+                    "docs/0.1.0: 1 pages whose canonical names a page missing from docs/latest/ "
+                    "(first: docs/0.1.0/index.html, href https://toise.dev/docs/latest/missing.html)"
+                ],
+                check_site.check(root),
+            )
+
+    def test_docs_sitemap_with_non_latest_loc_is_reported(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(
+                root,
+                "docs/0.1.0/index.html",
+                self.docs_page("https://toise.dev/docs/latest/index.html"),
+            )
+            self.docs_sitemap(root, "0.1.0", ["https://toise.dev/docs/0.1.0/"])
+            self.make_latest_symlink(root, "0.1.0")
+            self.assertEqual(
+                [
+                    "docs/0.1.0/sitemap.xml: 1 URLs outside docs/latest/ "
+                    "(first: https://toise.dev/docs/0.1.0/)"
+                ],
+                check_site.check(root),
+            )
+
+    def test_malformed_docs_sitemap_is_reported(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(
+                root,
+                "docs/0.1.0/index.html",
+                self.docs_page("https://toise.dev/docs/latest/index.html"),
+            )
+            self.write(root, "docs/0.1.0/sitemap.xml", "<urlset><url>")
+            self.make_latest_symlink(root, "0.1.0")
+            problems = check_site.check(root)
+            self.assertEqual(1, len(problems))
+            self.assertTrue(problems[0].startswith("docs/0.1.0/sitemap.xml: not well-formed"))
+
+    def test_latest_symlink_index_and_non_version_dirs_are_ignored(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, "index.html", self.minimal_page())
+            self.write(
+                root,
+                "docs/0.1.0/index.html",
+                self.docs_page("https://toise.dev/docs/latest/index.html"),
+            )
+            self.write(root, "docs/index.html", self.minimal_page())
+            self.write(root, "docs/assets/index.html", self.minimal_page())
+            self.make_latest_symlink(root, "0.1.0")
             self.assertEqual([], check_site.check(root))
 
 

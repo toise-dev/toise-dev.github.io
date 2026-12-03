@@ -1,7 +1,8 @@
 name: Check site
 
-# The docs tree under /docs is written by the Toise release workflow and is
-# skipped by the checker, so a docs deploy on main never fails this job.
+# The docs tree under /docs is written by the Toise release workflow. The
+# checker only verifies that every version points its canonical URLs and its
+# sitemap at docs/latest/, so a docs deploy that breaks this fails the job.
 on:
   pull_request:
     branches: [main]
