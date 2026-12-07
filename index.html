@@ -1861,6 +1861,139 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   .page-rest .pr-roadmap::after { transition: none; }
   .page-rest .pr-faq-grid details p { animation: none; }
 }
+  /* Inventory and exposure section */
+  .page-rest .pr-inv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .page-rest .pr-inv-chips {
+    list-style: none;
+    margin: 0 0 20px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .page-rest .pr-inv-chips li {
+    background: var(--c-card-light);
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--c-ink);
+    max-width: 100%;
+  }
+  .page-rest .pr-inv-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: var(--c-muted);
+    font-size: 0.9rem;
+    max-width: 60ch;
+    margin: 0;
+  }
+  .page-rest .pr-inv-note svg { flex: 0 0 auto; margin-top: 3px; }
+  .page-rest .pr-inv-figure { margin: 0; min-width: 0; }
+  .page-rest .pr-inv-card {
+    background: var(--c-night);
+    border: 1px solid var(--c-dark-border);
+    border-radius: 12px;
+    padding: 20px;
+    color-scheme: dark;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--c-light-text);
+    min-width: 0;
+  }
+  .page-rest .pr-inv-card-title {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--c-light-muted);
+    margin-bottom: 12px;
+  }
+  .page-rest .pr-inv-tablewrap { overflow-x: auto; min-width: 0; }
+  .page-rest .pr-inv-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+    color: var(--c-light-text);
+  }
+  .page-rest .pr-inv-table caption.pr-inv-comment {
+    caption-side: top;
+    text-align: left;
+    color: var(--c-light-muted);
+    font-size: 0.85rem;
+    padding-bottom: 10px;
+  }
+  .page-rest .pr-inv-table th,
+  .page-rest .pr-inv-table td {
+    text-align: left;
+    padding: 7px 12px 7px 10px;
+    border-left: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .page-rest .pr-inv-table th {
+    font-weight: 400;
+    color: var(--c-light-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .page-rest .pr-inv-table tr:not(:last-child) td { border-bottom: 1px solid var(--c-dark-border); }
+  .page-rest .pr-inv-tag {
+    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    border: 1px solid var(--c-dark-link);
+    color: var(--c-dark-link);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .page-rest .pr-inv-old td:first-child {
+    border-left-color: var(--c-dark-link);
+  }
+  .page-rest .pr-inv-old td:nth-child(3) { color: var(--c-dark-link); }
+  .page-rest .pr-inv-footer {
+    margin-top: 12px;
+    color: var(--c-light-muted);
+    font-size: 0.85rem;
+  }
+  .page-rest .pr-inv-caption {
+    margin-top: 12px;
+    color: var(--c-muted);
+    font-size: 0.85rem;
+    text-align: left;
+  }
+  /* Staggered reveal (only when JS adds the class; content visible without JS) */
+  .page-rest .pr-inv-anim .pr-inv-comment,
+  .page-rest .pr-inv-anim tbody tr,
+  .page-rest .pr-inv-anim .pr-inv-footer { opacity: 0; }
+  .page-rest .pr-inv-anim .pr-inv-comment.pr-inv-show,
+  .page-rest .pr-inv-anim tbody tr.pr-inv-show,
+  .page-rest .pr-inv-anim .pr-inv-footer.pr-inv-show {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+  .page-rest .pr-inv-anim .pr-inv-old:not(.pr-inv-old-lit) td:first-child { border-left-color: transparent; }
+  .page-rest .pr-inv-anim .pr-inv-old:not(.pr-inv-old-lit) td:nth-child(3) { color: inherit; }
+  .page-rest .pr-inv-anim .pr-inv-old:not(.pr-inv-old-lit) .pr-inv-tag { opacity: 0; }
+  .page-rest .pr-inv-tag { transition: opacity 400ms ease 200ms; }
+  .page-rest .pr-inv-anim .pr-inv-old.pr-inv-show {
+    transition: opacity 280ms ease, border-color 400ms ease 200ms, color 400ms ease 200ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page-rest .pr-inv-anim .pr-inv-comment,
+    .page-rest .pr-inv-anim tbody tr,
+    .page-rest .pr-inv-anim .pr-inv-footer { opacity: 1; transition: none; }
+  }
+  @media (max-width: 900px) {
+    .page-rest .pr-inv-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
     </style>
 
     <script type="application/ld+json">
@@ -2882,8 +3015,53 @@ if (prefersReducedMotion) {
     </div>
   </section>
 
-  <!-- 2. Why Toise -->
+  <!-- 1b. Inventory and exposure -->
+  <!-- Inventory and exposure -->
   <section class="section section-alt">
+    <div class="container">
+      <div class="pr-inv-grid">
+        <div class="pr-inv-copy pr-reveal">
+          <h2>Inventory and exposure: what runs where, in which version</h2>
+          <p class="lead-text">The same map answers the questions of an inventory or a security review. When a producer reports installed packages (deb, rpm and Windows installs are defined), each package is an entity on its host, with its name and its version. An upgrade is a change on that same entity, so its history shows when each version arrived. Operating system versions and listening ports are in the graph too.</p>
+          <ul class="pr-inv-chips">
+            <li>"Which hosts have openssl installed, and in which version?"</li>
+            <li>"How many packages are deployed, on how many hosts?"</li>
+            <li>"Since when has this version been on app-2?"</li>
+            <li>"Which hosts listen on port 5432, and since when?"</li>
+          </ul>
+          <p class="pr-inv-note">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2 4v4c0 3.5 2.5 5.8 6 6.5 3.5-.7 6-3 6-6.5V4L8 1.5Z" stroke="#6b6259" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 7v3.5" stroke="#6b6259" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5.4" r="0.9" fill="#6b6259"/></svg>
+            <span>Toise is not a vulnerability scanner: it holds no CVE database. Your agent compares the versions Toise returns with an advisory and names the hosts to patch.</span>
+          </p>
+        </div>
+        <figure class="pr-inv-figure pr-reveal">
+          <div class="pr-inv-card" id="pr-inv-card" role="group" aria-label="Illustration: an AI agent asks Toise which hosts have openssl, in which version">
+            <div class="pr-inv-card-title">Your AI agent asks Toise · MCP</div>
+            <div class="pr-inv-tablewrap">
+              <table class="pr-inv-table">
+                <caption class="pr-inv-comment"># which hosts have openssl, in which version?</caption>
+                <thead>
+                  <tr><th scope="col">host</th><th scope="col">package</th><th scope="col">version</th><th scope="col">since</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>web-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr><td>web-2</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr><td>app-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr class="pr-inv-old" id="pr-inv-old-row"><td>app-2</td><td>openssl</td><td>3.0.2 <span class="pr-inv-tag">older</span></td><td>2025-03-04</td></tr>
+                  <tr><td>db-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-14</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pr-inv-footer">5 hosts · 1 package · 2 versions</div>
+          </div>
+          <figcaption class="pr-inv-caption">Illustrative. The agent then checks 3.0.2 against the advisory.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Why Toise -->
+  <section class="section">
     <div class="container">
       <h2>Why Toise</h2>
       <p class="lead-text">Modern observability stacks have closed the visibility gap for applications, hosts, containers, and services. The living inventory of the underlying infrastructure — what exists, how it connects, and how it changes over time — remains a blind spot. Toise fills it: the missing inventory-and-topology brick of the open-source observability stack, designed so an AI assistant can answer an operator's questions about it directly.</p>
@@ -3494,6 +3672,62 @@ query {
   if (cta) makeSky(cta, true);
   var foot = doc.getElementById('pr-foot-sky');
   if (foot) makeSky(foot, false);
+})();
+</script>
+<script>
+(function () {
+  var card = document.getElementById('pr-inv-card');
+  if (!card) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; /* content stays visible */
+
+  var rows = card.querySelectorAll('tbody tr');
+  var comment = card.querySelector('.pr-inv-comment');
+  var footer = card.querySelector('.pr-inv-footer');
+  var oldRow = document.getElementById('pr-inv-old-row');
+  if (!rows.length || !comment || !footer) return;
+
+  card.classList.add('pr-inv-anim');
+  var done = false;
+  var ticking = false;
+
+  function animate() {
+    done = true;
+    comment.classList.add('pr-inv-show');
+    var i = 0;
+    function nextRow() {
+      if (i < rows.length) {
+        rows[i].classList.add('pr-inv-show');
+        i += 1;
+        window.setTimeout(nextRow, 120);
+      } else {
+        window.setTimeout(function () {
+          footer.classList.add('pr-inv-show');
+          if (oldRow) oldRow.classList.add('pr-inv-old-lit');
+        }, 200);
+      }
+    }
+    window.setTimeout(nextRow, 300);
+  }
+
+  function onScroll() {
+    if (ticking || done) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      if (done) return;
+      var rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80 && rect.bottom > 0) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        animate();
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 })();
 </script>
 <script>

@@ -6,6 +6,8 @@ Toise ingests OpenTelemetry entity events (OTLP) for the entity and relation typ
 
 A typical use: when an alert fires, an AI assistant calls the `change_digest` MCP tool to list what changed in the minutes before it (addresses moved, listeners gone, versions changed), grouped and unranked, then draws its own conclusion. Toise does not detect incidents or determine root cause: it gives the change evidence.
 
+The same graph serves inventory and security reviews: when a producer reports installed packages (deb, rpm and Windows installs), each package is a `host.software` entity on its host with its name and version, and its history shows when each version arrived. Toise holds no vulnerability database; an assistant compares the versions it returns with an advisory.
+
 It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Toise is pre-1.0: the data model and APIs can still change between releases.
 
 ## Documentation
