@@ -2,7 +2,7 @@
 
 > Toise maintains a live, queryable graph of your infrastructure: what exists, how it connects, and how that changed over time. It is OpenTelemetry-native, event-sourced and bi-temporal, and it ships a native MCP server so an AI assistant can query it directly. Open source, Apache 2.0.
 
-Toise ingests OpenTelemetry entity events (OTLP) for the entity and relation types in its registry, following the upstream entity data model, which is still at Development status. It appends every observation to a durable event log, and projects that log into an in-memory graph of entities and typed relationships. The same graph is read through a GraphQL API and a Model Context Protocol (MCP) server over HTTP and stdio. Toise runs no collectors and speaks no device protocols itself: emitting entity events is the producers' job.
+Toise ingests OpenTelemetry entity events (OTLP) for the entity and relation types in its registry, built on the upstream entity data model, which is still at Development status. It appends every observation to a durable event log, and projects that log into an in-memory graph of entities and typed relationships. The same graph is read through a GraphQL API and a Model Context Protocol (MCP) server over HTTP and stdio. Toise runs no collectors and speaks no device protocols itself: emitting entity events is the producers' job.
 
 A typical use: when an alert fires, an AI assistant calls the `change_digest` MCP tool to list what changed in the minutes before it (addresses moved, listeners gone, versions changed), grouped and unranked, then draws its own conclusion.
 

@@ -1567,7 +1567,7 @@ h1 {
   </nav>
 </header>
       <h1>What changed in your infrastructure, just before the alert.</h1>
-      <p class="lead">Toise keeps a living map of your hosts, services and networks from OpenTelemetry entity events. You, or your AI agent over MCP, can read it at any past instant.</p>
+      <p class="lead">Toise keeps a living map of your hosts, services and networks from OpenTelemetry entity events (a Development-status spec). You, or your AI agent over MCP, can read it at any past instant.</p>
       <div class="actions">
         <a href="#quickstart" class="btn btn-primary">Try it in two minutes</a>
         <a href="/docs/latest/" class="btn btn-secondary">Read the docs</a>
@@ -1581,7 +1581,7 @@ h1 {
           <div class="term-title">Same answer, for your AI agent · MCP</div>
         </div>
         <div class="term-body" id="term-out"></div>
-        <div class="term-foot">Simplified output of a real tool, change_digest.</div>
+        <div class="term-foot">Simplified output of a real tool, change_digest. Types: host is from OpenTelemetry semantic conventions; network.address, service.listener, bound_to and these attributes are as Toise models them.</div>
       </div>
     </div>
   </div>
@@ -1605,7 +1605,7 @@ h1 {
       </div>
     </div>
     <div class="svg-container">
-      <svg id="chain" viewBox="0 20 1200 520" role="img" aria-label="An order application at 14:05, when orders-api raised an alert. Going back fifteen minutes reveals three changes: four hosts patched between 13:52 and 13:58, PostgreSQL stopped on db-1 at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01 although db-2 was never promoted, so it stayed a read-only replica and refused the writes.">
+      <svg id="chain" viewBox="0 20 1200 520" role="img" aria-label="An order application at 14:05, when orders-api raised an alert. Going back fifteen minutes reveals three changes: four hosts with a new os.version between 13:52 and 13:58, the postgres listener on db-1 reported gone at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01. Toise lists these changes unranked; the agent, knowing db-2 is a replica, concludes that writes reached a read-only database.">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6259"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e5484d"/></marker><marker id="ar-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b8593d"/></marker></defs>
       <rect x="26" y="116" width="140" height="116" rx="12" fill="#f1e9dd"/>
       <rect x="186" y="116" width="272" height="116" rx="12" fill="#f1e9dd"/>
@@ -1655,7 +1655,7 @@ h1 {
       </g><circle id="e-app-2" cx="680" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
       <g id="h-db-1" class="hostcard"><rect class="card" x="782" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="782" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
       <text x="796" y="153" class="host">db-1</text>
-      <text id="l-db-1" x="796" y="171" class="mono gone fade-group" opacity="0" data-group="listener">postgres :5432</text><text id="r-db-1" x="796" y="186" class="mut hot fade-group" opacity="0" data-group="listener">stopped 14:00</text>
+      <text id="l-db-1" x="796" y="171" class="mono gone fade-group" opacity="0" data-group="listener">postgres :5432</text><text id="r-db-1" x="796" y="186" class="mut hot fade-group" opacity="0" data-group="listener">gone 14:00</text>
       <g id="chip-db-1" opacity="0" class="fade-group" data-group="hosts"><rect x="794" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="839" y="205" text-anchor="middle" class="chip">patched 13:58</text></g>
       </g><circle id="e-db-1" cx="840" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
       <g id="h-db-2" class="hostcard"><rect class="card" x="914" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="914" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
@@ -1946,15 +1946,15 @@ function ensureCard(panel) {
 
   const headline = document.createElement("div");
   headline.className = "cause-headline";
-  headline.textContent = "14:01 · 10.0.2.7 moved to db-2, a replica never promoted";
+  headline.textContent = "14:01 · 10.0.2.7 moved from db-1 to db-2";
 
   const chain = document.createElement("div");
   chain.className = "cause-chain";
   const steps = [
-    { text: "13:58 db-1 patched", type: "change" },
-    { text: "14:00 postgres stopped on db-1", type: "change" },
-    { text: "14:01 10.0.2.7 → db-2 (read-only)", type: "change" },
-    { text: "14:05 writes refused · HTTP 503", type: "symptom" }
+    { text: "13:58 db-1 os.version changed", type: "change" },
+    { text: "14:00 postgres listener gone on db-1", type: "change" },
+    { text: "14:01 10.0.2.7 → db-2", type: "change" },
+    { text: "14:05 alert: HTTP 503", type: "symptom" }
   ];
   steps.forEach((step, i) => {
     if (i > 0) {
@@ -1971,7 +1971,7 @@ function ensureCard(panel) {
 
   const footnote = document.createElement("div");
   footnote.className = "cause-footnote";
-  footnote.textContent = "Toise lists what changed; the agent draws the conclusion.";
+  footnote.textContent = "Toise lists what changed, at the times producers observed it; the agent adds what it knows from other sources and draws the conclusion.";
 
   card.appendChild(eyebrow);
   card.appendChild(headline);
@@ -2383,7 +2383,7 @@ if (prefersReducedMotion) {
 </script>
 <div class="page-rest">
   <!-- 1. Quickstart -->
-  <section class="section theme-dark">
+  <section class="section theme-dark" id="quickstart">
     <div class="container">
       <h2>Try it in two minutes</h2>
       <p>One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
@@ -2609,7 +2609,7 @@ query {
         <li><span class="lg lg-net"></span>interface / address</li>
       </ul>
       <p class="demo-caption">
-        Illustrative — colour is the entity type, each edge a typed relationship.
+        Illustrative — colour is the entity type, each edge one of Toise's relationship types.
         Hover a node to focus its neighbours; drag to explore.
       </p>
     </div>
@@ -2681,7 +2681,7 @@ query {
       <div class="roadmap" style="margin-top: 32px;">
         <div class="roadmap-item done">
           <h3>Foundations <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced graph store, an OpenTelemetry-aligned entity model, OTLP ingestion, real-time subscriptions, the GraphQL + MCP read surfaces, a debug UI, and a public demo scenario.</p>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced graph store, an entity model built on the OpenTelemetry entity data model, OTLP ingestion, real-time subscriptions, the GraphQL + MCP read surfaces, a debug UI, and a public demo scenario.</p>
         </div>
         <div class="roadmap-item done">
           <h3>Operational foundations & multi-tenancy <span class="status-pill done">done</span></h3>
