@@ -295,6 +295,8 @@ h1 {
   background: transparent;
 }
 .btn-replay:hover { background: rgba(0,0,0,0.05); }
+.btn-icon { width: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.btn-icon svg { display: block; }
 .btn-replay[aria-pressed="true"] { background: rgba(0,0,0,0.08); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2036,8 +2038,8 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
       <div id="status">Incident 14:05 · orders fail with HTTP 503</div>
       <div class="header-right">
         <div id="clock">14:05</div>
-        <button class="btn btn-replay" id="btn-replay">Replay</button>
-        <button class="btn btn-replay" id="btn-pause" aria-pressed="false">Pause</button>
+        <button class="btn btn-replay btn-icon" id="btn-replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-replay btn-icon" id="btn-pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
       </div>
     </div>
     <div class="track-container">
@@ -2841,8 +2843,9 @@ btnReplay.addEventListener('click', () => {
 
 function togglePause() {
   userPaused = !userPaused;
-  btnPause.textContent = userPaused ? 'Play' : 'Pause';
-  btnPause.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+  btnPause.innerHTML = userPaused ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  btnPause.setAttribute('aria-label', userPaused ? 'Play' : 'Pause');
+  btnPause.title = userPaused ? 'Play' : 'Pause';
   updatePaused();
 }
 btnPause.addEventListener('click', () => {
