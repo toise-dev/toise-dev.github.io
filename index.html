@@ -355,10 +355,10 @@ h1 {
 
 .svg-container {
   width: 100%;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
-#chain { width: 100%; height: auto; display: block; min-width: 760px; }
+#chain { width: 100%; height: auto; display: block; }
 #chain .tier, #chain .host { font: 600 13px system-ui, sans-serif; fill: #1a1a1a; }
 #chain .mono { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4a433d; }
 #chain .mut { font: 11px system-ui, sans-serif; fill: #6b6259; }
@@ -386,9 +386,7 @@ h1 {
 .svg-container.vhs,
 .svg-container.vhs-jump {
   position: relative;
-  /* keep overflow-x:auto for narrow screens; clip overlays vertically */
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 
 .svg-container.vhs > svg,
