@@ -7,7 +7,7 @@
     <title>Toise — The living, queryable map of your infrastructure</title>
     <meta
       name="description"
-      content="Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant. Open source, Apache 2.0."
+      content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://toise.dev/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Toise — The living, queryable map of your infrastructure" />
     <meta
       property="og:description"
-      content="Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant. Open source, Apache 2.0."
+      content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Toise" />
@@ -36,7 +36,7 @@
     <meta name="twitter:title" content="Toise — The living, queryable map of your infrastructure" />
     <meta
       name="twitter:description"
-      content="Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant. Open source, Apache 2.0."
+      content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
     />
     <meta name="twitter:image" content="https://toise.dev/assets/og-image.png?v=2" />
 
@@ -900,33 +900,12 @@ h1 {
     color: var(--c-ink);
     max-width: 900px;
   }
-  .page-rest .stack-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-    align-items: center;
-  }
-  .page-rest .chip {
-    padding: 6px 14px;
-    border: 1px solid var(--c-line);
-    border-radius: 20px;
-    font-size: 0.9rem;
-    background: var(--c-card-light);
-    color: var(--c-muted);
-  }
-  .page-rest .chip.highlight {
-    background: var(--c-terra);
-    color: #fff;
-    border-color: var(--c-terra);
-    font-weight: 600;
-  }
 
   /* Pipeline */
   .page-rest .pipeline {
     display: flex;
     gap: 24px;
-    align-items: flex-start;
+    align-items: stretch;
   }
   .page-rest .pipeline-step {
     flex: 1;
@@ -1572,6 +1551,7 @@ h1 {
 
   <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<main>
 <div class="hero">
   <div class="row1">
     <div class="col-left">
@@ -2403,7 +2383,7 @@ if (prefersReducedMotion) {
 </script>
 <div class="page-rest">
   <!-- 1. Quickstart -->
-  <div class="section theme-dark">
+  <section class="section theme-dark">
     <div class="container">
       <h2>Try it in two minutes</h2>
       <p>One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
@@ -2421,26 +2401,18 @@ cd toise_${V}_$P
       <p>Set <code>P</code> to <code>darwin_arm64</code>, <code>darwin_amd64</code> or <code>linux_arm64</code> for other platforms.</p>
       <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
     </div>
-  </div>
+  </section>
 
   <!-- 2. Why Toise -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>Why Toise</h2>
       <p class="lead-text">Modern observability stacks have closed the visibility gap for applications, hosts, containers, and services. The living inventory of the underlying infrastructure — what exists, how it connects, and how it changes over time — remains a blind spot. Toise fills it: the missing inventory-and-topology brick of the open-source observability stack, designed so an AI assistant can answer an operator's questions about it directly.</p>
-      <div class="stack-chips">
-        <span class="chip">OpenTelemetry</span>
-        <span class="chip">VictoriaMetrics</span>
-        <span class="chip">Grafana</span>
-        <span class="chip">Loki</span>
-        <span class="chip">Tempo</span>
-        <span class="chip highlight">Toise</span>
-      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 3. How it works -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>How it works</h2>
       <p>Toise is a pipeline, not a poller. Telemetry flows in as OpenTelemetry entity events over OTLP; Toise records every change and serves the resulting graph to humans and machines alike.</p>
@@ -2468,10 +2440,10 @@ cd toise_${V}_$P
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 4. What it does -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>What it does</h2>
       <div class="grid-3">
@@ -2489,10 +2461,10 @@ cd toise_${V}_$P
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 5. Two ways to query -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>Two ways to query the graph</h2>
       <p>One read model, two surfaces. A GraphQL API for people and tools, and a Model Context Protocol server with typed tools your AI assistant calls on your behalf.</p>
@@ -2522,6 +2494,7 @@ query {
             <div class="tool-item"><strong>get_neighbors</strong><span>traverse relationships, depth-bounded</span></div>
             <div class="tool-item"><strong>entity_history</strong><span>timeline of an entity, with audit view</span></div>
             <div class="tool-item"><strong>recent_changes</strong><span>what changed in a window, budgeted + digested</span></div>
+            <div class="tool-item"><strong>change_digest</strong><span>what changed in the minutes before an alert, folded into groups</span></div>
             <div class="tool-item"><strong>graph_diff</strong><span>net difference between two instants, flapping surfaced</span></div>
             <div class="tool-item"><strong>find_path</strong><span>shortest path between two entities, or a true "not connected"</span></div>
             <div class="tool-item"><strong>telemetry_keys</strong><span>the join keys to this entity's metrics and logs</span></div>
@@ -2541,10 +2514,10 @@ query {
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 6. See it as a graph -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>See it as a graph</h2>
       <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Drag the nodes to rearrange them, and switch between a single host and a multi-site (on-prem + cloud) topology. Sketches, of course — the real graph is whatever your producers emit.</p>
@@ -2640,10 +2613,10 @@ query {
         Hover a node to focus its neighbours; drag to explore.
       </p>
     </div>
-  </div>
+  </section>
 
   <!-- 7. Or just look at it -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>Or just look at it</h2>
       <p class="lead-text">Sometimes you don't want a query or an assistant — you want to <em>see</em> the graph. Toise ships a built-in, zero-dependency debug UI to inspect an entity, its neighbors, and its full history directly. It's a developer aid, not a dashboard product — reading the same graph that GraphQL and MCP do.</p>
@@ -2664,10 +2637,10 @@ query {
         />
       </figure>
     </div>
-  </div>
+  </section>
 
   <!-- 8. Built temporal -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>Built temporal, not snapshot</h2>
       <div class="grid-2">
@@ -2697,10 +2670,10 @@ query {
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 9. Roadmap -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>Roadmap</h2>
       <p>High-level direction. Dates are targets, not commitments — they shift as the design firms up and as we learn from early deployments.</p>
@@ -2741,10 +2714,10 @@ query {
       </div>
       <p style="margin-top: 24px;">See the <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">full roadmap</a> for detail.</p>
     </div>
-  </div>
+  </section>
 
   <!-- 10. FAQ -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <h2>FAQ</h2>
       <div style="max-width: 800px;">
@@ -2774,10 +2747,10 @@ query {
         </details>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 11. Status & Follow along -->
-  <div class="section">
+  <section class="section">
     <div class="container">
       <div class="grid-2">
         <div class="card">
@@ -2794,17 +2767,20 @@ query {
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 12. CTA Band -->
-  <div class="section theme-dark" style="padding: 64px 0; text-align: center;">
+  <section class="section theme-dark" style="padding: 64px 0; text-align: center;">
     <div class="container">
       <h2>Want this operated at scale?</h2>
       <p style="max-width: 600px; margin: 0 auto 24px auto;">Toise is built and maintained by Sensor Factory, who design and run modern observability for mid-market and enterprise teams. If you'd like help putting an AI-queryable infrastructure graph into production, let's talk.</p>
       <a href="https://sensorfactory.fr/en/contact-us/" class="btn">Talk to Sensor Factory</a>
     </div>
-  </div>
+  </section>
 
+</div>
+</main>
+<div class="page-rest">
   <!-- 13. Footer -->
   <div class="theme-dark">
     <div class="container">

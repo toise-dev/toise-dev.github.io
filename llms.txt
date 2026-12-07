@@ -4,6 +4,8 @@
 
 Toise ingests OpenTelemetry entity events (OTLP) for the entity and relation types in its registry, following the upstream entity data model, which is still at Development status. It appends every observation to a durable event log, and projects that log into an in-memory graph of entities and typed relationships. The same graph is read through a GraphQL API and a Model Context Protocol (MCP) server over HTTP and stdio. Toise runs no collectors and speaks no device protocols itself: emitting entity events is the producers' job.
 
+A typical use: when an alert fires, an AI assistant calls the `change_digest` MCP tool to list what changed in the minutes before it (addresses moved, listeners gone, versions changed), grouped and unranked, then draws its own conclusion.
+
 It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Toise is pre-1.0: the data model and APIs can still change between releases.
 
 ## Documentation
