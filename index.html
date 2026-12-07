@@ -41,970 +41,1411 @@
     <meta name="twitter:image" content="https://toise.dev/assets/og-image.png?v=2" />
 
     <style>
-      /* ---- Palette: "old map" — cream paper, anthracite ink, terracotta accent ---- */
-      :root {
-        --bg: #faf7f2;        /* cream / vellum background */
-        --ink: #1a1a1a;       /* anthracite body text */
-        --muted: #6b6259;     /* warm neutral gray, secondary text */
-        --accent: #b8593d;    /* terracotta / ochre accent */
-        --accent-dark: #9c4631; /* hover state for accent */
-        --line: #e6ddd0;      /* hairline borders on the cream */
-      }
-
-      /* ---- Reset / base ---- */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        font-size: 17px;
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      /* ---- Layout container: centered, 720px max ---- */
-      .wrap {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-
-      /* ---- Keyboard focus: visible ring for every interactive target ---- */
-      a:focus-visible,
-      .btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-        text-decoration: none;
-      }
-
-      /* ---- Header ---- */
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 28px 0;
-      }
-
-      .logo {
-        display: block;
-        height: 40px;
-        width: auto;
-      }
-
-      nav a {
-        color: var(--muted);
-        margin-left: 24px;
-        font-size: 0.95rem;
-      }
-
-      nav a:hover {
-        color: var(--accent);
-      }
-
-      /* ---- Generous vertical rhythm between sections ---- */
-      section {
-        padding: 56px 0;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-        font-weight: 700;
-        margin: 0 0 16px;
-      }
-
-      p {
-        margin: 0 0 16px;
-      }
-
-      /* ---- Hero ---- */
-      .hero {
-        text-align: center;
-        padding: 72px 0 56px;
-      }
-
-      .hero h1 {
-        font-size: 3rem;
-        line-height: 1.1;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        margin: 0 0 20px;
-      }
-
-      .hero .subtagline {
-        font-size: 1.15rem;
-        color: var(--muted);
-        max-width: 36ch;
-        margin: 0 auto 36px;
-      }
-
-      /* ---- Buttons ---- */
-      .buttons {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        display: inline-block;
-        padding: 12px 22px;
-        border-radius: 6px;
-        font-size: 1rem;
-        font-weight: 600;
-        border: 1px solid var(--accent);
-        transition: background-color 0.18s ease, color 0.18s ease;
-      }
-
-      .btn-primary {
-        background: var(--accent);
-        color: var(--bg);
-      }
-
-      .btn-primary:hover {
-        background: var(--accent-dark);
-        border-color: var(--accent-dark);
-        text-decoration: none;
-      }
-
-      .btn-secondary {
-        background: transparent;
-        color: var(--accent);
-      }
-
-      .btn-secondary:hover {
-        background: var(--accent);
-        color: var(--bg);
-        text-decoration: none;
-      }
-
-      /* ---- Badges: reserve vertical space (min-height) to avoid CLS ---- */
-      .badges {
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-        flex-wrap: wrap;
-        align-items: center;
-        min-height: 20px;
-        margin: 24px 0 0;
-      }
-
-      .badges img {
-        display: block;
-        height: 20px;
-        width: auto;
-      }
-
-      /* ---- Query demo: a dark "MCP session" terminal ---- */
-      /* Dark, terminal-specific colors live here on purpose — the cream/ink
-         page palette is deliberately inverted for this one focal artifact. */
-      .quickstart {
-        min-width: 0;
-      }
-      .quickstart pre {
-        max-width: 100%;
-        white-space: pre;
-        background: #f1e9dc;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        padding: 14px 16px;
-        overflow: auto;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 14px;
-        line-height: 1.6;
-      }
-      .quickstart .qs-note {
-        color: var(--muted);
-        font-size: 15px;
-      }
-      .demo {
-        padding-top: 8px;
-      }
-
-      .terminal {
-        margin: 0 auto;
-        max-width: 620px;
-        background: #1e1b18;
-        border: 1px solid #322d28;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(26, 26, 26, 0.22);
-        overflow: hidden;
-        text-align: left;
-      }
-
-      .term-bar {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 15px;
-        background: #181512;
-        border-bottom: 1px solid #322d28;
-      }
-
-      .term-dot {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-      }
-
-      .term-dot:nth-child(1) {
-        background: var(--accent);
-      }
-
-      .term-dot:nth-child(2) {
-        background: #7d7268;
-      }
-
-      .term-dot:nth-child(3) {
-        background: #4a443d;
-      }
-
-      .term-title {
-        margin-left: 6px;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.02em;
-        color: #8c8276;
-      }
-
-      .term-body {
-        padding: 18px 18px 20px;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.9rem;
-        line-height: 1.75;
-        color: #ece4d7;
-      }
-
-      .term-response {
-        margin-top: 0.85em;
-      }
-
-      .term-line {
-        display: block;
-      }
-
-      .term-indent {
-        padding-left: 2.2ch;
-      }
-
-      .term-prompt,
-      .term-marker {
-        color: var(--accent);
-      }
-
-      .term-str {
-        color: #c9b9a4;
-      }
-
-      .term-dim {
-        color: #9b8f7f;
-      }
-
-      .term-ent {
-        color: #e58a5b;
-        white-space: nowrap;
-      }
-
-      .cursor {
-        display: inline-block;
-        width: 0.62ch;
-        height: 1.05em;
-        margin-left: 1px;
-        background: var(--accent);
-        vertical-align: -0.18em;
-        animation: term-blink 1.1s steps(1, end) infinite;
-      }
-
-      @keyframes term-blink {
-        0%,
-        50% {
-          opacity: 1;
-        }
-        50.01%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .cursor {
-          animation: none;
-        }
-      }
-
-      .demo-caption {
-        text-align: center;
-        font-size: 0.92rem;
-        color: var(--muted);
-        max-width: 48ch;
-        margin: 20px auto 0;
-      }
-
-      /* ---- Browser mockup: frame a screenshot in a window chrome ---- */
-      .browser {
-        max-width: 680px;
-        margin: 8px auto 0;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        overflow: hidden;
-        background: #fffdf9;
-        box-shadow: 0 12px 34px rgba(26, 26, 26, 0.16);
-      }
-
-      .browser-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 14px;
-        background: #f1e9dc;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .browser-dots {
-        display: flex;
-        gap: 6px;
-        flex: none;
-      }
-
-      .browser-dots span {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-      }
-
-      .browser-dots span:nth-child(1) {
-        background: var(--accent);
-      }
-
-      .browser-dots span:nth-child(2) {
-        background: #7d7268;
-      }
-
-      .browser-dots span:nth-child(3) {
-        background: #4a443d;
-      }
-
-      .browser-url {
-        flex: 1;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.74rem;
-        color: var(--muted);
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 5px;
-        padding: 4px 10px;
-        text-align: center;
-      }
-
-      .browser img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border: 0;
-      }
-
-      /* ---- "What it does" — three columns, stack under 720px ---- */
-      .cols {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 32px;
-      }
-
-      .cols h3 {
-        font-size: 1.05rem;
-        margin: 0 0 8px;
-      }
-
-      .cols p {
-        font-size: 0.95rem;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      .cols.cols-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      /* ---- Section lead + sub-heading ---- */
-      .lead {
-        color: var(--muted);
-        max-width: 62ch;
-      }
-
-      .sub {
-        font-size: 1.05rem;
-        margin: 30px 0 14px;
-      }
-
-      /* ---- How it works: vertical pipeline ---- */
-      .flow {
-        display: flex;
-        flex-direction: column;
-        max-width: 560px;
-        margin: 8px auto 0;
-      }
-
-      .flow-step {
-        border: 1px solid var(--line);
-        border-left: 3px solid var(--accent);
-        border-radius: 8px;
-        background: #fffdf9;
-        padding: 14px 18px;
-      }
-
-      .flow-step h3 {
-        font-size: 1rem;
-        margin: 0 0 4px;
-      }
-
-      .flow-step p {
-        font-size: 0.92rem;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      .step-kind {
-        display: block;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 3px;
-      }
-
-      .flow-arrow {
-        align-self: center;
-        color: var(--muted);
-        font-size: 1rem;
-        line-height: 1;
-        padding: 7px 0;
-      }
-
-      /* ---- MCP tools grid ---- */
-      .tools {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px 28px;
-      }
-
-      .tool {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      .tool code {
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--accent-dark);
-      }
-
-      .tool span {
-        font-size: 0.9rem;
-        color: var(--muted);
-      }
-
-      /* ---- Example questions ---- */
-      .asks {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0 0;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-
-      .asks li {
-        position: relative;
-        padding-left: 22px;
-        font-size: 0.97rem;
-      }
-
-      .asks li::before {
-        content: "›";
-        position: absolute;
-        left: 5px;
-        color: var(--accent);
-        font-weight: 700;
-      }
-
-      /* ---- Light GraphQL code card ---- */
-      .codecard {
-        margin: 18px auto 0;
-        max-width: 560px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fffdf9;
-        overflow: hidden;
-      }
-
-      .cc-bar {
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.72rem;
-        letter-spacing: 0.03em;
-        color: var(--muted);
-        padding: 9px 16px;
-        border-bottom: 1px solid var(--line);
-        background: #f6efe4;
-      }
-
-      .codecard pre {
-        margin: 0;
-        padding: 15px 16px;
-        overflow-x: auto;
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.82rem;
-        line-height: 1.6;
-        color: var(--ink);
-      }
-
-      .codecard .k {
-        color: var(--accent-dark);
-      }
-
-      .codecard .c {
-        color: var(--muted);
-      }
-
-      /* ---- Roadmap timeline ---- */
-      .timeline {
-        margin: 4px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .tl {
-        position: relative;
-        padding: 0 0 22px 26px;
-        border-left: 2px solid var(--line);
-      }
-
-      .tl:last-child {
-        padding-bottom: 0;
-      }
-
-      .tl::before {
-        content: "";
-        position: absolute;
-        left: -7px;
-        top: 3px;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 2px solid var(--accent);
-      }
-
-      .tl-when {
-        font-weight: 700;
-        font-size: 0.98rem;
-      }
-
-      .tl-when .tag {
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.66rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--accent);
-        margin-left: 9px;
-      }
-
-      .tl p {
-        margin: 4px 0 0;
-        font-size: 0.93rem;
-        color: var(--muted);
-      }
-
-      /* ---- FAQ: native <details> accordion ---- */
-      .faq details {
-        border-bottom: 1px solid var(--line);
-        padding: 15px 0;
-      }
-
-      .faq details:first-of-type {
-        border-top: 1px solid var(--line);
-      }
-
-      .faq summary {
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 1.02rem;
-        list-style: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-      }
-
-      .faq summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .faq summary::after {
-        content: "+";
-        color: var(--accent);
-        font-size: 1.35rem;
-        line-height: 1;
-        flex: none;
-      }
-
-      .faq details[open] summary::after {
-        content: "−";
-      }
-
-      .faq details p {
-        margin: 12px 0 0;
-        color: var(--muted);
-        font-size: 0.96rem;
-      }
-
-      /* ---- Entity graph: hand-laid inline SVG, animated in pure CSS ---- */
-      .graphwrap {
-        max-width: 600px;
-        margin: 8px auto 0;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: #fffdf9;
-        box-shadow: 0 1px 3px rgba(26, 26, 26, 0.05);
-        overflow: hidden;
-      }
-
-      .graph {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      /* gentle global float — moves the whole graph as one, edges stay attached */
-      .gfloat {
-        animation: gfloat 9s ease-in-out infinite;
-      }
-
-      @keyframes gfloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-7px);
-        }
-      }
-
-      /* edges: telemetry "flowing" along the relationship */
-      .gedge {
-        fill: none;
-        stroke: #d8c8b0;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-dasharray: 1.5 7;
-        animation: gflow 1.15s linear infinite;
-      }
-
-      .gedge.rev {
-        animation-direction: reverse;
-      }
-
-      @keyframes gflow {
-        to {
-          stroke-dashoffset: -8.5;
-        }
-      }
-
-      /* nodes, coloured by entity type (within the warm palette) */
-      .n-host {
-        fill: var(--accent);
-      }
-
-      .n-proc {
-        fill: #fffdf9;
-        stroke: var(--ink);
-        stroke-width: 1.6;
-      }
-
-      .n-dev {
-        fill: #cbb89e;
-      }
-
-      .n-net {
-        fill: #fffdf9;
-        stroke: var(--muted);
-        stroke-width: 1.4;
-      }
-
-      /* soft pulsing halos behind a few nodes */
-      .ghalo {
-        fill: var(--accent);
-        opacity: 0;
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: ghalo 3.2s ease-out infinite;
-      }
-
-      @keyframes ghalo {
-        0% {
-          transform: scale(0.6);
-          opacity: 0.28;
-        }
-        70% {
-          opacity: 0;
-        }
-        100% {
-          transform: scale(2.4);
-          opacity: 0;
-        }
-      }
-
-      .glabel {
-        fill: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        font-size: 12px;
-        text-anchor: middle;
-      }
-
-      .glabel.host {
-        font-weight: 600;
-      }
-
-      .gelabel {
-        fill: var(--muted);
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 9.5px;
-        text-anchor: middle;
-      }
-
-      .gelabel-bg {
-        fill: var(--bg);
-        opacity: 0.92;
-      }
-
-      /* extra node type for the interactive graph */
-      .n-db {
-        fill: #a87f4e;
-      }
-
-      /* dataset toggle (created visible only when JS upgrades the graph) */
-      .graph-toggle {
-        display: flex;
-        gap: 8px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin: 4px 0 16px;
-      }
-
-      .graph-toggle button {
-        font: inherit;
-        font-size: 0.85rem;
-        color: var(--muted);
-        background: transparent;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 5px 14px;
-        cursor: pointer;
-        transition: background-color 0.15s ease, color 0.15s ease,
-          border-color 0.15s ease;
-      }
-
-      .graph-toggle button:hover {
-        color: var(--accent);
-        border-color: var(--accent);
-      }
-
-      .graph-toggle button[aria-pressed="true"] {
-        background: var(--accent);
-        color: var(--bg);
-        border-color: var(--accent);
-      }
-
-      /* no text selection while dragging nodes/labels */
-      .graph.interactive {
-        user-select: none;
-        -webkit-user-select: none;
-      }
-
-      /* draggable nodes: grab cursor; isolate touch so the page still scrolls */
-      .graph.interactive .gnode {
-        cursor: grab;
-        touch-action: none;
-      }
-
-      .graph.interactive .gnode.dragging {
-        cursor: grabbing;
-      }
-
-      /* labels stay legible over moving edges via a cream stroke halo */
-      .graph.interactive .glabel,
-      .graph.interactive .gelabel {
-        paint-order: stroke;
-        stroke: var(--bg);
-        stroke-width: 3px;
-        stroke-linejoin: round;
-      }
-
-      /* hover-highlight: focus a node and its neighbours, fade the rest */
-      .graph.interactive .gnode,
-      .graph.interactive .gedge,
-      .graph.interactive .gelabel {
-        transition: opacity 0.12s ease;
-      }
-
-      .graph.interactive.dim .gnode,
-      .graph.interactive.dim .gedge,
-      .graph.interactive.dim .gelabel {
-        opacity: 0.16;
-      }
-
-      .graph.interactive.dim .gnode.hot,
-      .graph.interactive.dim .gedge.hot,
-      .graph.interactive.dim .gelabel.hot {
-        opacity: 1;
-      }
-
-      .graph.interactive.dim .gedge.hot {
-        stroke: var(--accent);
-        stroke-width: 2.1;
-      }
-
-      /* node-type legend */
-      .graph-legend {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 18px;
-        justify-content: center;
-        margin: 14px 0 0;
-        padding: 0;
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-
-      .graph-legend li {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-
-      .graph-legend .lg {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        flex: none;
-      }
-
-      .lg-host {
-        background: var(--accent);
-      }
-
-      .lg-proc {
-        background: #fffdf9;
-        border: 1.6px solid var(--ink);
-      }
-
-      .lg-db {
-        background: #a87f4e;
-      }
-
-      .lg-dev {
-        background: #cbb89e;
-      }
-
-      .lg-net {
-        background: #fffdf9;
-        border: 1.4px solid var(--muted);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .gfloat,
-        .gedge,
-        .ghalo {
-          animation: none;
-        }
-        .gedge {
-          stroke-dasharray: none;
-        }
-        .ghalo {
-          opacity: 0;
-        }
-      }
-
-      /* ---- Section divider hairline ---- */
-      .divider {
-        border: 0;
-        border-top: 1px solid var(--line);
-        margin: 0;
-      }
-
-      /* ---- Footer ---- */
-      footer {
-        padding: 40px 0 56px;
-        font-size: 0.9rem;
-        color: var(--muted);
-        text-align: center;
-      }
-
-      footer a {
-        color: var(--muted);
-      }
-
-      footer nav a {
-        margin: 0 10px;
-      }
-
-      footer a:hover {
-        color: var(--accent);
-      }
-
-      footer .copy {
-        margin-bottom: 10px;
-      }
-
-      /* ---- Responsive: stack columns, soften hero on small screens ---- */
-      @media (max-width: 720px) {
-        .cols {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-
-        .cols.cols-2,
-        .tools {
-          grid-template-columns: 1fr;
-        }
-
-        .hero h1 {
-          font-size: 2.25rem;
-        }
-
-        .hero {
-          padding: 48px 0 40px;
-        }
-
-        /* wrap the GraphQL code on small screens instead of a sideways scroll */
-        .codecard pre {
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-          font-size: 0.78rem;
-        }
-      }
+:root {
+  --paper: #faf7f2;
+  --ink: #1a1a1a;
+  --muted: #6b6259;
+  --accent: #b8593d;
+  --accent-dark: #9c4631;
+  --line: #e6ddd0;
+  --night-bg: #0a1024;
+  --night-card: #12141c;
+  --night-border: #2a2d3a;
+  --text-light: #f4efe6;
+  --text-muted: #b9b3c9;
+  --text-dim: #8f89a3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--night-bg);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+#sky {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+}
+
+.hero {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  position: relative;
+}
+
+.row1 {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (min-width: 1000px) {
+  .row1 { flex-direction: row; align-items: center; }
+  .col-left { width: 55%; padding-right: 32px; }
+  .col-right { width: 45%; }
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.logo-text {
+  font-size: 30px;
+  font-weight: 650;
+  color: var(--text-light);
+}
+
+h1 {
+  font-size: 30px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1000px) { h1 { font-size: 40px; } }
+
+.lead {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(244,239,230,0.5);
+}
+
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+.meta {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.terminal {
+  background: var(--night-card);
+  border: 1px solid var(--night-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+}
+
+.term-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--night-border);
+  gap: 12px;
+}
+
+.dots { display: flex; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3d4a; }
+.term-title { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+.term-body {
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.term-foot {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--night-border);
+}
+
+.term-group {
+  cursor: pointer;
+  outline: none;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.term-group:hover, .term-group:focus {
+  background: rgba(255,255,255,0.05);
+}
+
+.term-accent { color: #d9825f; }
+.term-count { color: #fff; font-weight: 600; }
+.term-indent { color: var(--text-dim); }
+
+.schema-panel {
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  margin-top: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schema-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#status {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-replay {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  background: transparent;
+}
+.btn-replay:hover { background: rgba(0,0,0,0.05); }
+
+.track-container {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.track {
+  width: 100%;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.track-fill {
+  transition: width 260ms linear;
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  background: var(--accent);
+  width: 0%;
+  transform-origin: right;
+}
+
+.track-marker {
+  position: absolute;
+  top: -2px; right: 0;
+  width: 10px; height: 10px;
+  background: #000;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.track-marker::after {
+  content: '';
+  width: 4px; height: 4px;
+  background: #e5484d;
+  border-radius: 50%;
+}
+
+.track-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.svg-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#chain { width: 100%; height: auto; display: block; min-width: 760px; }
+#chain .tier, #chain .host { font: 600 13px system-ui, sans-serif; fill: #1a1a1a; }
+#chain .mono { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4a433d; }
+#chain .mut { font: 11px system-ui, sans-serif; fill: #6b6259; }
+#chain .acc, #chain .hot { fill: #b8593d; font-weight: 600; }
+#chain .gone { fill: #b8593d; text-decoration: line-through; }
+#chain .chip { font: 600 10.5px system-ui, sans-serif; fill: #fff; }
+#chain .incwhy { font: 600 11px system-ui, sans-serif; fill: #e5484d; }
+#chain .badge { font: 600 11px system-ui, sans-serif; fill: #fff; }
+#chain .cable { stroke: #9c8f80; stroke-width: 1.6; }
+#chain .dep { stroke: #6b6259; stroke-width: 1.4; stroke-dasharray: 5 4; }
+#chain .flow { stroke: #6b6259; stroke-width: 1.4; }
+#chain .bound { stroke: #b8593d; stroke-width: 1.5; }
+#chain .dim { transition: opacity .6s ease; }
+#chain.dimmed .dim { opacity: .28; }
+
+.swell { animation: swellAnim 0.6s ease; transform-box: fill-box; transform-origin: center; }
+@keyframes swellAnim { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.pulse { animation: pulseAnim 1.2s infinite ease-in-out; }
+@keyframes pulseAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.fade-group { transition: opacity 0.3s; }
+.fade-out { opacity: 0.35 !important; }
+
+/* ---- base container adjustments (scoped so plain containers are untouched) ---- */
+.svg-container.vhs,
+.svg-container.vhs-jump {
+  position: relative;
+  /* keep overflow-x:auto for narrow screens; clip overlays vertically */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.svg-container.vhs > svg,
+.svg-container.vhs-jump > svg {
+  display: block; /* avoid baseline gap / layout shift */
+  will-change: transform, filter;
+}
+
+/* ---- overlays: pseudo-elements, clipped, non-interactive ---- */
+.svg-container.vhs::before,
+.svg-container.vhs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* visible scanlines */
+.svg-container.vhs::before {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(26, 26, 26, 0.14) 0px,
+      rgba(26, 26, 26, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 6px,
+      rgba(255, 255, 255, 0.05) 6px,
+      rgba(255, 255, 255, 0.05) 7px
+    );
+  opacity: 1;
+  z-index: 2;
+}
+
+/* several tracking/noise bands (10-30px tall) rolling bottom -> top,
+   layered gradients at different speeds for a smeared rewind look */
+.svg-container.vhs::after {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.75) 30%,
+      rgba(200, 200, 200, 0.55) 50%,
+      rgba(255, 255, 255, 0.75) 70%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(180, 180, 180, 0.5) 40%,
+      rgba(245, 245, 245, 0.65) 55%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 45%,
+      rgba(150, 150, 150, 0.45) 60%,
+      transparent 100%
+    );
+  background-size:
+    100% 24px,
+    100% 16px,
+    100% 30px;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position:
+    0 100%,
+    0 100%,
+    0 100%;
+  filter: blur(1.2px);
+  opacity: 0.8;
+  z-index: 3;
+  animation: vhs-track 0.8s steps(16, end) infinite;
+}
+
+/* ---- continuous rewind jitter: strong horizontal + vertical roll jumps,
+       RGB split, blur and contrast/brightness wobble, mild flicker ---- */
+.svg-container.vhs > svg {
+  animation:
+    vhs-jitter 0.22s steps(3, end) infinite,
+    vhs-wobble 0.9s steps(6, end) infinite,
+    vhs-flicker 1.4s steps(4, end) infinite;
+}
+
+/* ---- one-shot jump (entering and leaving rewind) ---- */
+.svg-container.vhs-jump > svg {
+  animation: vhs-jump 250ms steps(4, end) 1;
+}
+
+/* strong scanline + tear flash during the jump */
+.svg-container.vhs-jump::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 38%,
+      rgba(255, 255, 255, 0.75) 40%,
+      rgba(255, 255, 255, 0.75) 46%,
+      transparent 48%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(26, 26, 26, 0.15) 0px,
+      rgba(26, 26, 26, 0.15) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 1;
+  z-index: 2;
+}
+
+/* ---- keyframes ---- */
+@keyframes vhs-jump {
+  0% {
+    transform: translateY(0) translateX(0) scaleX(1);
+    filter: none;
+  }
+  15% {
+    transform: translateY(-12px) translateX(-8px) scaleX(1.02) skewX(-1deg);
+    filter: blur(1.5px) drop-shadow(4px 0 0 rgba(184, 89, 61, 0.85))
+      drop-shadow(-4px 0 0 rgba(0, 200, 220, 0.75)) contrast(1.3);
+  }
+  35% {
+    transform: translateY(9px) translateX(7px) scaleX(0.98) skewX(1.2deg);
+    filter: blur(1px) drop-shadow(-5px 2px 0 rgba(184, 89, 61, 0.7))
+      drop-shadow(5px -2px 0 rgba(0, 200, 220, 0.6)) contrast(0.8) brightness(1.15);
+  }
+  60% {
+    transform: translateY(-5px) translateX(-3px) scaleX(1.008) skewX(-0.5deg);
+    filter: blur(0.6px) drop-shadow(2px 0 0 rgba(184, 89, 61, 0.4))
+      drop-shadow(-2px 0 0 rgba(0, 200, 220, 0.4));
+  }
+  100% {
+    transform: translateY(0) translateX(0) scaleX(1);
+    filter: none;
+  }
+}
+
+@keyframes vhs-jitter {
+  0%   { transform: translateX(0) translateY(0); }
+  20%  { transform: translateX(-4px) translateY(-2px); }
+  40%  { transform: translateX(5px) translateY(1px); }
+  55%  { transform: translateX(-6px) translateY(-8px); }
+  70%  { transform: translateX(3px) translateY(6px); }
+  85%  { transform: translateX(-2px) translateY(-10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+/* continuous RGB split + slight blur on the picture */
+@keyframes vhs-wobble {
+  0% {
+    filter: blur(0.7px) drop-shadow(3px 0 0 rgba(184, 89, 61, 0.6))
+      drop-shadow(-3px 0 0 rgba(0, 200, 220, 0.55)) contrast(1.12) brightness(1.05);
+  }
+  25% {
+    filter: blur(0.9px) drop-shadow(-4px 1px 0 rgba(184, 89, 61, 0.65))
+      drop-shadow(4px -1px 0 rgba(0, 200, 220, 0.6)) contrast(0.85) brightness(0.95);
+  }
+  50% {
+    filter: blur(0.6px) drop-shadow(2px 0 0 rgba(184, 89, 61, 0.5))
+      drop-shadow(-2px 0 0 rgba(0, 200, 220, 0.5)) contrast(1.15) brightness(1.08);
+  }
+  75% {
+    filter: blur(1px) drop-shadow(4px -1px 0 rgba(184, 89, 61, 0.6))
+      drop-shadow(-3px 1px 0 rgba(0, 200, 220, 0.55)) contrast(0.9) brightness(0.97);
+  }
+  100% {
+    filter: blur(0.7px) drop-shadow(3px 0 0 rgba(184, 89, 61, 0.6))
+      drop-shadow(-3px 0 0 rgba(0, 200, 220, 0.55)) contrast(1.12) brightness(1.05);
+  }
+}
+
+/* mild flicker: well under 3 full-contrast flashes per second, low amplitude */
+@keyframes vhs-flicker {
+  0%   { opacity: 1; }
+  25%  { opacity: 0.88; }
+  50%  { opacity: 0.96; }
+  75%  { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+/* three tracking bands, one animation (a property can only be driven by one) */
+@keyframes vhs-track {
+  0%   { background-position: 0 110%, 0 250%, 0 130%; }
+  100% { background-position: 0 -10%, 0 -150%, 0 -30%; }
+}
+
+/* ---- reduced motion: nothing runs, nothing shows ---- */
+@media (prefers-reduced-motion: reduce) {
+  .svg-container.vhs > svg,
+  .svg-container.vhs-jump > svg,
+  .svg-container.vhs::after,
+  .svg-container.vhs-jump::before {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .svg-container.vhs::before,
+  .svg-container.vhs::after,
+  .svg-container.vhs-jump::before {
+    content: none !important;
+  }
+}
+
+.svg-container.vhs:hover > svg, .svg-container.vhs:hover::after { animation-play-state: paused; }
+
+
+.alert-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alert-pop 350ms ease-out;
+}
+@keyframes alert-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.alert-flash {
+  animation: alert-flash 600ms ease-out forwards;
+}
+@keyframes alert-flash {
+  0% { box-shadow: inset 0 0 0 2px #e5484d, inset 0 0 24px rgba(229, 72, 77, 0.35); }
+  100% { box-shadow: inset 0 0 0 2px rgba(229, 72, 77, 0), inset 0 0 24px rgba(229, 72, 77, 0); }
+}
+
+.term-caret {
+  animation: term-caret-blink 1s steps(1) infinite;
+}
+@keyframes term-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-pop,
+  .alert-flash,
+  .term-caret {
+    animation: none;
+  }
+}
+
+.cause-card {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translate(-50%, 8px);
+  width: calc(100% - 24px);
+  max-width: 700px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1.5px solid #e5484d;
+  border-left: 5px solid #e5484d;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.08);
+  z-index: 10;
+  pointer-events: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    opacity 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.cause-card-in {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    visibility 0s;
+}
+
+.cause-card-out {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.cause-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5484d;
+  margin-bottom: 6px;
+}
+
+.cause-headline {
+  font-family: system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--ink, #1a1a1a);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.cause-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.cause-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent, #b8593d);
+  color: var(--accent, #b8593d);
+  background: #fffdf9;
+  white-space: nowrap;
+
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.cause-pill-symptom {
+  border-color: #e5484d;
+  background: #e5484d;
+  color: #ffffff;
+}
+
+.cause-pill-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cause-arrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted, #6b6259);
+}
+
+.cause-footnote {
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--muted, #6b6259);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cause-card,
+  .cause-card-in,
+  .cause-card-out,
+  .cause-pill {
+    transition: none !important;
+    transform: translate(-50%, 0);
+  }
+  .cause-pill {
+    transform: none;
+  }
+}
+
+.rw-blink { animation: rw-blink 0.5s steps(1, end) infinite; }
+@keyframes rw-blink { 50% { opacity: 0.15; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-blink,
+  .swell, .pulse { animation: none !important; }
+  * { transition: none !important; }
+}
+  .site-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  .site-head-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .site-head-logo svg {
+    width: 56px;
+    height: 56px;
+    flex: none;
+  }
+  .site-head-logo-text {
+    font-size: 30px;
+    font-weight: 650;
+    color: #f4efe6;
+  }
+  .site-head-nav {
+    display: flex;
+    gap: 24px;
+  }
+  .site-head-nav a {
+    color: rgba(244, 239, 230, 0.85);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .site-head-nav a:hover {
+    color: #b8593d;
+  }
+  .site-head-nav a:focus-visible {
+    outline: 2px solid #b8593d;
+    outline-offset: 2px;
+  }
+  @media (max-width: 480px) {
+    .site-head-logo svg {
+      width: 44px;
+      height: 44px;
+    }
+    .site-head-logo-text {
+      font-size: 24px;
+    }
+  }
+  .page-rest {
+    --c-night: #0a1024;
+    --c-paper: #faf7f2;
+    --c-card-light: #fffdf9;
+    --c-ink: #1a1a1a;
+    --c-muted: #6b6259;
+    --c-line: #e6ddd0;
+    --c-terra: #b8593d;
+    --c-terra-hover: #9c4631;
+    --c-red: #e5484d;
+    --c-dark-card: #12141c;
+    --c-dark-border: #2a2d3a;
+    --c-light-text: #f4efe6;
+    --c-light-muted: #b9b3c9;
+    
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    
+    --space-section-desk: 96px;
+    --space-section-mob: 64px;
+    --max-w: 1240px;
+    
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--c-ink);
+    background: var(--c-paper);
+  }
+
+  .page-rest *, .page-rest *::before, .page-rest *::after {
+    box-sizing: border-box;
+  }
+
+  .page-rest h2, .page-rest h3 {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 1rem 0;
+    line-height: 1.3;
+  }
+
+  .page-rest h2 { font-size: 2rem; }
+  .page-rest h3 { font-size: 1.25rem; }
+  .page-rest p { margin: 0 0 1rem 0; }
+  .page-rest a { color: var(--c-terra); text-decoration: none; }
+  .page-rest a:hover { text-decoration: underline; }
+  .page-rest a:focus-visible, .page-rest button:focus-visible, .page-rest summary:focus-visible {
+    outline: 2px solid var(--c-terra);
+    outline-offset: 2px;
+  }
+
+  .page-rest code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: rgba(0,0,0,0.05);
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+  }
+
+  .page-rest .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .page-rest .section {
+    padding: var(--space-section-desk) 0;
+  }
+
+  /* Dark Theme Sections */
+  .page-rest .theme-dark {
+    background: var(--c-night);
+    color: var(--c-light-text);
+  }
+  .page-rest .theme-dark h2, .page-rest .theme-dark h3 { color: #fff; }
+  .page-rest .theme-dark p { color: var(--c-light-muted); }
+  .page-rest .theme-dark code { background: rgba(255,255,255,0.1); color: var(--c-light-text); }
+
+  /* Terminal Block */
+  .page-rest .terminal { height: auto; display: block;
+    background: var(--c-dark-card);
+    border: 1px solid var(--c-dark-border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    margin: 24px 0;
+    overflow-x: auto;
+    color-scheme: dark;
+  }
+  .page-rest .terminal pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--c-light-text);
+    white-space: pre;
+  }
+  .page-rest .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--c-dark-border);
+    color: var(--c-light-text);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .page-rest .copy-btn:hover { background: #3a3d4a; }
+
+  /* Lead Text & Chips */
+  .page-rest .lead-text {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--c-ink);
+    max-width: 900px;
+  }
+  .page-rest .stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    align-items: center;
+  }
+  .page-rest .chip {
+    padding: 6px 14px;
+    border: 1px solid var(--c-line);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    background: var(--c-card-light);
+    color: var(--c-muted);
+  }
+  .page-rest .chip.highlight {
+    background: var(--c-terra);
+    color: #fff;
+    border-color: var(--c-terra);
+    font-weight: 600;
+  }
+
+  /* Pipeline */
+  .page-rest .pipeline {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .page-rest .pipeline-step {
+    flex: 1;
+    background: var(--c-card-light);
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+  .page-rest .pipeline-arrow {
+    display: none;
+  }
+
+  /* Grid Layouts */
+  .page-rest .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .page-rest .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+  .page-rest .grid-3 > *, .page-rest .grid-2 > *, .page-rest .tools-list > * { min-width: 0; }
+  .page-rest .card {
+    background: var(--c-card-light);
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  }
+
+  /* Tools List */
+  .page-rest .tools-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .page-rest .tool-item {
+    font-size: 0.9rem;
+  }
+  .page-rest .tool-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--c-ink);
+  }
+  .page-rest .tool-item span {
+    color: var(--c-muted);
+  }
+
+  /* Prompts */
+  .page-rest .prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .page-rest .prompt-chip {
+    background: var(--c-card-light);
+    border: 1px solid var(--c-line);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--c-ink);
+    font-style: italic;
+  }
+
+  /* Roadmap */
+  .page-rest .roadmap {
+    border-left: 2px solid var(--c-line);
+    padding-left: 32px;
+    margin-left: 16px;
+  }
+  .page-rest .roadmap-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .page-rest .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c-paper);
+    border: 2px solid var(--c-line);
+  }
+  .page-rest .roadmap-item.done::before { border-color: var(--c-muted); }
+  .page-rest .roadmap-item.now::before { background: var(--c-terra); border-color: var(--c-terra); }
+  .page-rest .roadmap-item.next::before { border-color: var(--c-terra); }
+  .page-rest .roadmap-item.beyond::before { border-style: dashed; border-color: var(--c-muted); }
+  
+  .page-rest .status-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+  .page-rest .status-pill.done { border: 1px solid var(--c-muted); color: var(--c-muted); }
+  .page-rest .status-pill.now { background: var(--c-terra); color: #fff; }
+  .page-rest .status-pill.next { border: 1px solid var(--c-terra); color: var(--c-terra); }
+  .page-rest .status-pill.beyond { border: 1px dashed var(--c-muted); color: var(--c-muted); }
+
+  /* FAQ */
+  .page-rest details {
+    border-bottom: 1px solid var(--c-line);
+    padding: 16px 0;
+  }
+  .page-rest summary {
+    font-weight: 650;
+    font-size: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .page-rest summary::-webkit-details-marker { display: none; }
+  .page-rest summary::after {
+    content: '+';
+    color: var(--c-terra);
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+  .page-rest details[open] summary::after { content: '−'; }
+  .page-rest details p { margin-top: 12px; color: var(--c-muted); }
+
+  /* Buttons */
+  .page-rest .btn {
+    display: inline-block;
+    background: var(--c-terra);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .page-rest .btn:hover { background: var(--c-terra-hover); color: #fff; text-decoration: none; }
+
+  /* Footer */
+  .page-rest .footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--c-dark-border);
+    font-size: 0.9rem;
+  }
+  .page-rest .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .page-rest .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .page-rest .footer-links a { color: var(--c-light-muted); }
+  .page-rest .footer-links a:hover { color: var(--c-light-text); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-rest .section { padding: var(--space-section-mob) 0; }
+    .page-rest .pipeline { flex-direction: column; }
+    .page-rest .grid-3, .page-rest .grid-2, .page-rest .tools-list { grid-template-columns: 1fr; }
+    .page-rest .lead-text { font-size: 1.25rem; }
+  }
+  /* ---- Entity graph: hand-laid inline SVG, animated in pure CSS ---- */
+  .page-rest .graphwrap {
+    max-width: 760px;
+    margin: 8px auto 0;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    background: var(--c-card-light);
+    box-shadow: 0 1px 3px rgba(26, 26, 26, 0.05);
+    overflow: hidden;
+  }
+
+  .page-rest .graph {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* gentle global float — moves the whole graph as one, edges stay attached */
+  .page-rest .gfloat {
+    animation: gfloat 9s ease-in-out infinite;
+  }
+
+  @keyframes gfloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  /* edges: telemetry "flowing" along the relationship */
+  .page-rest .gedge {
+    fill: none;
+    stroke: #d8c8b0;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1.5 7;
+    animation: gflow 1.15s linear infinite;
+  }
+
+  .page-rest .gedge.rev {
+    animation-direction: reverse;
+  }
+
+  @keyframes gflow {
+    to {
+      stroke-dashoffset: -8.5;
+    }
+  }
+
+  /* nodes, coloured by entity type (within the warm palette) */
+  .page-rest .n-host {
+    fill: var(--c-terra);
+  }
+
+  .page-rest .n-proc {
+    fill: var(--c-card-light);
+    stroke: var(--c-ink);
+    stroke-width: 1.6;
+  }
+
+  .page-rest .n-dev {
+    fill: #cbb89e;
+  }
+
+  .page-rest .n-net {
+    fill: var(--c-card-light);
+    stroke: var(--c-muted);
+    stroke-width: 1.4;
+  }
+
+  /* soft pulsing halos behind a few nodes */
+  .page-rest .ghalo {
+    fill: var(--c-terra);
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ghalo 3.2s ease-out infinite;
+  }
+
+  @keyframes ghalo {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.28;
+    }
+    70% {
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .page-rest .glabel {
+    fill: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    text-anchor: middle;
+  }
+
+  .page-rest .glabel.host {
+    font-weight: 600;
+  }
+
+  .page-rest .gelabel {
+    fill: var(--c-muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-anchor: middle;
+  }
+
+  .page-rest .gelabel-bg {
+    fill: var(--c-paper);
+    opacity: 0.92;
+  }
+
+  /* extra node type for the interactive graph */
+  .page-rest .n-db {
+    fill: #a87f4e;
+  }
+
+  /* dataset toggle (created visible only when JS upgrades the graph) */
+  .page-rest .graph-toggle[hidden] { display: none; }
+  .page-rest .graph-toggle {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 4px 0 16px;
+  }
+
+  .page-rest .graph-toggle button {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--c-muted);
+    background: transparent;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .page-rest .graph-toggle button:hover {
+    color: var(--c-terra);
+    border-color: var(--c-terra);
+  }
+
+  .page-rest .graph-toggle button[aria-pressed="true"] {
+    background: var(--c-terra);
+    color: var(--c-paper);
+    border-color: var(--c-terra);
+  }
+
+  /* no text selection while dragging nodes/labels */
+  .page-rest .graph.interactive {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* draggable nodes: grab cursor; isolate touch so the page still scrolls */
+  .page-rest .graph.interactive .gnode {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .page-rest .graph.interactive .gnode.dragging {
+    cursor: grabbing;
+  }
+
+  /* labels stay legible over moving edges via a cream stroke halo */
+  .page-rest .graph.interactive .glabel,
+  .page-rest .graph.interactive .gelabel {
+    paint-order: stroke;
+    stroke: var(--c-paper);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  /* hover-highlight: focus a node and its neighbours, fade the rest */
+  .page-rest .graph.interactive .gnode,
+  .page-rest .graph.interactive .gedge,
+  .page-rest .graph.interactive .gelabel {
+    transition: opacity 0.12s ease;
+  }
+
+  .page-rest .graph.interactive.dim .gnode,
+  .page-rest .graph.interactive.dim .gedge,
+  .page-rest .graph.interactive.dim .gelabel {
+    opacity: 0.16;
+  }
+
+  .page-rest .graph.interactive.dim .gnode.hot,
+  .page-rest .graph.interactive.dim .gedge.hot,
+  .page-rest .graph.interactive.dim .gelabel.hot {
+    opacity: 1;
+  }
+
+  .page-rest .graph.interactive.dim .gedge.hot {
+    stroke: var(--c-terra);
+    stroke-width: 2.1;
+  }
+
+  /* node-type legend */
+  .page-rest .graph-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: center;
+    margin: 14px 0 0;
+    padding: 0;
+    font-size: 0.82rem;
+    color: var(--c-muted);
+  }
+
+  .page-rest .graph-legend li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .page-rest .graph-legend .lg {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .page-rest .lg-host {
+    background: var(--c-terra);
+  }
+
+  .page-rest .lg-proc {
+    background: var(--c-card-light);
+    border: 1.6px solid var(--c-ink);
+  }
+
+  .page-rest .lg-db {
+    background: #a87f4e;
+  }
+
+  .page-rest .lg-dev {
+    background: #cbb89e;
+  }
+
+  .page-rest .lg-net {
+    background: var(--c-card-light);
+    border: 1.4px solid var(--c-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-rest .gfloat,
+    .page-rest .gedge,
+    .page-rest .ghalo {
+      animation: none;
+    }
+    .page-rest .gedge {
+      stroke-dasharray: none;
+    }
+    .page-rest .ghalo {
+      opacity: 0;
+    }
+  }
+
+  /* ---- Demo caption ---- */
+  .page-rest .demo-caption {
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--c-muted);
+    max-width: 48ch;
+    margin: 20px auto 0;
+  }
+
+  /* ---- Browser mockup: frame a screenshot in a window chrome ---- */
+  .page-rest .browser {
+    max-width: 960px;
+    margin: 8px auto 0;
+    border: 1px solid var(--c-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--c-card-light);
+    box-shadow: 0 12px 34px rgba(26, 26, 26, 0.16);
+  }
+
+  .page-rest .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f1e9dc;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .page-rest .browser-dots {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+
+  .page-rest .browser-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .page-rest .browser-dots span:nth-child(1) {
+    background: var(--c-terra);
+  }
+
+  .page-rest .browser-dots span:nth-child(2) {
+    background: #7d7268;
+  }
+
+  .page-rest .browser-dots span:nth-child(3) {
+    background: #4a443d;
+  }
+
+  .page-rest .browser-url {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--c-muted);
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: 5px;
+    padding: 4px 10px;
+    text-align: center;
+  }
+
+  .page-rest .browser img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+  }
+
+  /* ---- Footer additions ---- */
+  .page-rest .footer-copy {
+    color: var(--c-light-muted);
+  }
     </style>
 
     <script type="application/ld+json">
@@ -1130,699 +1571,1275 @@
   </head>
 
   <body>
-    <div class="wrap">
-      <header>
-        <a href="/" aria-label="Toise home"><img class="logo" src="/logo-full.svg" alt="Toise" /></a>
-        <nav aria-label="Primary">
-          <a href="https://github.com/toise-dev/toise">GitHub</a>
-          <a href="/docs/">Docs</a>
-          <a href="/blog/">Blog</a>
-        </nav>
-      </header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="hero">
+  <div class="row1">
+    <div class="col-left">
+      <header class="site-head">
+  <a href="/" aria-label="Toise home" class="site-head-logo">
+    <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="18" width="12" height="34" rx="3" fill="#b8593d"/><rect x="31" y="31" width="7" height="3.5" fill="#0a1024"/><rect x="31" y="43" width="7" height="3.5" fill="#0a1024"/><rect x="33.5" y="25" width="4.5" height="3.5" fill="#0a1024"/><rect x="33.5" y="37" width="4.5" height="3.5" fill="#0a1024"/><line x1="14" y1="18" x2="50" y2="18" stroke="#f4efe6" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="18" r="6.5" fill="#f4efe6"/><circle cx="50" cy="18" r="6.5" fill="#f4efe6"/></svg>
+    <span class="site-head-logo-text">Toise</span>
+  </a>
+  <nav class="site-head-nav" aria-label="Primary">
+    <a href="https://github.com/toise-dev/toise">GitHub</a>
+    <a href="/docs/">Docs</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+</header>
+      <h1>What changed in your infrastructure, just before the alert.</h1>
+      <p class="lead">Toise keeps a living map of your hosts, services and networks from OpenTelemetry entity events. You, or your AI agent over MCP, can read it at any past instant.</p>
+      <div class="actions">
+        <a href="#quickstart" class="btn btn-primary">Try it in two minutes</a>
+        <a href="/docs/latest/" class="btn btn-secondary">Read the docs</a>
+      </div>
+      <div class="meta">Open source · Apache 2.0 · single binary</div>
+    </div>
+    <div class="col-right">
+      <div class="terminal" aria-label="Terminal output showing changes">
+        <div class="term-header">
+          <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="term-title">Same answer, for your AI agent · MCP</div>
+        </div>
+        <div class="term-body" id="term-out"></div>
+        <div class="term-foot">Simplified output of a real tool, change_digest.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="schema-panel">
+    <div class="schema-header">
+      <div id="status"></div>
+      <div class="header-right">
+        <div id="clock">14:05</div>
+        <button class="btn btn-replay" id="btn-replay">Replay</button>
+      </div>
+    </div>
+    <div class="track-container">
+      <div class="track">
+        <div class="track-fill" id="track-fill"></div>
+      </div>
+      <div class="track-marker" id="track-marker"></div>
+      <div class="track-labels">
+        <span>13:50</span>
+        <span>14:05</span>
+      </div>
+    </div>
+    <div class="svg-container">
+      <svg id="chain" viewBox="0 20 1200 520" role="img" aria-label="An order application at 14:05, when orders-api raised an alert. Going back fifteen minutes reveals three changes: four hosts patched between 13:52 and 13:58, PostgreSQL stopped on db-1 at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01 although db-2 was never promoted, so it stayed a read-only replica and refused the writes.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6259"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e5484d"/></marker><marker id="ar-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b8593d"/></marker></defs>
+      <rect x="26" y="116" width="140" height="116" rx="12" fill="#f1e9dd"/>
+      <rect x="186" y="116" width="272" height="116" rx="12" fill="#f1e9dd"/>
+      <rect x="478" y="116" width="272" height="116" rx="12" fill="#f1e9dd"/>
+      <rect x="770" y="116" width="404" height="116" rx="12" fill="#f1e9dd"/>
+      <text id="t-lb" x="96" y="101" text-anchor="middle" class="tier dim">Load balancing</text>
+      <text id="t-web" x="322" y="101" text-anchor="middle" class="tier dim">Web</text>
+      <text id="t-app" x="614" y="101" text-anchor="middle" class="tier">Application</text>
+      <text id="t-data" x="972" y="101" text-anchor="middle" class="tier">Data</text>
+      <g class="dim"><text x="96" y="34" text-anchor="middle" class="mut">clients · HTTPS</text><line x1="96" y1="42" x2="96" y2="84" class="flow" marker-end="url(#ar)"/></g>
+      <g class="dim"><line id="dep-lb-web" x1="156" y1="96" x2="292" y2="96" class="dep" marker-end="url(#ar)"/><text id="dep-lb-web-label" x="224" y="84" text-anchor="middle" class="mono">:443</text></g>
+      <g class="dim"><line id="dep-web-app" x1="346" y1="96" x2="568" y2="96" class="dep" marker-end="url(#ar)"/><text id="dep-web-app-label" x="457" y="84" text-anchor="middle" class="mono">:8080</text></g>
+      <g><line id="dep-app-data" x1="654" y1="96" x2="930" y2="96" class="dep" marker-end="url(#ar)"/><text id="dep-app-data-label" x="792" y="84" text-anchor="middle" class="mono">10.0.2.7:5432 · 10.0.2.20:6379</text></g>
+      <g id="incident" opacity="0"><line id="inc-clients" x1="96" y1="42" x2="96" y2="84" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-lb-web" x1="156" y1="96" x2="292" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-web-app" x1="346" y1="96" x2="568" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-app-data" x1="654" y1="96" x2="930" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><g id="inc-cross"><circle cx="880" cy="96" r="8" fill="#e5484d"/><path d="M876,92L884,100M884,92L876,100" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><text id="inc-why" x="914" y="128" class="incwhy">writes refused</text></g>
+      <g id="alert-badge" opacity="0"><rect x="150" y="22" width="268" height="24" rx="12" fill="#e5484d"/><circle id="alert-dot" cx="166" cy="34" r="4" fill="#fff"/><text x="294" y="38.5" text-anchor="middle" class="badge">INCIDENT 14:05 · orders fail · HTTP 503</text></g>
+      <line id="c-lb-1" x1="96" y1="216" x2="96" y2="350" class="cable dim"/>
+      <line id="c-web-1" x1="256" y1="216" x2="256" y2="350" class="cable dim"/>
+      <line id="c-web-2" x1="388" y1="216" x2="388" y2="350" class="cable dim"/>
+      <line id="c-app-1" x1="548" y1="216" x2="548" y2="350" class="cable dim"/>
+      <line id="c-app-2" x1="680" y1="216" x2="680" y2="350" class="cable dim"/>
+      <line id="c-db-1" x1="840" y1="216" x2="840" y2="350" class="cable dim"/>
+      <line id="c-db-2" x1="972" y1="216" x2="972" y2="350" class="cable dim"/>
+      <line id="c-cache-1" x1="1104" y1="216" x2="1104" y2="350" class="cable dim"/>
+      <g id="h-lb-1" class="hostcard dim"><rect class="card" x="38" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="38" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="52" y="153" class="host">lb-1</text>
+      <text id="l-lb-1" x="52" y="171" class="mono">haproxy :443</text>
+      </g><circle id="e-lb-1" cx="96" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="h-web-1" class="hostcard dim"><rect class="card" x="198" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="198" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="212" y="153" class="host">web-1</text>
+      <text id="l-web-1" x="212" y="171" class="mono">nginx :443</text>
+      </g><circle id="e-web-1" cx="256" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="h-web-2" class="hostcard dim"><rect class="card" x="330" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="330" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="344" y="153" class="host">web-2</text>
+      <text id="l-web-2" x="344" y="171" class="mono">nginx :443</text>
+      </g><circle id="e-web-2" cx="388" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="h-app-1" class="hostcard"><rect class="card" x="490" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="490" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="504" y="153" class="host">app-1</text>
+      <text id="l-app-1" x="504" y="171" class="mono">java :8080</text>
+      <text id="r-app-1" x="504" y="186" class="mut">orders-api</text>
+      <g id="chip-app-1" opacity="0" class="fade-group" data-group="hosts"><rect x="502" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="547" y="205" text-anchor="middle" class="chip">patched 13:52</text></g>
+      </g><circle id="e-app-1" cx="548" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="h-app-2" class="hostcard"><rect class="card" x="622" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="622" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="636" y="153" class="host">app-2</text>
+      <text id="l-app-2" x="636" y="171" class="mono">java :8080</text>
+      <text id="r-app-2" x="636" y="186" class="mut">orders-api</text>
+      <g id="chip-app-2" opacity="0" class="fade-group" data-group="hosts"><rect x="634" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="679" y="205" text-anchor="middle" class="chip">patched 13:54</text></g>
+      </g><circle id="e-app-2" cx="680" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="h-db-1" class="hostcard"><rect class="card" x="782" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="782" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="796" y="153" class="host">db-1</text>
+      <text id="l-db-1" x="796" y="171" class="mono gone fade-group" opacity="0" data-group="listener">postgres :5432</text><text id="r-db-1" x="796" y="186" class="mut hot fade-group" opacity="0" data-group="listener">stopped 14:00</text>
+      <g id="chip-db-1" opacity="0" class="fade-group" data-group="hosts"><rect x="794" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="839" y="205" text-anchor="middle" class="chip">patched 13:58</text></g>
+      </g><circle id="e-db-1" cx="840" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
+      <g id="h-db-2" class="hostcard"><rect class="card" x="914" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="914" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="928" y="153" class="host">db-2</text>
+      <text id="l-db-2" x="928" y="171" class="mono">postgres :5432</text>
+      <text id="r-db-2" x="928" y="186" class="mut">replica</text>
+      <g id="chip-db-2" opacity="0" class="fade-group" data-group="hosts"><rect x="926" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="971" y="205" text-anchor="middle" class="chip">patched 13:56</text></g>
+      </g><circle id="e-db-2" cx="972" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
+      <g id="h-cache-1" class="hostcard dim"><rect class="card" x="1046" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="1046" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
+      <text x="1060" y="153" class="host">cache-1</text>
+      <text id="l-cache-1" x="1060" y="171" class="mono">redis :6379</text>
+      </g><circle id="e-cache-1" cx="1104" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+      <g id="vip-ghost" opacity="0" class="fade-group" data-group="address"><line x1="868" y1="244" x2="842" y2="219" class="bound" stroke-dasharray="3 3"/><rect x="866" y="232" width="82" height="24" rx="12" fill="none" stroke="#b8593d" stroke-width="1.3" stroke-dasharray="4 3"/><text x="907" y="248" text-anchor="middle" class="mono hot" opacity="0.75">10.0.2.7</text>
+      <line x1="907" y1="259" x2="907" y2="284" stroke="#b8593d" stroke-width="1.5" marker-end="url(#ar-hot)"/><text x="914" y="276" class="mut hot">14:01</text></g>
+      <g id="vip" class="fade-group" data-group="address"><line id="vip-line" x1="946" y1="300" x2="970" y2="219" class="bound"/><rect id="vip-pill" x="866" y="288" width="82" height="24" rx="12" fill="#fffdf9" stroke="#b8593d" stroke-width="1.5"/><text x="907" y="304" text-anchor="middle" class="mono acc">10.0.2.7</text></g>
+      <g class="dim"><rect x="38" y="350" width="408" height="36" rx="8" fill="#e9dfcf" stroke="#cbb89e"/>
+      <text x="52" y="373" class="host">sw-front</text><text x="124" y="373" class="mut">network.device · switch</text>
+      <circle cx="96" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="256" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="388" cy="350" r="3" fill="#6b6259"/>
+      </g>
+      <g class="dim"><rect x="490" y="350" width="672" height="36" rx="8" fill="#e9dfcf" stroke="#cbb89e"/>
+      <text x="504" y="373" class="host">sw-back</text><text x="568" y="373" class="mut">network.device · switch</text>
+      <circle cx="548" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="680" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="840" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="972" cy="350" r="3" fill="#6b6259"/>
+      <circle cx="1104" cy="350" r="3" fill="#6b6259"/>
+      </g>
+      <g class="dim"><polyline points="300,386 300,450 530,450" class="cable" fill="none"/><polyline points="800,386 800,450 670,450" class="cable" fill="none"/>
+      <rect x="530" y="428" width="140" height="44" rx="8" fill="#e9dfcf" stroke="#cbb89e"/><text x="600" y="447" text-anchor="middle" class="host">fw-1</text><text x="600" y="463" text-anchor="middle" class="mut">network.device · firewall</text>
+      <line x1="600" y1="472" x2="600" y2="506" class="cable" stroke-dasharray="3 4"/><text x="600" y="522" text-anchor="middle" class="mut">Internet uplink · outside the map</text></g>
+      </svg>
+    </div>
+  </div>
+</div>
 
-      <main>
-        <section class="hero">
-          <h1>The living, queryable map of your infrastructure.</h1>
-          <p class="subtagline">
-            An OpenTelemetry-native graph of your infrastructure — temporal by
-            design, and built to be queried by your AI assistant.
-          </p>
-          <div class="buttons">
-            <a class="btn btn-primary" href="#quickstart">Try it in two minutes</a>
-            <a
-              class="btn btn-secondary"
-              href="/docs/latest/"
-              >Read the docs</a
-            >
-          </div>
-          <div class="badges">
-            <a href="https://github.com/toise-dev/toise/stargazers" aria-label="Star Toise on GitHub">
-              <img
-                src="/assets/badges/github-star.svg"
-                alt="GitHub: star"
-                width="102"
-                height="20"
-              />
-            </a>
-            <img
-              src="/assets/badges/license-apache.svg"
-              alt="License: Apache 2.0"
-              width="124"
-              height="20"
-            />
-            <img
-              src="/assets/badges/status-alpha.svg"
-              alt="Status: alpha"
-              width="104"
-              height="20"
-            />
-          </div>
-        </section>
+<script>
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        <hr class="divider" />
+// Canvas Stars
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let animationFrameId;
+let isVisible = true;
 
-        <section class="demo" aria-label="Example Toise MCP session">
-          <div class="terminal">
-            <div class="term-bar" aria-hidden="true">
-              <span class="term-dot"></span>
-              <span class="term-dot"></span>
-              <span class="term-dot"></span>
-              <span class="term-title">toise — mcp session</span>
-            </div>
-            <div class="term-body">
-              <div class="term-line">
-                <span class="term-prompt">›</span> get_neighbors
-                <span class="term-str">{"entity_id": "host:host.id=srv-web-1", "max_depth": 2}</span>
-              </div>
-              <div class="term-response">
-                <div class="term-line">
-                  <span class="term-marker">→</span>
-                  <span class="term-ent">web-server-1</span>
-                  <span class="term-dim">has_interface</span>
-                  <span class="term-ent">eth0</span>
-                  <span class="term-dim">(network.interface)</span>
-                </div>
-                <div class="term-line term-indent">
-                  <span class="term-ent">10.0.1.20</span>
-                  <span class="term-dim">bound_to</span> eth0
-                  <span class="term-dim">(network.address)</span>
-                </div>
-                <div class="term-line term-indent">
-                  <span class="term-ent">nginx</span>
-                  <span class="term-dim">listens_on</span> eth0
-                  <span class="term-dim">(service.listener)</span>
-                </div>
-                <div class="term-line term-dim">
-                  5 neighbours · each with its identity fingerprint, who asserts it, and when it was last seen
-                </div>
-                <div class="term-line">
-                  <span class="cursor" aria-hidden="true"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="demo-caption">
-            A real call to Toise's MCP server, on the data the bundled
-            <code>toise-probe</code> emits. Your AI assistant makes calls like
-            this on your behalf: you ask in plain language, it picks among
-            thirteen typed tools and answers from the live, time-aware graph.
-          </p>
-        </section>
+function seedRandom(seed) {
+  return function() {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+}
 
-        <hr class="divider" />
+function initStars() {
+  const prng = seedRandom(12345);
+  const colors = ['#a8c2ff', '#e9efff', '#fbf4dd', '#ffdf8f', '#ffb46a', '#d7b6ff'];
+  stars = [];
+  for (let i = 0; i < 220; i++) {
+    const r = prng();
+    let radius = 0.4 + prng() * 1.2;
+    let isLarge = false;
+    if (r > 0.95) { radius = 2 + prng(); isLarge = true; }
+    stars.push({
+      x: prng(), y: prng(),
+      radius,
+      color: colors[Math.floor(prng() * colors.length)],
+      phase: prng() * Math.PI * 2,
+      period: 4000 + prng() * 5000,
+      isLarge
+    });
+  }
+}
 
-        <section class="quickstart" id="quickstart">
-          <h2>Try it in two minutes</h2>
-          <p>
-            One static binary, no database to provision. Download a release,
-            start the server, and point the bundled probe at it:
-          </p>
-          <pre><code>V=v0.26.1 P=linux_amd64
+function drawSky(time) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  
+  const cx = w / 2;
+  const cy = h / 2;
+  const maxDist = Math.max(w, h) / 2;
+  
+  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxDist);
+  grad.addColorStop(0, '#0a1024');
+  grad.addColorStop(0.6, '#05070f');
+  grad.addColorStop(1, '#02030a');
+  
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+  
+  const drift = prefersReducedMotion ? 0 : (time / 60000) * 5;
+  
+  stars.forEach(s => {
+    let sx = (s.x * w + drift) % w;
+    let sy = s.y * h;
+    
+    let alpha = 1;
+    if (!prefersReducedMotion) {
+      alpha = 0.5 + 0.5 * Math.sin(time / s.period * Math.PI * 2 + s.phase);
+    }
+    
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.fill();
+    
+    if (s.isLarge) {
+      const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.radius * 4);
+      halo.addColorStop(0, `rgba(255,255,255,0.95)`);
+      halo.addColorStop(0.3, `rgba(255,255,255,0.34)`);
+      halo.addColorStop(1, `rgba(255,255,255,0)`);
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s.radius * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  
+  ctx.globalAlpha = 1;
+  
+  if (!prefersReducedMotion && isVisible) {
+    animationFrameId = requestAnimationFrame(drawSky);
+  }
+}
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.scale(dpr, dpr);
+  if (prefersReducedMotion || !animationFrameId) drawSky(performance.now());
+}
+
+window.addEventListener('resize', resizeCanvas);
+document.addEventListener('visibilitychange', () => {
+  isVisible = !document.hidden;
+  if (isVisible && !prefersReducedMotion) {
+    animationFrameId = requestAnimationFrame(drawSky);
+  } else {
+    cancelAnimationFrame(animationFrameId);
+  }
+});
+
+initStars();
+resizeCanvas();
+if (!prefersReducedMotion) animationFrameId = requestAnimationFrame(drawSky);
+
+// Animation Logic
+const style = document.createElement('style');
+style.textContent = `
+  .term-group.active { background: rgba(184,89,61,.22); box-shadow: inset 3px 0 0 #b8593d; }
+  .bump { animation: bump .5s ease; }
+  @keyframes bump { 50% { color: #d9825f; } }
+  .in { animation: tin .35s ease both; }
+  @keyframes tin { from { opacity: 0; transform: translateY(4px); } }
+  #vip-pill, #vip text { transition: transform .6s ease; }
+  #incident { transition: opacity .5s; }
+`;
+document.head.appendChild(style);
+
+const termOut = document.getElementById('term-out');
+const statusEl = document.getElementById('status');
+const clockEl = document.getElementById('clock');
+const trackFill = document.getElementById('track-fill');
+const trackMarker = document.getElementById('track-marker');
+const chainSvg = document.getElementById('chain');
+const chainScroller = chainSvg.parentElement;
+chainScroller.scrollLeft = (chainScroller.scrollWidth - chainScroller.clientWidth) * 0.85;
+const btnReplay = document.getElementById('btn-replay');
+const schemaPanel = document.querySelector('.schema-panel');
+
+const els = {
+  incident: document.getElementById('incident'),
+  alertBadge: document.getElementById('alert-badge'),
+  alertDot: document.getElementById('alert-dot'),
+  app1Card: document.querySelector('#h-app-1 .card'),
+  app2Card: document.querySelector('#h-app-2 .card'),
+  db1Card: document.querySelector('#h-db-1 .card'),
+  db2Card: document.querySelector('#h-db-2 .card'),
+  vipGhost: document.getElementById('vip-ghost'),
+  vipPill: document.getElementById('vip-pill'),
+  vipText: document.querySelector('#vip text'),
+  vipLine: document.getElementById('vip-line'),
+  lDb1: document.getElementById('l-db-1'),
+  rDb1: document.getElementById('r-db-1'),
+  chipDb1: document.getElementById('chip-db-1'),
+  chipDb2: document.getElementById('chip-db-2'),
+  chipApp2: document.getElementById('chip-app-2'),
+  chipApp1: document.getElementById('chip-app-1'),
+  depAppData: document.getElementById('dep-app-data')
+};
+
+let isPaused = false;
+let isHovering = false;
+let runToken = 0;
+let isFirstLoop = true;
+
+const termMarkup = {
+  address: `<div class="term-group in" tabindex="0" data-group="address"><span class="term-accent">●</span> <span class="term-count">1</span> network.address relinked · bound_to changed · 14:01\n    <span class="term-indent">10.0.2.7: db-1 eth0 → db-2 eth0</span></div>`,
+  listener: `<div class="term-group in" tabindex="0" data-group="listener"><span class="term-accent">●</span> <span class="term-count">1</span> service.listener deleted · source: producer · 14:00\n    <span class="term-indent">postgres :5432 on db-1</span></div>`,
+  hosts: (count, names) => `<div class="term-group in" tabindex="0" data-group="hosts" id="tg-hosts"><span class="term-accent">●</span> <span class="term-count" id="tc-hosts">${count}</span> host changed · os.version · 13:52 → 13:58\n    <span class="term-indent" id="ti-hosts">${names}</span></div>`
+};
+
+function vhsStart(container) {
+  // clear any pending cleanup from a previous call
+  if (container._vhsTimer) {
+    clearTimeout(container._vhsTimer);
+    container._vhsTimer = null;
+  }
+  // one-shot jump, restarted even if it ran before
+  container.classList.remove('vhs-jump');
+  void container.offsetWidth; // force reflow so the animation restarts
+  container.classList.add('vhs-jump', 'vhs');
+  container._vhsTimer = setTimeout(() => {
+    container.classList.remove('vhs-jump');
+    container._vhsTimer = null;
+  }, 300); // 250 ms animation + small margin
+}
+
+function vhsStop(container) {
+  if (container._vhsTimer) {
+    clearTimeout(container._vhsTimer);
+    container._vhsTimer = null;
+  }
+  // stop the continuous effect, play the jump once on exit
+  container.classList.remove('vhs', 'vhs-jump');
+  void container.offsetWidth;
+  container.classList.add('vhs-jump');
+  container._vhsTimer = setTimeout(() => {
+    container.classList.remove('vhs-jump');
+    container._vhsTimer = null;
+  }, 300);
+}
+
+const vhsContainer = document.querySelector('.svg-container');
+
+function triggerSwell(el) {
+  el.classList.remove('swell');
+  void el.offsetWidth;
+  el.classList.add('swell');
+}
+
+function updateClock(min) {
+  const tot = 14 * 60 + 5 + min;
+  const h = Math.floor(tot / 60);
+  const m = tot % 60;
+  clockEl.textContent = `${h}:${String(m).padStart(2, '0')}`;
+}
+
+async function sleep(ms, token) {
+  let elapsed = 0;
+  const step = 20;
+  while (elapsed < ms) {
+    if (token !== runToken) throw new Error('cancelled');
+    if (!isPaused && !isHovering) {
+      elapsed += step;
+    }
+    await new Promise(r => setTimeout(r, step));
+  }
+}
+
+async function typeText(text, speed, token) {
+  termOut.innerHTML = '<span class="term-accent">&gt;</span>';
+  const node = document.createTextNode('');
+  termOut.appendChild(node);
+  for (let i = 0; i < text.length; i++) {
+    node.data += text[i];
+    await sleep(speed, token);
+  }
+}
+
+function ensureCard(panel) {
+  if (getComputedStyle(panel).position === "static") {
+    panel.style.position = "relative";
+  }
+  let card = panel.querySelector("#cause-card");
+  if (card) return card;
+
+  card = document.createElement("div");
+  card.id = "cause-card";
+  card.className = "cause-card";
+  card.setAttribute("role", "status");
+
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "cause-eyebrow";
+  eyebrow.textContent = "Probable cause";
+
+  const headline = document.createElement("div");
+  headline.className = "cause-headline";
+  headline.textContent = "14:01 · 10.0.2.7 moved to db-2, a replica never promoted";
+
+  const chain = document.createElement("div");
+  chain.className = "cause-chain";
+  const steps = [
+    { text: "13:58 db-1 patched", type: "change" },
+    { text: "14:00 postgres stopped on db-1", type: "change" },
+    { text: "14:01 10.0.2.7 → db-2 (read-only)", type: "change" },
+    { text: "14:05 writes refused · HTTP 503", type: "symptom" }
+  ];
+  steps.forEach((step, i) => {
+    if (i > 0) {
+      const arrow = document.createElement("span");
+      arrow.className = "cause-arrow";
+      arrow.textContent = "→";
+      chain.appendChild(arrow);
+    }
+    const pill = document.createElement("span");
+    pill.className = "cause-pill" + (step.type === "symptom" ? " cause-pill-symptom" : "");
+    pill.textContent = step.text;
+    chain.appendChild(pill);
+  });
+
+  const footnote = document.createElement("div");
+  footnote.className = "cause-footnote";
+  footnote.textContent = "Toise lists what changed; the agent draws the conclusion.";
+
+  card.appendChild(eyebrow);
+  card.appendChild(headline);
+  card.appendChild(chain);
+  card.appendChild(footnote);
+  panel.appendChild(card);
+  return card;
+}
+
+function showCause(panel) {
+  const card = ensureCard(panel);
+  const pills = card.querySelectorAll(".cause-pill");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reset any in-flight state so the sequence can replay each loop
+  pills.forEach(p => {
+    p.style.transition = "none";
+    p.classList.remove("cause-pill-in");
+    // force reflow so the reset sticks before transitions re-enable
+    void p.offsetWidth;
+    p.style.transition = "";
+    p.style.transitionDelay = "";
+  });
+
+  card.classList.remove("cause-card-out");
+  if (reduced) {
+    card.classList.add("cause-card-in");
+    pills.forEach(p => p.classList.add("cause-pill-in"));
+    return;
+  }
+
+  // ensure the card starts hidden (fresh or after fade-out)
+  if (card.classList.contains("cause-card-in")) {
+    card.classList.remove("cause-card-in");
+    void card.offsetWidth;
+  }
+  card.classList.add("cause-card-in");
+  pills.forEach((p, i) => {
+    p.style.transitionDelay = 300 + i * 180 + "ms";
+    p.classList.add("cause-pill-in");
+  });
+}
+
+function hideCause(panel) {
+  const card = panel.querySelector("#cause-card");
+  if (!card) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  card.querySelectorAll(".cause-pill").forEach(p => {
+    p.style.transitionDelay = "0ms";
+  });
+
+  if (reduced) {
+    card.classList.remove("cause-card-in", "cause-card-out");
+    return;
+  }
+
+  card.classList.remove("cause-card-in");
+  card.classList.add("cause-card-out");
+
+  const onEnd = (e) => {
+    if (e.target !== card || e.propertyName !== "opacity") return;
+    card.removeEventListener("transitionend", onEnd);
+    // Only finalize the hide if it wasn't re-shown meanwhile
+    if (!card.classList.contains("cause-card-in")) {
+      card.classList.remove("cause-card-out");
+      card.querySelectorAll(".cause-pill").forEach(p => p.classList.remove("cause-pill-in"));
+    }
+  };
+  card.removeEventListener("transitionend", card._onEnd);
+  card._onEnd = onEnd;
+  card.addEventListener("transitionend", onEnd);
+}
+
+
+function resetTo1405() {
+  isHovering = false;
+  hideCause(schemaPanel);
+  clearTimeout(vhsContainer._vhsTimer);
+  vhsContainer.classList.remove('vhs', 'vhs-jump');
+  resetSchemaTo1350();
+  chainSvg.classList.remove('dimmed');
+  els.vipPill.style.transform = '';
+  els.vipText.style.transform = '';
+  els.vipLine.setAttribute('x1', '946');
+  els.vipLine.setAttribute('y1', '300');
+  els.vipLine.setAttribute('x2', '970');
+  els.vipLine.setAttribute('y2', '219');
+  trackFill.style.width = '0%';
+  termOut.innerHTML = '';
+}
+
+function resetSchemaTo1350() {
+  els.lDb1.classList.add('gone');
+  chainSvg.classList.add('dimmed');
+  els.incident.style.opacity = '0';
+  els.alertBadge.style.opacity = '0';
+  els.alertDot.classList.remove('pulse');
+  els.app1Card.style.stroke = '#e0d4c3';
+  els.app2Card.style.stroke = '#e0d4c3';
+  els.db1Card.style.stroke = '#e0d4c3';
+  els.db2Card.style.stroke = '#e0d4c3';
+  [els.chipApp1, els.chipApp2, els.chipDb2, els.chipDb1, els.lDb1, els.rDb1, els.vipGhost].forEach(el => {
+    el.style.opacity = '0';
+    el.classList.remove('swell');
+  });
+  els.vipPill.style.transform = 'translateY(-56px)';
+  els.vipText.style.transform = 'translateY(-56px)';
+  els.vipLine.setAttribute('x1', '868');
+  els.vipLine.setAttribute('y1', '244');
+  els.vipLine.setAttribute('x2', '842');
+  els.vipLine.setAttribute('y2', '219');
+}
+
+function clearActiveGroups() {
+  document.querySelectorAll('.term-group').forEach(g => g.classList.remove('active'));
+}
+
+async function runLoop(token) {
+  try {
+    while (true) {
+      // Phase 1: INCIDENT
+      resetTo1405();
+      updateClock(-1);
+      chainSvg.classList.remove('dimmed');
+      clearActiveGroups();
+      els.incident.style.opacity = '0';
+      els.alertBadge.style.opacity = '0';
+      els.alertDot.classList.remove('pulse');
+      els.app1Card.style.stroke = '';
+      els.app2Card.style.stroke = '';
+      statusEl.textContent = '14:04 · all systems normal';
+      statusEl.style.color = 'var(--muted, #6b6259)';
+      trackMarker.style.opacity = '1';
+      termOut.innerHTML = '<span class="term-accent">&gt;</span> <span class="term-caret">▍</span>';
+
+      // Calm beat before the alert fires
+      await sleep(1200, token);
+
+      // Alert fires
+      updateClock(0);
+      els.alertBadge.classList.remove('alert-pop');
+      chainSvg.parentElement.parentElement.classList.remove('alert-flash');
+      void els.alertBadge.getBoundingClientRect();
+      els.alertBadge.classList.add('alert-pop');
+      chainSvg.parentElement.parentElement.classList.add('alert-flash');
+      els.alertBadge.style.opacity = '1';
+      els.alertDot.classList.add('pulse');
+      statusEl.textContent = 'Incident 14:05 · orders fail with HTTP 503';
+      statusEl.style.color = '#e5484d';
+
+      await sleep(350, token);
+      els.incident.style.opacity = '1';
+      els.app1Card.style.stroke = '#e5484d';
+      els.app2Card.style.stroke = '#e5484d';
+
+      // Hold the alert alone on screen (~1600 ms total from its appearance)
+      await sleep(1250, token);
+
+      // Only now the agent reacts and investigates
+      await typeText(' change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}', 16, token);
+      termOut.innerHTML += '\n<span class="term-count" id="tc">0</span> groups · newest first · not ranked\n';
+
+      await sleep(500, token);
+
+      isFirstLoop = false;
+      els.alertBadge.classList.remove('alert-pop');
+      chainSvg.parentElement.parentElement.classList.remove('alert-flash');
+
+      // Phase 2: REWIND
+      trackFill.style.transitionDuration = '260ms';
+      if (!prefersReducedMotion) vhsStart(vhsContainer);
+      resetSchemaTo1350();
+      els.vipPill.style.transform = '';
+      els.vipText.style.transform = '';
+      els.vipLine.setAttribute('x1', '946');
+      els.vipLine.setAttribute('y1', '300');
+      els.vipLine.setAttribute('x2', '970');
+      els.vipLine.setAttribute('y2', '219');
+      els.incident.style.opacity = '0.3';
+      statusEl.innerHTML = '<span class="rw-blink">◀◀ What changed before?</span>';
+      statusEl.style.color = 'var(--ink)';
+      
+      for (let min = 0; min >= -15; min--) {
+        updateClock(min);
+        trackFill.style.width = `${(-min / 15) * 100}%`;
+        
+        if (min === -4) { // 14:01
+          els.vipGhost.style.opacity = '1';
+          triggerSwell(els.vipPill);
+          termOut.innerHTML += termMarkup.address + '\n';
+          document.getElementById('tc').textContent = '1';
+        } else if (min === -5) { // 14:00
+          els.lDb1.style.opacity = '1';
+          els.rDb1.style.opacity = '1';
+          els.db1Card.style.stroke = '#b8593d';
+          triggerSwell(els.db1Card);
+          termOut.innerHTML += termMarkup.listener + '\n';
+          document.getElementById('tc').textContent = '2';
+        } else if (min === -7) { // 13:58
+          els.chipDb1.style.opacity = '1';
+          triggerSwell(els.chipDb1);
+          termOut.innerHTML += termMarkup.hosts(1, 'db-1') + '\n';
+          document.getElementById('tc').textContent = '3';
+        } else if (min === -9) { // 13:56
+          els.chipDb2.style.opacity = '1';
+          els.db2Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipDb2);
+          document.getElementById('tc-hosts').textContent = '2';
+          document.getElementById('tc-hosts').classList.remove('bump');
+          void document.getElementById('tc-hosts').offsetWidth;
+          document.getElementById('tc-hosts').classList.add('bump');
+          document.getElementById('ti-hosts').textContent = 'db-1, db-2';
+        } else if (min === -11) { // 13:54
+          els.chipApp2.style.opacity = '1';
+          els.app2Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipApp2);
+          document.getElementById('tc-hosts').textContent = '3';
+          document.getElementById('tc-hosts').classList.remove('bump');
+          void document.getElementById('tc-hosts').offsetWidth;
+          document.getElementById('tc-hosts').classList.add('bump');
+          document.getElementById('ti-hosts').textContent = 'db-1, db-2, app-2';
+        } else if (min === -13) { // 13:52
+          els.chipApp1.style.opacity = '1';
+          els.app1Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipApp1);
+          document.getElementById('tc-hosts').textContent = '4';
+          document.getElementById('tc-hosts').classList.remove('bump');
+          void document.getElementById('tc-hosts').offsetWidth;
+          document.getElementById('tc-hosts').classList.add('bump');
+          document.getElementById('ti-hosts').textContent = 'db-1, db-2, app-2, app-1';
+        }
+        
+        await sleep(260, token);
+      }
+
+      // Phase 3: HOLD
+      if (!prefersReducedMotion) vhsStop(vhsContainer);
+      statusEl.textContent = '3 changes in the 15 minutes before the incident';
+      statusEl.style.color = 'var(--accent)';
+      await sleep(2500, token);
+
+      // Phase 4: PLAY
+      trackFill.style.transitionDuration = '420ms';
+      resetSchemaTo1350();
+      els.lDb1.classList.remove('gone');
+      els.lDb1.style.opacity = '1';
+      statusEl.textContent = '▶ Replay · 13:50 → 14:05';
+      statusEl.style.color = 'var(--ink)';
+      
+      for (let min = -15; min <= 0; min++) {
+        updateClock(min);
+        trackFill.style.width = `${(-min / 15) * 100}%`;
+        
+        if (min === -13) {
+          els.chipApp1.style.opacity = '1';
+          els.app1Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipApp1);
+          clearActiveGroups();
+          document.querySelector('[data-group="hosts"]').classList.add('active');
+        } else if (min === -11) {
+          els.chipApp2.style.opacity = '1';
+          els.app2Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipApp2);
+        } else if (min === -9) {
+          els.chipDb2.style.opacity = '1';
+          els.db2Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipDb2);
+        } else if (min === -7) {
+          els.chipDb1.style.opacity = '1';
+          els.db1Card.style.stroke = '#b8593d';
+          triggerSwell(els.chipDb1);
+        } else if (min === -5) {
+          els.lDb1.classList.add('gone');
+          els.lDb1.style.opacity = '1';
+          els.rDb1.style.opacity = '1';
+          els.db1Card.style.stroke = '#b8593d';
+          triggerSwell(els.db1Card);
+          clearActiveGroups();
+          document.querySelector('[data-group="listener"]').classList.add('active');
+        } else if (min === -4) {
+          els.vipPill.style.transform = '';
+          els.vipText.style.transform = '';
+          els.vipLine.setAttribute('x1', '946');
+          els.vipLine.setAttribute('y1', '300');
+          els.vipLine.setAttribute('x2', '970');
+          els.vipLine.setAttribute('y2', '219');
+          els.vipGhost.style.opacity = '1';
+          clearActiveGroups();
+          document.querySelector('[data-group="address"]').classList.add('active');
+        } else if (min === 0) {
+          clearActiveGroups();
+          chainSvg.classList.remove('dimmed');
+          els.incident.style.opacity = '1';
+          els.alertBadge.style.opacity = '1';
+          els.alertDot.classList.add('pulse');
+          els.app1Card.style.stroke = '#e5484d';
+          els.app2Card.style.stroke = '#e5484d';
+          statusEl.textContent = 'Incident 14:05 · orders fail with HTTP 503';
+          statusEl.style.color = '#e5484d';
+        }
+        
+        await sleep(420, token);
+      }
+
+      // Phase 5: CONCLUSION, only once the replay has shown the chain
+      showCause(schemaPanel);
+      await sleep(5500, token);
+      hideCause(schemaPanel);
+      await sleep(400, token);
+    }
+  } catch (e) {
+    if (e.message !== 'cancelled') throw e;
+  }
+}
+
+function showReducedMotion() {
+  showCause(schemaPanel);
+  updateClock(-15);
+  trackFill.style.width = '100%';
+  trackMarker.style.opacity = '1';
+  statusEl.textContent = '3 changes in the 15 minutes before the incident';
+  statusEl.style.color = 'var(--accent)';
+  chainSvg.classList.add('dimmed');
+  els.incident.style.opacity = '0.3';
+  els.alertBadge.style.opacity = '1';
+  els.vipGhost.style.opacity = '1';
+  els.lDb1.style.opacity = '1';
+  els.rDb1.style.opacity = '1';
+  els.chipDb1.style.opacity = '1';
+  els.chipDb2.style.opacity = '1';
+  els.chipApp2.style.opacity = '1';
+  els.chipApp1.style.opacity = '1';
+  els.db1Card.style.stroke = '#b8593d';
+  els.db2Card.style.stroke = '#b8593d';
+  els.app1Card.style.stroke = '#b8593d';
+  els.app2Card.style.stroke = '#b8593d';
+  
+  termOut.innerHTML = `<span class="term-accent">&gt;</span> change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}
+<span class="term-count">3</span> groups · newest first · not ranked
+${termMarkup.address}
+${termMarkup.listener}
+${termMarkup.hosts(4, 'db-1, db-2, app-2, app-1')}`;
+}
+
+termOut.addEventListener('mouseover', e => {
+  const group = e.target.closest('.term-group');
+  if (group) {
+    isHovering = true;
+    const type = group.getAttribute('data-group');
+    document.querySelectorAll('.fade-group').forEach(fg => {
+      if (fg.getAttribute('data-group') !== type) fg.classList.add('fade-out');
+    });
+  }
+});
+
+termOut.addEventListener('mouseout', e => {
+  const group = e.target.closest('.term-group');
+  if (group) {
+    isHovering = false;
+    document.querySelectorAll('.fade-group').forEach(fg => fg.classList.remove('fade-out'));
+  }
+});
+
+termOut.addEventListener('focusin', e => {
+  const group = e.target.closest('.term-group');
+  if (group) {
+    isHovering = true;
+    const type = group.getAttribute('data-group');
+    document.querySelectorAll('.fade-group').forEach(fg => {
+      if (fg.getAttribute('data-group') !== type) fg.classList.add('fade-out');
+    });
+  }
+});
+
+termOut.addEventListener('focusout', e => {
+  const group = e.target.closest('.term-group');
+  if (group) {
+    isHovering = false;
+    document.querySelectorAll('.fade-group').forEach(fg => fg.classList.remove('fade-out'));
+  }
+});
+
+btnReplay.addEventListener('click', () => {
+  if (prefersReducedMotion) return;
+  runToken++;
+  isFirstLoop = true;
+  resetTo1405();
+  runLoop(runToken);
+});
+
+function updatePaused() {
+  const r = schemaPanel.getBoundingClientRect();
+  const inView = r.bottom > 0 && r.top < window.innerHeight;
+  isPaused = document.hidden || !inView;
+}
+document.addEventListener('visibilitychange', updatePaused);
+window.addEventListener('scroll', updatePaused, { passive: true });
+window.addEventListener('resize', updatePaused);
+updatePaused();
+
+if (prefersReducedMotion) {
+  showReducedMotion();
+} else {
+  runToken++;
+  runLoop(runToken);
+}
+
+</script>
+<div class="page-rest">
+  <!-- 1. Quickstart -->
+  <div class="section theme-dark">
+    <div class="container">
+      <h2>Try it in two minutes</h2>
+      <p>One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
+      
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre id="quickstart-code">V=v0.27.0 P=linux_amd64
 curl -fsSL https://github.com/toise-dev/toise/releases/download/$V/toise_${V}_$P.tar.gz | tar -xz
 cd toise_${V}_$P
-./toise-server --data-dir ./toise-data &amp;
-./toise-probe --producer agent-a</code></pre>
-          <p>
-            Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or
-            connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.
-            Set <code>P</code> to <code>darwin_arm64</code>,
-            <code>darwin_amd64</code> or <code>linux_arm64</code> for other
-            platforms.
-          </p>
-          <p class="qs-note">
-            The server binds to localhost with no authentication by default.
-            The <a href="/docs/latest/installation/">installation guide</a> covers
-            checksums, the Docker image, and authentication and TLS for an exposed
-            deployment.
-          </p>
-        </section>
+./toise-server --data-dir ./toise-data &
+./toise-probe --producer agent-a</pre>
+      </div>
+      
+      <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
+      <p>Set <code>P</code> to <code>darwin_arm64</code>, <code>darwin_amd64</code> or <code>linux_arm64</code> for other platforms.</p>
+      <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
+    </div>
+  </div>
 
-        <hr class="divider" />
+  <!-- 2. Why Toise -->
+  <div class="section">
+    <div class="container">
+      <h2>Why Toise</h2>
+      <p class="lead-text">Modern observability stacks have closed the visibility gap for applications, hosts, containers, and services. The living inventory of the underlying infrastructure — what exists, how it connects, and how it changes over time — remains a blind spot. Toise fills it: the missing inventory-and-topology brick of the open-source observability stack, designed so an AI assistant can answer an operator's questions about it directly.</p>
+      <div class="stack-chips">
+        <span class="chip">OpenTelemetry</span>
+        <span class="chip">VictoriaMetrics</span>
+        <span class="chip">Grafana</span>
+        <span class="chip">Loki</span>
+        <span class="chip">Tempo</span>
+        <span class="chip highlight">Toise</span>
+      </div>
+    </div>
+  </div>
 
-        <section>
-          <h2>Why Toise</h2>
-          <p>
-            Modern observability stacks have closed the visibility gap for
-            applications, hosts, containers, and services. The living inventory
-            of the underlying infrastructure — what exists, how it connects, and
-            how it changes over time — remains a blind spot. Toise fills it: the
-            missing inventory-and-topology brick of the open-source
-            observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki,
-            Tempo), designed so an AI assistant can answer an operator's
-            questions about it directly.
-          </p>
-        </section>
+  <!-- 3. How it works -->
+  <div class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <p>Toise is a pipeline, not a poller. Telemetry flows in as OpenTelemetry entity events over OTLP; Toise records every change and serves the resulting graph to humans and machines alike.</p>
+      
+      <div class="pipeline" style="margin-top: 32px;">
+        <div class="pipeline-step">
+          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Producers</div>
+          <h3>OpenTelemetry producers</h3>
+          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">Host and network agents emit OTLP entity events for the types in Toise's registry. Toise runs no collectors and speaks no device protocols itself — emitting those events is the producers' job.</p>
+        </div>
+        <div class="pipeline-step">
+          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Ingest & store</div>
+          <h3>Durable event log</h3>
+          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">The OTLP receiver appends every observation to an append-only, event-sourced log — the system of record for what was seen and when.</p>
+        </div>
+        <div class="pipeline-step">
+          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Project</div>
+          <h3>Live, time-aware graph</h3>
+          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">A projection replays the log into an in-memory graph of entities and relationships — current state, with the full history one step away.</p>
+        </div>
+        <div class="pipeline-step">
+          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Query</div>
+          <h3>GraphQL & MCP</h3>
+          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">Read the same graph two ways: a GraphQL API for humans, dashboards, and tools — and a native MCP server your AI assistant drives directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <hr class="divider" />
+  <!-- 4. What it does -->
+  <div class="section">
+    <div class="container">
+      <h2>What it does</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Built for your AI assistant</h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise ships a native MCP server. Your LLM queries it on your behalf to answer questions about inventory, topology, dependencies, and what changed — in plain language.</p>
+        </div>
+        <div class="card">
+          <h3>OpenTelemetry-native ingestion</h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise ingests OpenTelemetry entity events over OTLP, following the entity data model, which is still at Development status upstream. It runs no collectors of its own and adds no proprietary protocol; where it extends the model, the docs say so.</p>
+        </div>
+        <div class="card">
+          <h3>Temporal by construction</h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced and bi-temporal. Not just the current state: what changed, why it differs from yesterday, and the full timeline of any entity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <section>
-          <h2>See it as a graph</h2>
-          <p class="lead">
-            Entities and the relationships between them — hosts, processes,
-            interfaces, addresses, and the edges that link them — the way Toise
-            holds them. Drag the nodes to rearrange them, and switch between a
-            single host and a multi-site (on-prem + cloud) topology. Sketches,
-            of course — the real graph is whatever your producers emit.
-          </p>
-          <div class="graph-toggle" id="graph-toggle" hidden>
-            <button type="button" data-set="host" aria-pressed="true">
-              Single host
-            </button>
-            <button type="button" data-set="multisite" aria-pressed="false">
-              Multi-site · on-prem + cloud
-            </button>
-          </div>
-          <figure class="graphwrap" id="entity-graph">
-            <svg
-              class="graph"
-              viewBox="0 0 640 460"
-              role="img"
-              aria-label="An entity graph: the processes nginx and postgres run on the host web-server-1; its interface eth0 carries an address and the nginx listener, and is connected to a port of the switch core-sw, whose other port connects to the interface of a second host."
-            >
-              <g class="gfloat">
-                <!-- edges -->
-                <line class="gedge" x1="120" y1="115" x2="250" y2="230" />
-                <line class="gedge rev" x1="120" y1="345" x2="250" y2="230" />
-                <line class="gedge" x1="250" y1="230" x2="330" y2="330" />
-                <line class="gedge rev" x1="160" y1="420" x2="330" y2="330" />
-                <line class="gedge" x1="270" y1="420" x2="330" y2="330" />
-                <line class="gedge rev" x1="330" y1="330" x2="440" y2="300" />
-                <line class="gedge" x1="520" y1="250" x2="440" y2="300" />
-                <line class="gedge rev" x1="520" y1="250" x2="560" y2="175" />
-                <line class="gedge" x1="560" y1="175" x2="600" y2="110" />
-                <line class="gedge rev" x1="520" y1="60" x2="600" y2="110" />
-
-                <!-- edge labels -->
-                <g>
-                  <rect class="gelabel-bg" x="162" y="164" width="46" height="14" rx="3" />
-                  <text class="gelabel" x="185" y="174">runs_on</text>
-                </g>
-                <g>
-                  <rect class="gelabel-bg" x="251" y="273" width="78" height="14" rx="3" />
-                  <text class="gelabel" x="290" y="283">has_interface</text>
-                </g>
-                <g>
-                  <rect class="gelabel-bg" x="350" y="300" width="74" height="14" rx="3" />
-                  <text class="gelabel" x="387" y="310">connected_to</text>
-                </g>
-                <g>
-                  <rect class="gelabel-bg" x="207" y="368" width="62" height="14" rx="3" />
-                  <text class="gelabel" x="238" y="378">listens_on</text>
-                </g>
-
-                <!-- pulsing halos -->
-                <circle class="ghalo" cx="250" cy="230" r="22" />
-                <circle class="ghalo" cx="520" cy="60" r="20" style="animation-delay: 1.1s" />
-                <circle class="ghalo" cx="520" cy="250" r="16" style="animation-delay: 2.1s" />
-
-                <!-- nodes -->
-                <circle class="n-host" cx="250" cy="230" r="22" />
-                <circle class="n-host" cx="520" cy="60" r="20" />
-                <circle class="n-proc" cx="120" cy="115" r="14" />
-                <circle class="n-proc" cx="120" cy="345" r="14" />
-                <circle class="n-proc" cx="160" cy="420" r="12" />
-                <circle class="n-dev" cx="520" cy="250" r="16" />
-                <circle class="n-net" cx="330" cy="330" r="11" />
-                <circle class="n-net" cx="270" cy="420" r="9" />
-                <circle class="n-net" cx="440" cy="300" r="9" />
-                <circle class="n-net" cx="560" cy="175" r="9" />
-                <circle class="n-net" cx="600" cy="110" r="9" />
-
-                <!-- node labels -->
-                <text class="glabel host" x="250" y="273">web-server-1</text>
-                <text class="glabel host" x="520" y="34">app-server-2</text>
-                <text class="glabel" x="120" y="143">nginx</text>
-                <text class="glabel" x="120" y="373">postgres</text>
-                <text class="glabel" x="160" y="446">nginx :80</text>
-                <text class="glabel" x="520" y="278">core-sw</text>
-                <text class="glabel" x="345" y="356">eth0</text>
-                <text class="glabel" x="270" y="446">10.0.2.7</text>
-                <text class="glabel" x="440" y="326">ge-0/1</text>
-                <text class="glabel" x="530" y="182">ge-0/2</text>
-                <text class="glabel" x="625" y="114">eth0</text>
-              </g>
-            </svg>
-          </figure>
-          <ul class="graph-legend">
-            <li><span class="lg lg-host"></span>host</li>
-            <li><span class="lg lg-proc"></span>process / service</li>
-            <li><span class="lg lg-db"></span>database</li>
-            <li><span class="lg lg-dev"></span>network device</li>
-            <li><span class="lg lg-net"></span>interface / address</li>
-          </ul>
-          <p class="demo-caption">
-            Illustrative — colour is the entity type, each edge a typed
-            relationship. Hover a node to focus its neighbours; drag to explore.
-          </p>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>How it works</h2>
-          <p class="lead">
-            Toise is a pipeline, not a poller. Telemetry flows in as
-            OpenTelemetry entity events over OTLP; Toise records every change and
-            serves the resulting graph to humans and machines alike.
-          </p>
-          <div class="flow">
-            <div class="flow-step">
-              <span class="step-kind">Producers</span>
-              <h3>OpenTelemetry producers</h3>
-              <p>
-                Host and network agents emit OTLP entity events for the types in
-                Toise's registry. Toise runs no collectors and speaks no device
-                protocols itself — emitting those events is the producers' job.
-              </p>
-            </div>
-            <div class="flow-arrow" aria-hidden="true">▼</div>
-            <div class="flow-step">
-              <span class="step-kind">Ingest &amp; store</span>
-              <h3>Durable event log</h3>
-              <p>
-                The OTLP receiver appends every observation to an append-only,
-                event-sourced log — the system of record for what was seen and
-                when.
-              </p>
-            </div>
-            <div class="flow-arrow" aria-hidden="true">▼</div>
-            <div class="flow-step">
-              <span class="step-kind">Project</span>
-              <h3>Live, time-aware graph</h3>
-              <p>
-                A projection replays the log into an in-memory graph of entities
-                and relationships — current state, with the full history one
-                step away.
-              </p>
-            </div>
-            <div class="flow-arrow" aria-hidden="true">▼</div>
-            <div class="flow-step">
-              <span class="step-kind">Query</span>
-              <h3>GraphQL &amp; MCP</h3>
-              <p>
-                Read the same graph two ways: a GraphQL API for humans,
-                dashboards, and tools — and a native MCP server your AI
-                assistant drives directly.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>What it does</h2>
-          <div class="cols">
-            <div>
-              <h3>Built for your AI assistant</h3>
-              <p>
-                Toise ships a native MCP server. Your LLM queries it on your
-                behalf to answer questions about inventory, topology,
-                dependencies, and what changed — in plain language.
-              </p>
-            </div>
-            <div>
-              <h3>OpenTelemetry-native ingestion</h3>
-              <p>
-                Toise ingests OpenTelemetry entity events over OTLP, following
-                the entity data model, which is still at Development status
-                upstream. It runs no collectors of its own and adds no
-                proprietary protocol; where it extends the model, the docs say so.
-              </p>
-            </div>
-            <div>
-              <h3>Temporal by construction</h3>
-              <p>
-                Event-sourced and bi-temporal. Not just the current state: what
-                changed, why it differs from yesterday, and the full timeline of
-                any entity.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Two ways to query the graph</h2>
-          <p class="lead">
-            One read model, two surfaces. A GraphQL API for people and tools,
-            and a Model Context Protocol server with typed tools your AI
-            assistant calls on your behalf.
-          </p>
-
-          <div class="codecard">
-            <div class="cc-bar">GraphQL · for humans, dashboards &amp; tools</div>
-            <pre><code><span class="c"># the same graph, queried directly</span>
+  <!-- 5. Two ways to query -->
+  <div class="section">
+    <div class="container">
+      <h2>Two ways to query the graph</h2>
+      <p>One read model, two surfaces. A GraphQL API for people and tools, and a Model Context Protocol server with typed tools your AI assistant calls on your behalf.</p>
+      
+      <div class="grid-2" style="margin-top: 32px;">
+        <div>
+          <div style="color: var(--c-muted); font-size: 0.85rem; margin-bottom: 8px;">GraphQL · for humans, dashboards & tools</div>
+          <div class="terminal" style="margin-top: 0; background: var(--c-card-light); border-color: var(--c-line);">
+            <pre style="color: var(--c-ink);"># the same graph, queried directly
 query {
-  <span class="k">entity</span>(id: "db-07") {
+  entity(id: "db-07") {
     label
     types
     relations { label type }
   }
-  <span class="k">recentChanges</span>(within: "1h") {
+  recentChanges(within: "1h") {
     edges { node { changeType entity { label } eventTime } }
   }
-}</code></pre>
+}</pre>
           </div>
-
-          <h3 class="sub">MCP tools your assistant can call</h3>
-          <div class="tools">
-            <div class="tool">
-              <code>find_entities</code><span>filter by type and attributes</span>
-            </div>
-            <div class="tool">
-              <code>get_entity</code><span>fetch one entity by id, with operator annotations</span>
-            </div>
-            <div class="tool">
-              <code>get_neighbors</code><span>traverse relationships, depth-bounded</span>
-            </div>
-            <div class="tool">
-              <code>entity_history</code><span>timeline of an entity, with audit view</span>
-            </div>
-            <div class="tool">
-              <code>recent_changes</code><span>what changed in a window, budgeted + digested</span>
-            </div>
-            <div class="tool">
-              <code>graph_diff</code><span>net difference between two instants, flapping surfaced</span>
-            </div>
-            <div class="tool">
-              <code>find_path</code><span>shortest path between two entities, or a true "not connected" that names what both ends share</span>
-            </div>
-            <div class="tool">
-              <code>telemetry_keys</code><span>the join keys to this entity's metrics and logs</span>
-            </div>
-            <div class="tool">
-              <code>impact_of</code><span>blast radius of a failure, direction-aware per relation type</span>
-            </div>
-            <div class="tool">
-              <code>describe_type</code><span>zoom on one entity type — observed shape and edges</span>
-            </div>
-            <div class="tool">
-              <code>describe_schema</code><span>summary + per-type counts to orient the model</span>
-            </div>
-            <div class="tool">
-              <code>annotate_entity</code><span>attach operator notes as an overlay — the one write</span>
-            </div>
-          </div>
-
-          <p class="lead">
-            Beyond the tools, the server exposes MCP <strong>resources</strong>
-            (the live schema and a per-entity view, pinnable as context) and
-            ready-made <strong>prompts</strong> for common operator workflows
-            (investigate an incident, blast radius, explain an entity).
-          </p>
-
-          <ul class="asks">
-            <li>"What changed in the network in the last hour?"</li>
-            <li>"What is different now compared to this morning — and what flapped?"</li>
-            <li>"If leaf-sw-3 goes down, what loses connectivity?"</li>
-            <li>"Show db-07's dependencies as they were last Tuesday."</li>
-            <li>"What did we know about this host at 09:00 — not what we know now?"</li>
-          </ul>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Or just look at it</h2>
-          <p class="lead">
-            Sometimes you don't want a query or an assistant — you want to
-            <em>see</em> the graph. Toise ships a built-in, zero-dependency debug
-            UI to inspect an entity, its neighbors, and its full history
-            directly. It's a developer aid, not a dashboard product — reading the
-            same graph that GraphQL and MCP do.
-          </p>
-          <figure class="browser">
-            <div class="browser-bar" aria-hidden="true">
-              <div class="browser-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="browser-url">127.0.0.1:8080/entity</div>
-            </div>
-            <img
-              src="/assets/debug-ui-entity.png"
-              width="1024"
-              height="759"
-              loading="lazy"
-              alt="Toise debug UI showing the host web-server-1 — its identity and attributes, its neighbors (eth0, nginx, postgres) linked by structural relations, and its full change history oldest-first."
-            />
-          </figure>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Built temporal, not snapshot</h2>
-          <div class="cols cols-2">
-            <div>
-              <h3>Two timelines, on purpose</h3>
-              <p>
-                Every event records both when it happened (<em>event time</em>)
-                and when Toise learned it (<em>recorded time</em>). Ask for the
-                reality view — “how was it last Tuesday?” — or the audit view —
-                “what did we know at 09:00?” Bi-temporal by construction.
-              </p>
-            </div>
-            <div>
-              <h3>An identity you can carry</h3>
-              <p>
-                An entity is its identifying attributes, nothing else. A renamed
-                host stays the same host, because a name is descriptive; a change
-                to an identifying key is a different entity, and nothing links the
-                old one to the new unless a producer says so. Every replica
-                computes the same <code>identity_fingerprint</code> from those
-                attributes: that is the handle to store and to carry between
-                calls. The local id is a detail, re-minted after fifteen minutes
-                of silence.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Roadmap</h2>
-          <p class="lead">
-            High-level direction. Dates are targets, not commitments — they
-            shift as the design firms up and as we learn from early deployments.
-          </p>
-          <ul class="timeline">
-            <li class="tl">
-              <div class="tl-when">Foundations <span class="tag">done</span></div>
-              <p>
-                Event-sourced graph store, an OpenTelemetry-aligned entity
-                model, OTLP ingestion, real-time subscriptions, the GraphQL +
-                MCP read surfaces, a debug UI, and a public demo scenario.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Operational foundations &amp; multi-tenancy <span class="tag">done</span></div>
-              <p>
-                Bearer-token auth with per-tenant authorization, TLS, multi-tenant
-                isolation, operational endpoints and metrics, retention and
-                snapshots, plus release binaries and a Docker image.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Time travel &amp; the producer SDK <span class="tag">done</span></div>
-              <p>
-                As-of event-time queries across MCP and GraphQL, impact analysis,
-                and the first public producer SDK with a conformance kit.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Integration &amp; stability <span class="tag">done</span></div>
-              <p>
-                Operator annotations (a <code>get_entity</code> overlay and the
-                first GraphQL mutation), MCP resources and prompts, read-only and
-                ingest-only token roles, response verbosity tiers, a conformance
-                CLI plus a producer directory, and a pinned, documented API surface.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Connection topology <span class="tag">done</span></div>
-              <p>
-                Who depends on whom: a producer asserts a durable
-                <code>depends_on</code> edge to an observable network endpoint,
-                and the graph resolves it to the remote listener at read time,
-                never writing the join back. The same graph answers "what does
-                this service depend on?" and "who connects to it?".
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Producer ecosystem &amp; stabilisation <span class="tag">now</span></div>
-              <p>
-                More OpenTelemetry producers emitting entity events across host,
-                network, virtualization, directory and cloud inventory sources,
-                and an API and data model stabilised toward 1.0 by what real
-                deployments exercise.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Toward 1.0 <span class="tag">next</span></div>
-              <p>
-                A release candidate once the public surfaces (the wire contract,
-                GraphQL, the MCP tools, resources and prompts) have settled across
-                real deployments, plus the hardening and operability work that
-                production use surfaces.
-              </p>
-            </li>
-            <li class="tl">
-              <div class="tl-when">Beyond</div>
-              <p>
-                Federation across sites, richer graph-query semantics, and a
-                wider integration ecosystem.
-              </p>
-            </li>
-          </ul>
-          <p class="lead">
-            See the
-            <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md"
-              >full roadmap</a
-            >
-            for detail.
-          </p>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>FAQ</h2>
-          <div class="faq">
-            <details>
-              <summary>Is Toise ready for production?</summary>
-              <p>
-                Toise is alpha and pre-1.0: the data model and APIs can still
-                change between releases. The host model runs in production; the
-                network topology model runs in one production deployment and is
-                still stabilising. Bearer-token auth with per-tenant authorization,
-                TLS, multi-tenant isolation, release binaries and a Docker image
-                ship today. It binds to localhost by default; auth and TLS are
-                opt-in for exposed deployments.
-              </p>
-            </details>
-            <details>
-              <summary>Does Toise collect data from my devices?</summary>
-              <p>
-                No. Toise ingests OpenTelemetry entity events sent over OTLP; it
-                runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or
-                cloud APIs — is the producers' job.
-              </p>
-            </details>
-            <details>
-              <summary>How is this different from a CMDB?</summary>
-              <p>
-                A CMDB is usually hand-curated and point-in-time. Toise is
-                event-sourced and bi-temporal: it's populated from telemetry,
-                and you can query any past state and exactly what changed — not
-                just the present.
-              </p>
-            </details>
-            <details>
-              <summary>What is MCP?</summary>
-              <p>
-                The Model Context Protocol — an open standard that lets an AI
-                assistant call tools. Toise ships a native MCP server (on the
-                official Go SDK) over HTTP and stdio, so assistants like Claude
-                Desktop can read the graph on your behalf.
-              </p>
-            </details>
-            <details>
-              <summary>Is Toise tied to a particular agent or vendor?</summary>
-              <p>
-                No. Any producer that emits OpenTelemetry entity events over OTLP
-                works, for the entity and relation types in Toise's registry
-                (listed in the <a href="/docs/latest/data-model/">data model</a>);
-                the <code>accept_unknown_types</code> option also accepts other
-                types, still validated for shape and counted on
-                <code>/metrics</code>.
-                <code>toise-probe</code> ships with every release, and
-                <a href="https://agent.senhub.io">senhub-agent</a> is one external
-                producer.
-              </p>
-            </details>
-            <details>
-              <summary>Where does it fit in the observability stack?</summary>
-              <p>
-                It's the missing inventory-and-topology brick alongside
-                OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the
-                live map of what exists and how it connects, over time.
-              </p>
-            </details>
-          </div>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Status</h2>
-          <p>
-            Toise is alpha and pre-1.0. The engine, OTLP ingestion, GraphQL and
-            MCP surfaces, auth, and multi-tenancy are in place. The host model
-            runs in production; the network topology model runs in one
-            production deployment and is still stabilising. The data model and
-            APIs can still change between releases — expect breaking changes
-            until 1.0, each one stated in the changelog with its upgrade note.
-          </p>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Follow along</h2>
-          <p>
-            Toise is built in the open. Try it, open an issue when something
-            does not fit your infrastructure, and watch the roadmap to see what
-            is landing next. A star on GitHub also tells us the direction
-            resonates.
-          </p>
-          <div class="buttons">
-            <a class="btn btn-primary" href="https://github.com/toise-dev/toise"
-              >Toise on GitHub</a
-            >
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md"
-              >Read the roadmap</a
-            >
-          </div>
-        </section>
-
-        <hr class="divider" />
-
-        <section>
-          <h2>Want this operated at scale?</h2>
-          <p>
-            Toise is built and maintained by Sensor Factory, who design and run
-            modern observability for mid-market and enterprise teams. If you'd
-            like help putting an AI-queryable infrastructure graph into
-            production, let's talk.
-          </p>
-          <div class="buttons">
-            <a class="btn btn-primary" href="https://sensorfactory.fr/en/contact-us/">Talk to Sensor Factory</a>
-          </div>
-        </section>
-      </main>
-
-      <hr class="divider" />
-
-      <footer>
-        <div class="copy">
-          © 2026 Toise contributors. Released under the Apache License 2.0.
-          Initiated and primarily maintained by
-          <a href="https://sensorfactory.fr">Sensor Factory</a>.
         </div>
-        <nav aria-label="Footer">
-          <a href="https://github.com/toise-dev/toise">GitHub</a>
-          <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md"
-            >Roadmap</a
-          >
-          <a href="https://sensorfactory.fr">Sensor Factory</a>
-        </nav>
+        <div>
+          <h3>MCP tools your assistant can call</h3>
+          <div class="tools-list">
+            <div class="tool-item"><strong>find_entities</strong><span>filter by type and attributes</span></div>
+            <div class="tool-item"><strong>get_entity</strong><span>fetch one entity by id, with operator annotations</span></div>
+            <div class="tool-item"><strong>get_neighbors</strong><span>traverse relationships, depth-bounded</span></div>
+            <div class="tool-item"><strong>entity_history</strong><span>timeline of an entity, with audit view</span></div>
+            <div class="tool-item"><strong>recent_changes</strong><span>what changed in a window, budgeted + digested</span></div>
+            <div class="tool-item"><strong>graph_diff</strong><span>net difference between two instants, flapping surfaced</span></div>
+            <div class="tool-item"><strong>find_path</strong><span>shortest path between two entities, or a true "not connected"</span></div>
+            <div class="tool-item"><strong>telemetry_keys</strong><span>the join keys to this entity's metrics and logs</span></div>
+            <div class="tool-item"><strong>impact_of</strong><span>blast radius of a failure, direction-aware per relation type</span></div>
+            <div class="tool-item"><strong>describe_type</strong><span>zoom on one entity type — observed shape and edges</span></div>
+            <div class="tool-item"><strong>describe_schema</strong><span>summary + per-type counts to orient the model</span></div>
+            <div class="tool-item"><strong>annotate_entity</strong><span>attach operator notes as an overlay — the one write</span></div>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--c-muted);">Beyond the tools, the server exposes MCP resources (the live schema and a per-entity view, pinnable as context) and ready-made prompts for common operator workflows (investigate an incident, blast radius, explain an entity).</p>
+          <div class="prompts">
+            <div class="prompt-chip">"What changed in the network in the last hour?"</div>
+            <div class="prompt-chip">"What is different now compared to this morning — and what flapped?"</div>
+            <div class="prompt-chip">"If leaf-sw-3 goes down, what loses connectivity?"</div>
+            <div class="prompt-chip">"Show db-07's dependencies as they were last Tuesday."</div>
+            <div class="prompt-chip">"What did we know about this host at 09:00 — not what we know now?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. See it as a graph -->
+  <div class="section">
+    <div class="container">
+      <h2>See it as a graph</h2>
+      <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Drag the nodes to rearrange them, and switch between a single host and a multi-site (on-prem + cloud) topology. Sketches, of course — the real graph is whatever your producers emit.</p>
+
+      <div class="graph-toggle" id="graph-toggle" hidden>
+        <button type="button" data-set="host" aria-pressed="true">
+          Single host
+        </button>
+        <button type="button" data-set="multisite" aria-pressed="false">
+          Multi-site · on-prem + cloud
+        </button>
+      </div>
+      <figure class="graphwrap" id="entity-graph">
+        <svg
+          class="graph"
+          viewBox="0 0 640 460"
+          role="img"
+          aria-label="An entity graph: the processes nginx and postgres run on the host web-server-1; its interface eth0 carries an address and the nginx listener, and is connected to a port of the switch core-sw, whose other port connects to the interface of a second host."
+        >
+          <g class="gfloat">
+            <!-- edges -->
+            <line class="gedge" x1="120" y1="115" x2="250" y2="230" />
+            <line class="gedge rev" x1="120" y1="345" x2="250" y2="230" />
+            <line class="gedge" x1="250" y1="230" x2="330" y2="330" />
+            <line class="gedge rev" x1="160" y1="420" x2="330" y2="330" />
+            <line class="gedge" x1="270" y1="420" x2="330" y2="330" />
+            <line class="gedge rev" x1="330" y1="330" x2="440" y2="300" />
+            <line class="gedge" x1="520" y1="250" x2="440" y2="300" />
+            <line class="gedge rev" x1="520" y1="250" x2="560" y2="175" />
+            <line class="gedge" x1="560" y1="175" x2="600" y2="110" />
+            <line class="gedge rev" x1="520" y1="60" x2="600" y2="110" />
+
+            <!-- edge labels -->
+            <g>
+              <rect class="gelabel-bg" x="162" y="164" width="46" height="14" rx="3" />
+              <text class="gelabel" x="185" y="174">runs_on</text>
+            </g>
+            <g>
+              <rect class="gelabel-bg" x="251" y="273" width="78" height="14" rx="3" />
+              <text class="gelabel" x="290" y="283">has_interface</text>
+            </g>
+            <g>
+              <rect class="gelabel-bg" x="350" y="300" width="74" height="14" rx="3" />
+              <text class="gelabel" x="387" y="310">connected_to</text>
+            </g>
+            <g>
+              <rect class="gelabel-bg" x="207" y="368" width="62" height="14" rx="3" />
+              <text class="gelabel" x="238" y="378">listens_on</text>
+            </g>
+
+            <!-- pulsing halos -->
+            <circle class="ghalo" cx="250" cy="230" r="22" />
+            <circle class="ghalo" cx="520" cy="60" r="20" style="animation-delay: 1.1s" />
+            <circle class="ghalo" cx="520" cy="250" r="16" style="animation-delay: 2.1s" />
+
+            <!-- nodes -->
+            <circle class="n-host" cx="250" cy="230" r="22" />
+            <circle class="n-host" cx="520" cy="60" r="20" />
+            <circle class="n-proc" cx="120" cy="115" r="14" />
+            <circle class="n-proc" cx="120" cy="345" r="14" />
+            <circle class="n-proc" cx="160" cy="420" r="12" />
+            <circle class="n-dev" cx="520" cy="250" r="16" />
+            <circle class="n-net" cx="330" cy="330" r="11" />
+            <circle class="n-net" cx="270" cy="420" r="9" />
+            <circle class="n-net" cx="440" cy="300" r="9" />
+            <circle class="n-net" cx="560" cy="175" r="9" />
+            <circle class="n-net" cx="600" cy="110" r="9" />
+
+            <!-- node labels -->
+            <text class="glabel host" x="250" y="273">web-server-1</text>
+            <text class="glabel host" x="520" y="34">app-server-2</text>
+            <text class="glabel" x="120" y="143">nginx</text>
+            <text class="glabel" x="120" y="373">postgres</text>
+            <text class="glabel" x="160" y="446">nginx :80</text>
+            <text class="glabel" x="520" y="278">core-sw</text>
+            <text class="glabel" x="345" y="356">eth0</text>
+            <text class="glabel" x="270" y="446">10.0.2.7</text>
+            <text class="glabel" x="440" y="326">ge-0/1</text>
+            <text class="glabel" x="530" y="182">ge-0/2</text>
+            <text class="glabel" x="625" y="114">eth0</text>
+          </g>
+        </svg>
+      </figure>
+      <ul class="graph-legend">
+        <li><span class="lg lg-host"></span>host</li>
+        <li><span class="lg lg-proc"></span>process / service</li>
+        <li><span class="lg lg-db"></span>database</li>
+        <li><span class="lg lg-dev"></span>network device</li>
+        <li><span class="lg lg-net"></span>interface / address</li>
+      </ul>
+      <p class="demo-caption">
+        Illustrative — colour is the entity type, each edge a typed relationship.
+        Hover a node to focus its neighbours; drag to explore.
+      </p>
+    </div>
+  </div>
+
+  <!-- 7. Or just look at it -->
+  <div class="section">
+    <div class="container">
+      <h2>Or just look at it</h2>
+      <p class="lead-text">Sometimes you don't want a query or an assistant — you want to <em>see</em> the graph. Toise ships a built-in, zero-dependency debug UI to inspect an entity, its neighbors, and its full history directly. It's a developer aid, not a dashboard product — reading the same graph that GraphQL and MCP do.</p>
+
+      <figure class="browser">
+        <div class="browser-bar" aria-hidden="true">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">127.0.0.1:8080/entity</div>
+        </div>
+        <img
+          src="/assets/debug-ui-entity.png"
+          width="1024"
+          height="759"
+          loading="lazy"
+          alt="Toise debug UI showing the host web-server-1 — its identity and attributes, its neighbors (eth0, nginx, postgres) linked by structural relations, and its full change history oldest-first."
+        />
+      </figure>
+    </div>
+  </div>
+
+  <!-- 8. Built temporal -->
+  <div class="section">
+    <div class="container">
+      <h2>Built temporal, not snapshot</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Two timelines, on purpose</h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Every event records both when it happened (event time) and when Toise learned it (recorded time). Ask for the reality view — “how was it last Tuesday?” — or the audit view — “what did we know at 09:00?” Bi-temporal by construction.</p>
+          <div style="margin-top: 24px; text-align: center;">
+            <svg width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="10" y1="20" x2="190" y2="20" stroke="var(--c-line)" stroke-width="2"/>
+              <line x1="10" y1="60" x2="190" y2="60" stroke="var(--c-line)" stroke-width="2"/>
+              <circle cx="80" cy="20" r="6" fill="var(--c-terra)"/>
+              <circle cx="120" cy="60" r="6" fill="var(--c-muted)"/>
+              <line x1="80" y1="20" x2="120" y2="60" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="10" y="12" fill="var(--c-muted)" font-size="10" font-family="var(--font-sans)">Event time</text>
+              <text x="10" y="52" fill="var(--c-muted)" font-size="10" font-family="var(--font-sans)">Recorded time</text>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <h3>An identity you can carry</h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">An entity is its identifying attributes, nothing else. A renamed host stays the same host, because a name is descriptive; a change to an identifying key is a different entity, and nothing links the old one to the new unless a producer says so. Every replica computes the same <code>identity_fingerprint</code> from those attributes: that is the handle to store and to carry between calls. The local id is a detail, re-minted after fifteen minutes of silence.</p>
+          <div style="margin-top: 24px; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; color: var(--c-ink);">
+            <div style="text-decoration: line-through; color: var(--c-muted);">host-old-name</div>
+            <div>host-new-name</div>
+            <div style="margin-top: 8px; background: var(--c-paper); padding: 4px 8px; border-radius: 4px; display: inline-block; border: 1px solid var(--c-line);">fp: a7b8c9d0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Roadmap -->
+  <div class="section">
+    <div class="container">
+      <h2>Roadmap</h2>
+      <p>High-level direction. Dates are targets, not commitments — they shift as the design firms up and as we learn from early deployments.</p>
+      
+      <div class="roadmap" style="margin-top: 32px;">
+        <div class="roadmap-item done">
+          <h3>Foundations <span class="status-pill done">done</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced graph store, an OpenTelemetry-aligned entity model, OTLP ingestion, real-time subscriptions, the GraphQL + MCP read surfaces, a debug UI, and a public demo scenario.</p>
+        </div>
+        <div class="roadmap-item done">
+          <h3>Operational foundations & multi-tenancy <span class="status-pill done">done</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, operational endpoints and metrics, retention and snapshots, plus release binaries and a Docker image.</p>
+        </div>
+        <div class="roadmap-item done">
+          <h3>Time travel & the producer SDK <span class="status-pill done">done</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">As-of event-time queries across MCP and GraphQL, impact analysis, and the first public producer SDK with a conformance kit.</p>
+        </div>
+        <div class="roadmap-item done">
+          <h3>Integration & stability <span class="status-pill done">done</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Operator annotations (a <code>get_entity</code> overlay and the first GraphQL mutation), MCP resources and prompts, read-only and ingest-only token roles, response verbosity tiers, a conformance CLI plus a producer directory, and a pinned, documented API surface.</p>
+        </div>
+        <div class="roadmap-item done">
+          <h3>Connection topology <span class="status-pill done">done</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Who depends on whom: a producer asserts a durable <code>depends_on</code> edge to an observable network endpoint, and the graph resolves it to the remote listener at read time, never writing the join back. The same graph answers "what does this service depend on?" and "who connects to it?".</p>
+        </div>
+        <div class="roadmap-item now">
+          <h3>Producer ecosystem & stabilisation <span class="status-pill now">now</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">More OpenTelemetry producers emitting entity events across host, network, virtualization, directory and cloud inventory sources, and an API and data model stabilised toward 1.0 by what real deployments exercise.</p>
+        </div>
+        <div class="roadmap-item next">
+          <h3>Toward 1.0 <span class="status-pill next">next</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">A release candidate once the public surfaces (the wire contract, GraphQL, the MCP tools, resources and prompts) have settled across real deployments, plus the hardening and operability work that production use surfaces.</p>
+        </div>
+        <div class="roadmap-item beyond">
+          <h3>Beyond <span class="status-pill beyond">beyond</span></h3>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Federation across sites, richer graph-query semantics, and a wider integration ecosystem.</p>
+        </div>
+      </div>
+      <p style="margin-top: 24px;">See the <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">full roadmap</a> for detail.</p>
+    </div>
+  </div>
+
+  <!-- 10. FAQ -->
+  <div class="section">
+    <div class="container">
+      <h2>FAQ</h2>
+      <div style="max-width: 800px;">
+        <details>
+          <summary>Is Toise ready for production?</summary>
+          <p>Toise is alpha and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
+        </details>
+        <details>
+          <summary>Does Toise collect data from my devices?</summary>
+          <p>No. Toise ingests OpenTelemetry entity events sent over OTLP; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job.</p>
+        </details>
+        <details>
+          <summary>How is this different from a CMDB?</summary>
+          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present.</p>
+        </details>
+        <details>
+          <summary>What is MCP?</summary>
+          <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
+        </details>
+        <details>
+          <summary>Is Toise tied to a particular agent or vendor?</summary>
+          <p>No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the <a href="/docs/latest/data-model/">data model</a>); the <code>accept_unknown_types</code> option also accepts other types, still validated for shape and counted on <code>/metrics</code>. <code>toise-probe</code> ships with every release, and <a href="https://agent.senhub.io">senhub-agent</a> is one external producer.</p>
+        </details>
+        <details>
+          <summary>Where does it fit in the observability stack?</summary>
+          <p>It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Status & Follow along -->
+  <div class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Status</h2>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise is alpha and pre-1.0. The engine, OTLP ingestion, GraphQL and MCP surfaces, auth, and multi-tenancy are in place. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. The data model and APIs can still change between releases — expect breaking changes until 1.0, each one stated in the changelog with its upgrade note.</p>
+        </div>
+        <div class="card">
+          <h2>Follow along</h2>
+          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise is built in the open. Try it, open an issue when something does not fit your infrastructure, and watch the roadmap to see what is landing next. A star on GitHub also tells us the direction resonates.</p>
+          <div style="margin-top: 24px; display: flex; gap: 16px; align-items: center;">
+            <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
+            <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. CTA Band -->
+  <div class="section theme-dark" style="padding: 64px 0; text-align: center;">
+    <div class="container">
+      <h2>Want this operated at scale?</h2>
+      <p style="max-width: 600px; margin: 0 auto 24px auto;">Toise is built and maintained by Sensor Factory, who design and run modern observability for mid-market and enterprise teams. If you'd like help putting an AI-queryable infrastructure graph into production, let's talk.</p>
+      <a href="https://sensorfactory.fr/en/contact-us/" class="btn">Talk to Sensor Factory</a>
+    </div>
+  </div>
+
+  <!-- 13. Footer -->
+  <div class="theme-dark">
+    <div class="container">
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-copy">
+            © 2026 Toise contributors. Released under the Apache License 2.0.
+            Initiated and primarily maintained by
+            <a href="https://sensorfactory.fr">Sensor Factory</a>.
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="/docs/">Docs</a>
+            <a href="/blog/">Blog</a>
+            <a href="https://github.com/toise-dev/toise">GitHub</a>
+            <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Roadmap</a>
+            <a href="https://sensorfactory.fr">Sensor Factory</a>
+          </nav>
+        </div>
       </footer>
     </div>
+  </div>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = document.getElementById('quickstart-code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copied';
+      setTimeout(() => {
+        btn.innerText = originalText;
+      }, 1500);
+    });
+  }
+</script>
 
     <!-- Progressive enhancement: upgrade the static entity graph into an
          interactive force-directed graph. No dependency; if anything throws,
