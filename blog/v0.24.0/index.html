@@ -6,7 +6,7 @@
     <title>Announcing Toise 0.24.0 — a Cartography page, and pages that no longer sort the fleet</title>
     <meta
       name="description"
-      content="Toise 0.24.0 adds a Cartography page to the portal and makes entity pagination independent of fleet size in memory; 0.24.1 to 0.24.3 make recentChanges read only its page, clear every reachable vulnerability and refuse cursors from another replica."
+      content="Toise 0.24.0 adds a Cartography page for an authenticated web portal and makes entity pagination independent of fleet size in memory; 0.24.1 to 0.24.3 make recentChanges read only its page, clear every reachable vulnerability and refuse cursors from another replica."
     />
     <link rel="canonical" href="https://toise.dev/blog/v0.24.0/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Announcing Toise 0.24.0 — a Cartography page, and pages that no longer sort the fleet" />
     <meta
       property="og:description"
-      content="The portal gains a Cartography page, reading a page no longer copies and sorts the whole fleet, and the 0.24 patches harden pagination."
+      content="A Cartography page for an authenticated web portal, reading a page no longer copies and sorts the whole fleet, and the 0.24 patches harden pagination."
     />
     <meta property="og:url" content="https://toise.dev/blog/v0.24.0/" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -178,7 +178,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Announcing Toise 0.24.0 — a Cartography page, and pages that no longer sort the fleet",
-        "description": "Toise 0.24.0 adds a Cartography page to the portal and makes entity pagination independent of fleet size in memory; 0.24.1 to 0.24.3 make recentChanges read only its page, clear every reachable vulnerability and refuse cursors from another replica.",
+        "description": "Toise 0.24.0 adds a Cartography page for an authenticated web portal and makes entity pagination independent of fleet size in memory; 0.24.1 to 0.24.3 make recentChanges read only its page, clear every reachable vulnerability and refuse cursors from another replica.",
         "datePublished": "2026-11-09",
         "url": "https://toise.dev/blog/v0.24.0/",
         "mainEntityOfPage": "https://toise.dev/blog/v0.24.0/",
@@ -225,7 +225,7 @@
         <p class="meta">Released 2026-11-09 · written up 2026-12-01</p>
 
         <p class="lead">
-          0.24.0 brings the graph into the portal with a Cartography page, and
+          0.24.0 adds a Cartography page that a web portal can serve, and
           makes reading a page of entities cost the same on a small fleet as on a
           large one. Three patch releases followed on 2026-11-12, all about
           pagination and dependencies; this post covers them too.
@@ -240,11 +240,13 @@
           </p>
         </div>
 
-        <h2>A Cartography page in the portal</h2>
+        <h2>A Cartography page for a web portal</h2>
         <p>
-          The portal gains a Cartography page
-          (<a href="https://github.com/toise-dev/toise/issues/594">#594</a>),
-          derived from the <code>examples/graph-viz</code> example but kept
+          <code>web/cartography/</code> is a Cartography page meant to be served
+          inside an authenticated web portal, behind a relay that holds the
+          queries and imposes the tenant from the portal session
+          (<a href="https://github.com/toise-dev/toise/issues/594">#594</a>).
+          It is derived from the <code>examples/graph-viz</code> example but kept
           separate. It only runs named, persisted queries with typed variables:
           no arbitrary document, no configurable endpoint, no tenant chosen by the
           page, and the rendering library is served from the same origin. It shows
