@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Toise — The living, queryable map of your infrastructure</title>
+    <title>Toise — What changed in your infrastructure, just before the alert</title>
     <meta
       name="description"
       content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
@@ -13,7 +13,7 @@
     <link rel="canonical" href="https://toise.dev/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Toise — The living, queryable map of your infrastructure" />
+    <meta property="og:title" content="Toise — What changed in your infrastructure, just before the alert" />
     <meta
       property="og:description"
       content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
@@ -21,24 +21,24 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Toise" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://toise.dev" />
-    <meta property="og:image" content="https://toise.dev/assets/og-image.png?v=2" />
+    <meta property="og:url" content="https://toise.dev/" />
+    <meta property="og:image" content="https://toise.dev/assets/og-image.png?v=3" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Toise — the living map of your infrastructure. An OpenTelemetry-native graph for network and infrastructure observability."
+      content="Toise — what changed in your infrastructure, just before the alert. A live map built on OpenTelemetry entity events, read by you or your AI agent."
     />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Toise — The living, queryable map of your infrastructure" />
+    <meta name="twitter:title" content="Toise — What changed in your infrastructure, just before the alert" />
     <meta
       name="twitter:description"
       content="A live, queryable map of your infrastructure, built from OpenTelemetry entity events: you or your AI agent see what changed before an alert. Apache 2.0."
     />
-    <meta name="twitter:image" content="https://toise.dev/assets/og-image.png?v=2" />
+    <meta name="twitter:image" content="https://toise.dev/assets/og-image.png?v=3" />
 
     <style>
 :root {
@@ -60,22 +60,47 @@
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background: var(--night-bg);
+  background: #02030a; /* matches the canvas edge colour: no seam below the hero */
   color: var(--ink);
   line-height: 1.5;
   overflow-x: hidden;
+}
+
+.sky-wrap {
+  position: relative;
+  isolation: isolate;
+  background: var(--night-bg);
 }
 
 #sky {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
   z-index: -1;
+  display: block;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #fff;
+  outline-offset: -3px;
 }
 
 .hero {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 32px 24px 48px;
+  padding: 120px 24px 48px;
   position: relative;
 }
 
@@ -192,6 +217,7 @@ h1 {
   flex: 1;
   white-space: pre-wrap;
   overflow-y: auto;
+  color-scheme: dark;
 }
 
 .term-foot {
@@ -203,15 +229,20 @@ h1 {
 
 .term-group {
   cursor: pointer;
-  outline: none;
   border-radius: 4px;
   transition: background 0.2s;
+}
+.term-group:focus:not(:focus-visible) { outline: none; }
+.term-group:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .term-group:hover, .term-group:focus {
   background: rgba(255,255,255,0.05);
 }
 
 .term-accent { color: #d9825f; }
+.term-comment { color: var(--text-dim); }
 .term-count { color: #fff; font-weight: 600; }
 .term-indent { color: var(--text-dim); }
 
@@ -264,6 +295,11 @@ h1 {
   background: transparent;
 }
 .btn-replay:hover { background: rgba(0,0,0,0.05); }
+.btn-replay[aria-pressed="true"] { background: rgba(0,0,0,0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  #btn-replay, #btn-pause { display: none; }
+}
 
 .track-container {
   position: relative;
@@ -303,7 +339,7 @@ h1 {
 .track-marker::after {
   content: '';
   width: 4px; height: 4px;
-  background: #e5484d;
+  background: #c93a3f;
   border-radius: 50%;
 }
 
@@ -327,7 +363,7 @@ h1 {
 #chain .acc, #chain .hot { fill: #b8593d; font-weight: 600; }
 #chain .gone { fill: #b8593d; text-decoration: line-through; }
 #chain .chip { font: 600 10.5px system-ui, sans-serif; fill: #fff; }
-#chain .incwhy { font: 600 11px system-ui, sans-serif; fill: #e5484d; }
+#chain .incwhy { font: 600 11px system-ui, sans-serif; fill: #c93a3f; }
 #chain .badge { font: 600 11px system-ui, sans-serif; fill: #fff; }
 #chain .cable { stroke: #9c8f80; stroke-width: 1.6; }
 #chain .dep { stroke: #6b6259; stroke-width: 1.4; stroke-dasharray: 5 4; }
@@ -582,8 +618,8 @@ h1 {
   animation: alert-flash 600ms ease-out forwards;
 }
 @keyframes alert-flash {
-  0% { box-shadow: inset 0 0 0 2px #e5484d, inset 0 0 24px rgba(229, 72, 77, 0.35); }
-  100% { box-shadow: inset 0 0 0 2px rgba(229, 72, 77, 0), inset 0 0 24px rgba(229, 72, 77, 0); }
+  0% { box-shadow: inset 0 0 0 2px #c93a3f, inset 0 0 24px rgba(201, 58, 63, 0.35); }
+  100% { box-shadow: inset 0 0 0 2px rgba(201, 58, 63, 0), inset 0 0 24px rgba(201, 58, 63, 0); }
 }
 
 .term-caret {
@@ -605,14 +641,14 @@ h1 {
 .cause-card {
   position: absolute;
   left: 50%;
-  bottom: 16px;
-  transform: translate(-50%, 8px);
+  top: 96px; /* anchored near the top of the schema area, just under the timeline */
+  transform: translate(-50%, -8px);
   width: calc(100% - 24px);
   max-width: 700px;
   box-sizing: border-box;
   background: #ffffff;
-  border: 1.5px solid #e5484d;
-  border-left: 5px solid #e5484d;
+  border: 1.5px solid #c93a3f;
+  border-left: 5px solid #c93a3f;
   border-radius: 12px;
   padding: 14px 18px;
   box-shadow: 0 8px 24px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.08);
@@ -641,7 +677,7 @@ h1 {
 .cause-card-out {
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 8px);
+  transform: translate(-50%, -8px);
   transition:
     opacity 200ms ease,
     visibility 0s linear 200ms;
@@ -653,7 +689,7 @@ h1 {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e5484d;
+  color: #c93a3f;
   margin-bottom: 6px;
 }
 
@@ -672,6 +708,14 @@ h1 {
   align-items: center;
   gap: 6px;
   margin-bottom: 10px;
+}
+
+/* keep each arrow together with the step that follows it */
+.cause-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .cause-pill {
@@ -693,8 +737,8 @@ h1 {
 }
 
 .cause-pill-symptom {
-  border-color: #e5484d;
-  background: #e5484d;
+  border-color: #c93a3f;
+  background: #c93a3f;
   color: #ffffff;
 }
 
@@ -736,76 +780,106 @@ h1 {
   .swell, .pulse { animation: none !important; }
   * { transition: none !important; }
 }
-  .site-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
-  }
-  .site-head-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
+
+/* ---- site header: full-width wrapper, aligned with the hero ---- */
+.site-head {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+.site-head-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.site-head-logo svg {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+.site-head-logo-text {
+  font-size: 30px;
+  font-weight: 650;
+  color: #f4efe6;
+}
+.site-head-nav {
+  display: flex;
+  gap: 24px;
+}
+.site-head-nav a {
+  color: rgba(244, 239, 230, 0.85);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.site-head-nav a:hover {
+  color: #d9825f;
+}
+.site-head-nav a:focus-visible {
+  outline: 2px solid #d9825f;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
   .site-head-logo svg {
-    width: 56px;
-    height: 56px;
-    flex: none;
+    width: 44px;
+    height: 44px;
   }
   .site-head-logo-text {
-    font-size: 30px;
-    font-weight: 650;
-    color: #f4efe6;
+    font-size: 24px;
   }
-  .site-head-nav {
-    display: flex;
-    gap: 24px;
+}
+
+/* ---- phones ---- */
+@media (max-width: 699px) {
+  #chain { min-width: 0; } /* viewBox is cropped via JS to the Application + Data tiers */
+  #status { min-height: 2.7em; } /* reserve two lines so the layout does not jump */
+  .terminal { height: auto; min-height: 260px; }
+  /* the cause card sits below the SVG in static flow instead of overlaying it */
+  .cause-pill { white-space: normal; line-height: 1.3; }
+  .cause-card,
+  .cause-card-in,
+  .cause-card-out {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin-top: 12px;
   }
-  .site-head-nav a {
-    color: rgba(244, 239, 230, 0.85);
-    font-size: 15px;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .site-head-nav a:hover {
-    color: #b8593d;
-  }
-  .site-head-nav a:focus-visible {
-    outline: 2px solid #b8593d;
-    outline-offset: 2px;
-  }
-  @media (max-width: 480px) {
-    .site-head-logo svg {
-      width: 44px;
-      height: 44px;
-    }
-    .site-head-logo-text {
-      font-size: 24px;
-    }
-  }
+}
   .page-rest {
     --c-night: #0a1024;
     --c-paper: #faf7f2;
+    --c-paper-alt: #f3eee4;
     --c-card-light: #fffdf9;
     --c-ink: #1a1a1a;
     --c-muted: #6b6259;
     --c-line: #e6ddd0;
     --c-terra: #b8593d;
     --c-terra-hover: #9c4631;
-    --c-red: #e5484d;
+    --c-link: #a94f35;
+    --c-link-hover: #9c4631;
+    --c-dark-link: #d9825f;
+    --c-red: #c93a3f;
     --c-dark-card: #12141c;
     --c-dark-border: #2a2d3a;
     --c-light-text: #f4efe6;
     --c-light-muted: #b9b3c9;
-    
+
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    
+
     --space-section-desk: 96px;
     --space-section-mob: 64px;
     --max-w: 1240px;
-    
+
     font-family: var(--font-sans);
     line-height: 1.6;
     color: var(--c-ink);
@@ -825,9 +899,9 @@ h1 {
 
   .page-rest h2 { font-size: 2rem; }
   .page-rest h3 { font-size: 1.25rem; }
-  .page-rest p { margin: 0 0 1rem 0; }
-  .page-rest a { color: var(--c-terra); text-decoration: none; }
-  .page-rest a:hover { text-decoration: underline; }
+  .page-rest p { margin: 0 0 1rem 0; max-width: 68ch; }
+  .page-rest a { color: var(--c-link); text-decoration: none; }
+  .page-rest a:hover { color: var(--c-link-hover); text-decoration: underline; }
   .page-rest a:focus-visible, .page-rest button:focus-visible, .page-rest summary:focus-visible {
     outline: 2px solid var(--c-terra);
     outline-offset: 2px;
@@ -851,6 +925,11 @@ h1 {
     padding: var(--space-section-desk) 0;
   }
 
+  /* Alternate background for every other cream section */
+  .page-rest .section-alt {
+    background: var(--c-paper-alt);
+  }
+
   /* Dark Theme Sections */
   .page-rest .theme-dark {
     background: var(--c-night);
@@ -858,6 +937,7 @@ h1 {
   }
   .page-rest .theme-dark h2, .page-rest .theme-dark h3 { color: #fff; }
   .page-rest .theme-dark p { color: var(--c-light-muted); }
+  .page-rest .theme-dark a { color: var(--c-dark-link); }
   .page-rest .theme-dark code { background: rgba(255,255,255,0.1); color: var(--c-light-text); }
 
   /* Terminal Block */
@@ -878,6 +958,12 @@ h1 {
     color: var(--c-light-text);
     white-space: pre;
   }
+  .page-rest .terminal-light {
+    margin-top: 0;
+    background: var(--c-card-light);
+    border-color: var(--c-line);
+  }
+  .page-rest .terminal-light pre { color: var(--c-ink); }
   .page-rest .copy-btn {
     position: absolute;
     top: 12px;
@@ -893,12 +979,78 @@ h1 {
   }
   .page-rest .copy-btn:hover { background: #3a3d4a; }
 
-  /* Lead Text & Chips */
+  /* Lead Text: the single intro style for paragraphs directly after an h2 */
   .page-rest .lead-text {
-    font-size: 1.5rem;
-    line-height: 1.5;
+    font-size: 1.2rem;
+    line-height: 1.6;
     color: var(--c-ink);
-    max-width: 900px;
+    max-width: 68ch;
+  }
+
+  /* Shared utility classes (replacing inline styles) */
+  .page-rest .mt-24 { margin-top: 24px; }
+  .page-rest .mt-32 { margin-top: 32px; }
+  .page-rest .sub-label {
+    color: var(--c-muted);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  .page-rest .step-label {
+    color: var(--c-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .page-rest .card-text {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+  }
+  .page-rest .step-text {
+    font-size: 0.95rem;
+    color: var(--c-muted);
+    margin: 0;
+  }
+  .page-rest .roadmap-text {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+  }
+  .page-rest .card-figure {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .page-rest .fp-demo {
+    margin-top: 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c-ink);
+  }
+  .page-rest .fp-old {
+    text-decoration: line-through;
+    color: var(--c-muted);
+  }
+  .page-rest .fp-chip {
+    margin-top: 8px;
+    background: var(--c-paper);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid var(--c-line);
+  }
+  .page-rest .btn-row {
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .page-rest .section-cta {
+    padding: 64px 0;
+    text-align: center;
+  }
+  .page-rest .cta-text {
+    max-width: 600px;
+    margin: 0 auto 24px auto;
   }
 
   /* Pipeline */
@@ -995,11 +1147,15 @@ h1 {
     background: var(--c-paper);
     border: 2px solid var(--c-line);
   }
+  .page-rest .section-alt .roadmap-item::before { background: var(--c-paper-alt); }
   .page-rest .roadmap-item.done::before { border-color: var(--c-muted); }
   .page-rest .roadmap-item.now::before { background: var(--c-terra); border-color: var(--c-terra); }
   .page-rest .roadmap-item.next::before { border-color: var(--c-terra); }
   .page-rest .roadmap-item.beyond::before { border-style: dashed; border-color: var(--c-muted); }
-  
+
+  .page-rest .roadmap-item h3 {
+    display: inline;
+  }
   .page-rest .status-pill {
     display: inline-block;
     font-size: 0.75rem;
@@ -1070,7 +1226,7 @@ h1 {
     display: flex;
     gap: 24px;
   }
-  .page-rest .footer-links a { color: var(--c-light-muted); }
+  .page-rest .footer-links a { color: var(--c-dark-link); }
   .page-rest .footer-links a:hover { color: var(--c-light-text); }
 
   /* Responsive */
@@ -1078,7 +1234,6 @@ h1 {
     .page-rest .section { padding: var(--space-section-mob) 0; }
     .page-rest .pipeline { flex-direction: column; }
     .page-rest .grid-3, .page-rest .grid-2, .page-rest .tools-list { grid-template-columns: 1fr; }
-    .page-rest .lead-text { font-size: 1.25rem; }
   }
   /* ---- Entity graph: hand-laid inline SVG, animated in pure CSS ---- */
   .page-rest .graphwrap {
@@ -1432,7 +1587,7 @@ h1 {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "Toise",
-        "description": "Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant.",
+        "description": "Toise maintains a live, queryable graph of your infrastructure, built on OpenTelemetry entity events (Development status upstream) and built to be queried by your AI assistant.",
         "url": "https://toise.dev/",
         "codeRepository": "https://github.com/toise-dev/toise",
         "programmingLanguage": "Go",
@@ -1467,8 +1622,9 @@ h1 {
           {
             "@type": "SoftwareApplication",
             "@id": "https://toise.dev/#software",
+            "softwareVersion": "0.29.0",
             "name": "Toise",
-            "description": "Toise maintains a live, queryable graph of your infrastructure — OpenTelemetry-native and built to be queried by your AI assistant. Open source, Apache 2.0.",
+            "description": "Toise maintains a live, queryable graph of your infrastructure, built on OpenTelemetry entity events (Development status upstream) and built to be queried by your AI assistant. Open source, Apache 2.0.",
             "url": "https://toise.dev/",
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "Infrastructure observability",
@@ -1488,7 +1644,7 @@ h1 {
             },
             "keywords": "OpenTelemetry, infrastructure inventory, topology, CMDB alternative, MCP server, GraphQL, event sourcing, bi-temporal graph",
             "publisher": {"@id": "https://toise.dev/#org"},
-            "image": "https://toise.dev/assets/og-image.png?v=2"
+            "image": "https://toise.dev/assets/og-image.png?v=3"
           },
           {
             "@type": "FAQPage",
@@ -1550,12 +1706,8 @@ h1 {
   </head>
 
   <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<main>
-<div class="hero">
-  <div class="row1">
-    <div class="col-left">
-      <header class="site-head">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-head">
   <a href="/" aria-label="Toise home" class="site-head-logo">
     <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="18" width="12" height="34" rx="3" fill="#b8593d"/><rect x="31" y="31" width="7" height="3.5" fill="#0a1024"/><rect x="31" y="43" width="7" height="3.5" fill="#0a1024"/><rect x="33.5" y="25" width="4.5" height="3.5" fill="#0a1024"/><rect x="33.5" y="37" width="4.5" height="3.5" fill="#0a1024"/><line x1="14" y1="18" x2="50" y2="18" stroke="#f4efe6" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="18" r="6.5" fill="#f4efe6"/><circle cx="50" cy="18" r="6.5" fill="#f4efe6"/></svg>
     <span class="site-head-logo-text">Toise</span>
@@ -1566,8 +1718,14 @@ h1 {
     <a href="/blog/">Blog</a>
   </nav>
 </header>
+<main id="content">
+<div class="sky-wrap">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="hero">
+  <div class="row1">
+    <div class="col-left">
       <h1>What changed in your infrastructure, just before the alert.</h1>
-      <p class="lead">Toise keeps a living map of your hosts, services and networks from OpenTelemetry entity events (a Development-status spec). You, or your AI agent over MCP, can read it at any past instant.</p>
+      <p class="lead">Toise is an open-source, time-aware graph of your hosts, services and networks, built from OpenTelemetry entity events (a Development-status spec). When an alert fires, you or your AI agent ask it what changed in the minutes before.</p>
       <div class="actions">
         <a href="#quickstart" class="btn btn-primary">Try it in two minutes</a>
         <a href="/docs/latest/" class="btn btn-secondary">Read the docs</a>
@@ -1575,12 +1733,20 @@ h1 {
       <div class="meta">Open source · Apache 2.0 · single binary</div>
     </div>
     <div class="col-right">
-      <div class="terminal" aria-label="Terminal output showing changes">
+      <div class="terminal" role="group" aria-label="Terminal output showing changes">
         <div class="term-header">
           <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-          <div class="term-title">Same answer, for your AI agent · MCP</div>
+          <div class="term-title">Your AI agent asks Toise · MCP</div>
         </div>
-        <div class="term-body" id="term-out"></div>
+        <div class="term-body" id="term-out"><span class="term-accent">&gt;</span> <span class="term-comment"># what changed in the 15 minutes before 14:05?</span>
+<span class="term-accent">&gt;</span> change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}
+<span class="term-count">3</span> groups · newest first · not ranked
+<div class="term-group" tabindex="0" data-group="address"><span class="term-accent">●</span> <span class="term-count">1</span> network.address relinked · bound_to changed · 14:01
+    <span class="term-indent">10.0.2.7: db-1 eth0 → db-2 eth0</span></div>
+<div class="term-group" tabindex="0" data-group="listener"><span class="term-accent">●</span> <span class="term-count">1</span> service.listener deleted · source: producer · 14:00
+    <span class="term-indent">postgres :5432 on db-1</span></div>
+<div class="term-group" tabindex="0" data-group="hosts"><span class="term-accent">●</span> <span class="term-count">4</span> host changed · os.version · 13:52 → 13:58
+    <span class="term-indent">db-1, db-2, app-2, app-1</span></div></div>
         <div class="term-foot">Simplified output of a real tool, change_digest. Types: host is from OpenTelemetry semantic conventions; network.address, service.listener, bound_to and these attributes are as Toise models them.</div>
       </div>
     </div>
@@ -1588,10 +1754,11 @@ h1 {
   
   <div class="schema-panel">
     <div class="schema-header">
-      <div id="status"></div>
+      <div id="status">Incident 14:05 · orders fail with HTTP 503</div>
       <div class="header-right">
         <div id="clock">14:05</div>
         <button class="btn btn-replay" id="btn-replay">Replay</button>
+        <button class="btn btn-replay" id="btn-pause" aria-pressed="false">Pause</button>
       </div>
     </div>
     <div class="track-container">
@@ -1620,7 +1787,7 @@ h1 {
       <g class="dim"><line id="dep-web-app" x1="346" y1="96" x2="568" y2="96" class="dep" marker-end="url(#ar)"/><text id="dep-web-app-label" x="457" y="84" text-anchor="middle" class="mono">:8080</text></g>
       <g><line id="dep-app-data" x1="654" y1="96" x2="930" y2="96" class="dep" marker-end="url(#ar)"/><text id="dep-app-data-label" x="792" y="84" text-anchor="middle" class="mono">10.0.2.7:5432 · 10.0.2.20:6379</text></g>
       <g id="incident" opacity="0"><line id="inc-clients" x1="96" y1="42" x2="96" y2="84" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-lb-web" x1="156" y1="96" x2="292" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-web-app" x1="346" y1="96" x2="568" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><line id="inc-app-data" x1="654" y1="96" x2="930" y2="96" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><g id="inc-cross"><circle cx="880" cy="96" r="8" fill="#e5484d"/><path d="M876,92L884,100M884,92L876,100" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><text id="inc-why" x="914" y="128" class="incwhy">writes refused</text></g>
-      <g id="alert-badge" opacity="0"><rect x="150" y="22" width="268" height="24" rx="12" fill="#e5484d"/><circle id="alert-dot" cx="166" cy="34" r="4" fill="#fff"/><text x="294" y="38.5" text-anchor="middle" class="badge">INCIDENT 14:05 · orders fail · HTTP 503</text></g>
+      <g id="alert-badge" opacity="0"><rect x="150" y="22" width="268" height="24" rx="12" fill="#c93a3f"/><circle id="alert-dot" cx="166" cy="34" r="4" fill="#fff"/><text x="294" y="38.5" text-anchor="middle" class="badge">INCIDENT 14:05 · orders fail · HTTP 503</text></g>
       <line id="c-lb-1" x1="96" y1="216" x2="96" y2="350" class="cable dim"/>
       <line id="c-web-1" x1="256" y1="216" x2="256" y2="350" class="cable dim"/>
       <line id="c-web-2" x1="388" y1="216" x2="388" y2="350" class="cable dim"/>
@@ -1645,24 +1812,24 @@ h1 {
       <text x="504" y="153" class="host">app-1</text>
       <text id="l-app-1" x="504" y="171" class="mono">java :8080</text>
       <text id="r-app-1" x="504" y="186" class="mut">orders-api</text>
-      <g id="chip-app-1" opacity="0" class="fade-group" data-group="hosts"><rect x="502" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="547" y="205" text-anchor="middle" class="chip">patched 13:52</text></g>
+      <g id="chip-app-1" opacity="0" class="fade-group" data-group="hosts"><rect x="494" y="193" width="108" height="16" rx="8" fill="#b8593d"/><text x="548" y="205" text-anchor="middle" class="chip">os.version 13:52</text></g>
       </g><circle id="e-app-1" cx="548" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
       <g id="h-app-2" class="hostcard"><rect class="card" x="622" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="622" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
       <text x="636" y="153" class="host">app-2</text>
       <text id="l-app-2" x="636" y="171" class="mono">java :8080</text>
       <text id="r-app-2" x="636" y="186" class="mut">orders-api</text>
-      <g id="chip-app-2" opacity="0" class="fade-group" data-group="hosts"><rect x="634" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="679" y="205" text-anchor="middle" class="chip">patched 13:54</text></g>
+      <g id="chip-app-2" opacity="0" class="fade-group" data-group="hosts"><rect x="626" y="193" width="108" height="16" rx="8" fill="#b8593d"/><text x="680" y="205" text-anchor="middle" class="chip">os.version 13:54</text></g>
       </g><circle id="e-app-2" cx="680" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
       <g id="h-db-1" class="hostcard"><rect class="card" x="782" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="782" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
       <text x="796" y="153" class="host">db-1</text>
       <text id="l-db-1" x="796" y="171" class="mono gone fade-group" opacity="0" data-group="listener">postgres :5432</text><text id="r-db-1" x="796" y="186" class="mut hot fade-group" opacity="0" data-group="listener">gone 14:00</text>
-      <g id="chip-db-1" opacity="0" class="fade-group" data-group="hosts"><rect x="794" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="839" y="205" text-anchor="middle" class="chip">patched 13:58</text></g>
+      <g id="chip-db-1" opacity="0" class="fade-group" data-group="hosts"><rect x="786" y="193" width="108" height="16" rx="8" fill="#b8593d"/><text x="840" y="205" text-anchor="middle" class="chip">os.version 13:58</text></g>
       </g><circle id="e-db-1" cx="840" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
       <g id="h-db-2" class="hostcard"><rect class="card" x="914" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="914" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
       <text x="928" y="153" class="host">db-2</text>
       <text id="l-db-2" x="928" y="171" class="mono">postgres :5432</text>
       <text id="r-db-2" x="928" y="186" class="mut">replica</text>
-      <g id="chip-db-2" opacity="0" class="fade-group" data-group="hosts"><rect x="926" y="193" width="90" height="16" rx="8" fill="#b8593d"/><text x="971" y="205" text-anchor="middle" class="chip">patched 13:56</text></g>
+      <g id="chip-db-2" opacity="0" class="fade-group" data-group="hosts"><rect x="918" y="193" width="108" height="16" rx="8" fill="#b8593d"/><text x="972" y="205" text-anchor="middle" class="chip">os.version 13:56</text></g>
       </g><circle id="e-db-2" cx="972" cy="216" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
       <g id="h-cache-1" class="hostcard dim"><rect class="card" x="1046" y="132" width="116" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="1046" y="132" width="5" height="84" rx="2" fill="#b8593d"/>
       <text x="1060" y="153" class="host">cache-1</text>
@@ -1692,16 +1859,19 @@ h1 {
     </div>
   </div>
 </div>
+</div>
 
 <script>
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let userPaused = false;
 
 // Canvas Stars
 const canvas = document.getElementById('sky');
 const ctx = canvas.getContext('2d');
+const skyWrap = document.querySelector('.sky-wrap');
 let stars = [];
-let animationFrameId;
-let isVisible = true;
+let animationFrameId = null;
+let skyRunning = false;
 
 function seedRandom(seed) {
   return function() {
@@ -1731,38 +1901,39 @@ function initStars() {
 }
 
 function drawSky(time) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  
+  const w = skyWrap.clientWidth;
+  const h = skyWrap.clientHeight;
+  if (!w || !h) { skyRunning = false; return; }
+
   const cx = w / 2;
   const cy = h / 2;
   const maxDist = Math.max(w, h) / 2;
-  
+
   const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxDist);
   grad.addColorStop(0, '#0a1024');
   grad.addColorStop(0.6, '#05070f');
   grad.addColorStop(1, '#02030a');
-  
+
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
-  
+
   const drift = prefersReducedMotion ? 0 : (time / 60000) * 5;
-  
+
   stars.forEach(s => {
     let sx = (s.x * w + drift) % w;
     let sy = s.y * h;
-    
+
     let alpha = 1;
     if (!prefersReducedMotion) {
       alpha = 0.5 + 0.5 * Math.sin(time / s.period * Math.PI * 2 + s.phase);
     }
-    
+
     ctx.globalAlpha = alpha;
     ctx.beginPath();
     ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
     ctx.fillStyle = s.color;
     ctx.fill();
-    
+
     if (s.isLarge) {
       const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.radius * 4);
       halo.addColorStop(0, `rgba(255,255,255,0.95)`);
@@ -1774,35 +1945,43 @@ function drawSky(time) {
       ctx.fill();
     }
   });
-  
+
   ctx.globalAlpha = 1;
-  
-  if (!prefersReducedMotion && isVisible) {
+
+  if (skyRunning && !prefersReducedMotion) {
     animationFrameId = requestAnimationFrame(drawSky);
   }
 }
 
 function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
-  canvas.width = window.innerWidth * dpr;
-  canvas.height = window.innerHeight * dpr;
-  ctx.scale(dpr, dpr);
-  if (prefersReducedMotion || !animationFrameId) drawSky(performance.now());
+  canvas.width = skyWrap.clientWidth * dpr;
+  canvas.height = skyWrap.clientHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!skyRunning) drawSky(performance.now());
 }
 
-window.addEventListener('resize', resizeCanvas);
-document.addEventListener('visibilitychange', () => {
-  isVisible = !document.hidden;
-  if (isVisible && !prefersReducedMotion) {
+// Start/stop the rAF loop based on real visibility (scroll/resize/hidden tab/user pause).
+// getBoundingClientRect on purpose: IntersectionObserver misreports inside cross-origin iframes.
+function syncSky() {
+  if (prefersReducedMotion) return;
+  const r = skyWrap.getBoundingClientRect();
+  const vis = !document.hidden && !userPaused && r.bottom > 0 && r.top < window.innerHeight;
+  if (vis && !skyRunning) {
+    skyRunning = true;
     animationFrameId = requestAnimationFrame(drawSky);
-  } else {
-    cancelAnimationFrame(animationFrameId);
+  } else if (!vis && skyRunning) {
+    skyRunning = false;
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
   }
-});
+}
+
+window.addEventListener('resize', () => { resizeCanvas(); syncSky(); });
 
 initStars();
 resizeCanvas();
-if (!prefersReducedMotion) animationFrameId = requestAnimationFrame(drawSky);
+if (!prefersReducedMotion) syncSky();
 
 // Animation Logic
 const style = document.createElement('style');
@@ -1823,10 +2002,19 @@ const clockEl = document.getElementById('clock');
 const trackFill = document.getElementById('track-fill');
 const trackMarker = document.getElementById('track-marker');
 const chainSvg = document.getElementById('chain');
-const chainScroller = chainSvg.parentElement;
-chainScroller.scrollLeft = (chainScroller.scrollWidth - chainScroller.clientWidth) * 0.85;
 const btnReplay = document.getElementById('btn-replay');
+const btnPause = document.getElementById('btn-pause');
 const schemaPanel = document.querySelector('.schema-panel');
+
+// Phones: crop the viewBox to the Application + Data tiers instead of
+// forcing a 760px-wide SVG and scroll-hacking the container.
+const phoneMq = window.matchMedia('(max-width: 699px)');
+function applyChainView() {
+  chainSvg.setAttribute('viewBox', phoneMq.matches ? '460 20 730 300' : '0 20 1200 520');
+}
+if (phoneMq.addEventListener) phoneMq.addEventListener('change', applyChainView);
+else phoneMq.addListener(applyChainView); // older Safari
+applyChainView();
 
 const els = {
   incident: document.getElementById('incident'),
@@ -1852,7 +2040,6 @@ const els = {
 let isPaused = false;
 let isHovering = false;
 let runToken = 0;
-let isFirstLoop = true;
 
 const termMarkup = {
   address: `<div class="term-group in" tabindex="0" data-group="address"><span class="term-accent">●</span> <span class="term-count">1</span> network.address relinked · bound_to changed · 14:01\n    <span class="term-indent">10.0.2.7: db-1 eth0 → db-2 eth0</span></div>`,
@@ -1906,26 +2093,30 @@ function updateClock(min) {
   clockEl.textContent = `${h}:${String(m).padStart(2, '0')}`;
 }
 
+// Wall-clock based sleep: only real time spent while NOT paused counts.
 async function sleep(ms, token) {
-  let elapsed = 0;
   const step = 20;
-  while (elapsed < ms) {
+  let credited = 0;
+  let last = performance.now();
+  while (credited < ms) {
     if (token !== runToken) throw new Error('cancelled');
-    if (!isPaused && !isHovering) {
-      elapsed += step;
-    }
     await new Promise(r => setTimeout(r, step));
+    const now = performance.now();
+    if (!isPaused && !isHovering) credited += now - last;
+    last = now;
   }
+  if (token !== runToken) throw new Error('cancelled');
 }
 
-async function typeText(text, speed, token) {
-  termOut.innerHTML = '<span class="term-accent">&gt;</span>';
+function typeNode(parent, text, speed, token) {
   const node = document.createTextNode('');
-  termOut.appendChild(node);
-  for (let i = 0; i < text.length; i++) {
-    node.data += text[i];
-    await sleep(speed, token);
-  }
+  parent.appendChild(node);
+  return (async () => {
+    for (let i = 0; i < text.length; i++) {
+      node.data += text[i];
+      await sleep(speed, token);
+    }
+  })();
 }
 
 function ensureCard(panel) {
@@ -1938,7 +2129,6 @@ function ensureCard(panel) {
   card = document.createElement("div");
   card.id = "cause-card";
   card.className = "cause-card";
-  card.setAttribute("role", "status");
 
   const eyebrow = document.createElement("div");
   eyebrow.className = "cause-eyebrow";
@@ -1957,16 +2147,23 @@ function ensureCard(panel) {
     { text: "14:05 alert: HTTP 503", type: "symptom" }
   ];
   steps.forEach((step, i) => {
-    if (i > 0) {
-      const arrow = document.createElement("span");
-      arrow.className = "cause-arrow";
-      arrow.textContent = "→";
-      chain.appendChild(arrow);
-    }
     const pill = document.createElement("span");
     pill.className = "cause-pill" + (step.type === "symptom" ? " cause-pill-symptom" : "");
     pill.textContent = step.text;
-    chain.appendChild(pill);
+
+    if (i > 0) {
+      // keep the arrow glued to the step that follows it
+      const stepWrap = document.createElement("span");
+      stepWrap.className = "cause-step";
+      const arrow = document.createElement("span");
+      arrow.className = "cause-arrow";
+      arrow.textContent = "→";
+      stepWrap.appendChild(arrow);
+      stepWrap.appendChild(pill);
+      chain.appendChild(stepWrap);
+    } else {
+      chain.appendChild(pill);
+    }
   });
 
   const footnote = document.createElement("div");
@@ -2048,7 +2245,6 @@ function hideCause(panel) {
 
 
 function resetTo1405() {
-  isHovering = false;
   hideCause(schemaPanel);
   clearTimeout(vhsContainer._vhsTimer);
   vhsContainer.classList.remove('vhs', 'vhs-jump');
@@ -2061,7 +2257,7 @@ function resetTo1405() {
   els.vipLine.setAttribute('x2', '970');
   els.vipLine.setAttribute('y2', '219');
   trackFill.style.width = '0%';
-  termOut.innerHTML = '';
+  termOut.innerHTML = ''; // clears the pre-rendered static output
 }
 
 function resetSchemaTo1350() {
@@ -2103,13 +2299,13 @@ async function runLoop(token) {
       els.alertDot.classList.remove('pulse');
       els.app1Card.style.stroke = '';
       els.app2Card.style.stroke = '';
-      statusEl.textContent = '14:04 · all systems normal';
+      statusEl.textContent = '14:04 · no alert yet';
       statusEl.style.color = 'var(--muted, #6b6259)';
       trackMarker.style.opacity = '1';
       termOut.innerHTML = '<span class="term-accent">&gt;</span> <span class="term-caret">▍</span>';
 
       // Calm beat before the alert fires
-      await sleep(1200, token);
+      await sleep(900, token);
 
       // Alert fires
       updateClock(0);
@@ -2121,23 +2317,29 @@ async function runLoop(token) {
       els.alertBadge.style.opacity = '1';
       els.alertDot.classList.add('pulse');
       statusEl.textContent = 'Incident 14:05 · orders fail with HTTP 503';
-      statusEl.style.color = '#e5484d';
+      statusEl.style.color = '#c93a3f';
 
-      await sleep(350, token);
+      await sleep(250, token);
       els.incident.style.opacity = '1';
       els.app1Card.style.stroke = '#e5484d';
       els.app2Card.style.stroke = '#e5484d';
 
-      // Hold the alert alone on screen (~1600 ms total from its appearance)
-      await sleep(1250, token);
+      // Hold the alert alone on screen
+      await sleep(800, token);
 
-      // Only now the agent reacts and investigates
-      await typeText(' change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}', 16, token);
+      // Only now the agent reacts and investigates: comment line, then the call
+      termOut.innerHTML = '<span class="term-accent">&gt;</span> ';
+      const commentSpan = document.createElement('span');
+      commentSpan.className = 'term-comment';
+      termOut.appendChild(commentSpan);
+      await typeNode(commentSpan, '# what changed in the 15 minutes before 14:05?', 6, token);
+      termOut.appendChild(document.createTextNode('\n'));
+      termOut.insertAdjacentHTML('beforeend', '<span class="term-accent">&gt;</span> ');
+      await typeNode(termOut, ' change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}', 10, token);
       termOut.innerHTML += '\n<span class="term-count" id="tc">0</span> groups · newest first · not ranked\n';
 
-      await sleep(500, token);
+      await sleep(300, token);
 
-      isFirstLoop = false;
       els.alertBadge.classList.remove('alert-pop');
       chainSvg.parentElement.parentElement.classList.remove('alert-flash');
 
@@ -2205,17 +2407,17 @@ async function runLoop(token) {
           document.getElementById('ti-hosts').textContent = 'db-1, db-2, app-2, app-1';
         }
         
-        await sleep(260, token);
+        await sleep(240, token);
       }
 
       // Phase 3: HOLD
       if (!prefersReducedMotion) vhsStop(vhsContainer);
       statusEl.textContent = '3 changes in the 15 minutes before the incident';
       statusEl.style.color = 'var(--accent)';
-      await sleep(2500, token);
+      await sleep(1200, token);
 
       // Phase 4: PLAY
-      trackFill.style.transitionDuration = '420ms';
+      trackFill.style.transitionDuration = '280ms';
       resetSchemaTo1350();
       els.lDb1.classList.remove('gone');
       els.lDb1.style.opacity = '1';
@@ -2271,15 +2473,15 @@ async function runLoop(token) {
           els.app1Card.style.stroke = '#e5484d';
           els.app2Card.style.stroke = '#e5484d';
           statusEl.textContent = 'Incident 14:05 · orders fail with HTTP 503';
-          statusEl.style.color = '#e5484d';
+          statusEl.style.color = '#c93a3f';
         }
         
-        await sleep(420, token);
+        await sleep(280, token);
       }
 
       // Phase 5: CONCLUSION, only once the replay has shown the chain
       showCause(schemaPanel);
-      await sleep(5500, token);
+      await sleep(5000, token);
       hideCause(schemaPanel);
       await sleep(400, token);
     }
@@ -2290,7 +2492,7 @@ async function runLoop(token) {
 
 function showReducedMotion() {
   showCause(schemaPanel);
-  updateClock(-15);
+  updateClock(0); // static end state: 14:05, not 13:50
   trackFill.style.width = '100%';
   trackMarker.style.opacity = '1';
   statusEl.textContent = '3 changes in the 15 minutes before the incident';
@@ -2309,12 +2511,6 @@ function showReducedMotion() {
   els.db2Card.style.stroke = '#b8593d';
   els.app1Card.style.stroke = '#b8593d';
   els.app2Card.style.stroke = '#b8593d';
-  
-  termOut.innerHTML = `<span class="term-accent">&gt;</span> change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}
-<span class="term-count">3</span> groups · newest first · not ranked
-${termMarkup.address}
-${termMarkup.listener}
-${termMarkup.hosts(4, 'db-1, db-2, app-2, app-1')}`;
 }
 
 termOut.addEventListener('mouseover', e => {
@@ -2358,15 +2554,28 @@ termOut.addEventListener('focusout', e => {
 btnReplay.addEventListener('click', () => {
   if (prefersReducedMotion) return;
   runToken++;
-  isFirstLoop = true;
+  if (userPaused) togglePause(); // replaying implies running
+  isHovering = false;
   resetTo1405();
   runLoop(runToken);
+});
+
+function togglePause() {
+  userPaused = !userPaused;
+  btnPause.textContent = userPaused ? 'Play' : 'Pause';
+  btnPause.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+  updatePaused();
+}
+btnPause.addEventListener('click', () => {
+  if (prefersReducedMotion) return;
+  togglePause();
 });
 
 function updatePaused() {
   const r = schemaPanel.getBoundingClientRect();
   const inView = r.bottom > 0 && r.top < window.innerHeight;
-  isPaused = document.hidden || !inView;
+  isPaused = document.hidden || !inView || userPaused;
+  syncSky();
 }
 document.addEventListener('visibilitychange', updatePaused);
 window.addEventListener('scroll', updatePaused, { passive: true });
@@ -2382,98 +2591,107 @@ if (prefersReducedMotion) {
 
 </script>
 <div class="page-rest">
-  <!-- 1. Quickstart -->
-  <section class="section theme-dark" id="quickstart">
+  <!-- 1. Incident investigation story -->
+  <section class="section">
     <div class="container">
-      <h2>Try it in two minutes</h2>
-      <p>One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
-      
-      <div class="terminal">
-        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre id="quickstart-code">V=v0.27.0 P=linux_amd64
-curl -fsSL https://github.com/toise-dev/toise/releases/download/$V/toise_${V}_$P.tar.gz | tar -xz
-cd toise_${V}_$P
-./toise-server --data-dir ./toise-data &
-./toise-probe --producer agent-a</pre>
-      </div>
-      
-      <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
-      <p>Set <code>P</code> to <code>darwin_arm64</code>, <code>darwin_amd64</code> or <code>linux_arm64</code> for other platforms.</p>
-      <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
+      <h2>Incident investigation: what changed before the alert</h2>
+      <p class="lead-text">An alert fires at 14:05: orders fail with HTTP 503. Your AI agent calls Toise's change_digest tool for the fifteen minutes before. Toise answers with three groups of observed changes, unranked: four hosts with a new os.version between 13:52 and 13:58, the postgres listener on db-1 reported gone at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01. Knowing that db-2 is a replica, the agent concludes that writes reached a read-only database.</p>
+      <p>Toise does not detect incidents or determine root cause. It gives you, or your agent, the change evidence: what changed, where and when it was observed.</p>
     </div>
   </section>
 
   <!-- 2. Why Toise -->
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
       <h2>Why Toise</h2>
       <p class="lead-text">Modern observability stacks have closed the visibility gap for applications, hosts, containers, and services. The living inventory of the underlying infrastructure — what exists, how it connects, and how it changes over time — remains a blind spot. Toise fills it: the missing inventory-and-topology brick of the open-source observability stack, designed so an AI assistant can answer an operator's questions about it directly.</p>
     </div>
   </section>
 
-  <!-- 3. How it works -->
+  <!-- 3. Quickstart -->
+  <section class="section theme-dark" id="quickstart">
+    <div class="container">
+      <h2>Try it in two minutes</h2>
+      <p class="lead-text">One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
+
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre id="quickstart-code">V=v0.29.0 P=linux_amd64
+curl -fsSL https://github.com/toise-dev/toise/releases/download/$V/toise_${V}_$P.tar.gz | tar -xz
+cd toise_${V}_$P
+./toise-server --data-dir ./toise-data &
+./toise-probe --producer agent-a</pre>
+      </div>
+
+      <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
+      <p>Set <code>P</code> to <code>darwin_arm64</code>, <code>darwin_amd64</code> or <code>linux_arm64</code> for other platforms.</p>
+      <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
   <section class="section">
     <div class="container">
       <h2>How it works</h2>
-      <p>Toise is a pipeline, not a poller. Telemetry flows in as OpenTelemetry entity events over OTLP; Toise records every change and serves the resulting graph to humans and machines alike.</p>
-      
-      <div class="pipeline" style="margin-top: 32px;">
+      <p class="lead-text">Toise is a pipeline, not a poller. Telemetry flows in as OpenTelemetry entity events over OTLP; Toise records every change and serves the resulting graph to humans and machines alike.</p>
+
+      <div class="pipeline mt-32">
         <div class="pipeline-step">
-          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Producers</div>
+          <div class="step-label">Producers</div>
           <h3>OpenTelemetry producers</h3>
-          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">Host and network agents emit OTLP entity events for the types in Toise's registry. Toise runs no collectors and speaks no device protocols itself — emitting those events is the producers' job.</p>
+          <p class="step-text">Host and network agents emit OTLP entity events for the types in Toise's registry. Toise runs no collectors and speaks no device protocols itself — emitting those events is the producers' job.</p>
         </div>
         <div class="pipeline-step">
-          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Ingest & store</div>
+          <div class="step-label">Ingest &amp; store</div>
           <h3>Durable event log</h3>
-          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">The OTLP receiver appends every observation to an append-only, event-sourced log — the system of record for what was seen and when.</p>
+          <p class="step-text">The OTLP receiver appends every observation to an append-only, event-sourced log — the system of record for what was seen and when.</p>
         </div>
         <div class="pipeline-step">
-          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Project</div>
+          <div class="step-label">Project</div>
           <h3>Live, time-aware graph</h3>
-          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">A projection replays the log into an in-memory graph of entities and relationships — current state, with the full history one step away.</p>
+          <p class="step-text">A projection replays the log into an in-memory graph of entities and relationships — current state, with the full history one step away.</p>
         </div>
         <div class="pipeline-step">
-          <div style="color: var(--c-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;">Query</div>
-          <h3>GraphQL & MCP</h3>
-          <p style="font-size: 0.95rem; color: var(--c-muted); margin:0;">Read the same graph two ways: a GraphQL API for humans, dashboards, and tools — and a native MCP server your AI assistant drives directly.</p>
+          <div class="step-label">Query</div>
+          <h3>GraphQL &amp; MCP</h3>
+          <p class="step-text">Read the same graph two ways: a GraphQL API for humans, dashboards, and tools — and a native MCP server your AI assistant drives directly.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. What it does -->
-  <section class="section">
+  <!-- 5. What it does -->
+  <section class="section section-alt">
     <div class="container">
       <h2>What it does</h2>
       <div class="grid-3">
         <div class="card">
           <h3>Built for your AI assistant</h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise ships a native MCP server. Your LLM queries it on your behalf to answer questions about inventory, topology, dependencies, and what changed — in plain language.</p>
+          <p class="card-text">Toise ships a native MCP server. Your LLM queries it on your behalf to answer questions about inventory, topology, dependencies, and what changed — in plain language.</p>
         </div>
         <div class="card">
           <h3>OpenTelemetry-native ingestion</h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise ingests OpenTelemetry entity events over OTLP, following the entity data model, which is still at Development status upstream. It runs no collectors of its own and adds no proprietary protocol; where it extends the model, the docs say so.</p>
+          <p class="card-text">Toise ingests OpenTelemetry entity events over OTLP, following the entity data model, which is still at Development status upstream. It runs no collectors of its own and adds no proprietary protocol; where it extends the model, the docs say so.</p>
         </div>
         <div class="card">
           <h3>Temporal by construction</h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced and bi-temporal. Not just the current state: what changed, why it differs from yesterday, and the full timeline of any entity.</p>
+          <p class="card-text">Event-sourced and bi-temporal. Not just the current state: what changed, why it differs from yesterday, and the full timeline of any entity.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Two ways to query -->
+  <!-- 6. Two ways to query -->
   <section class="section">
     <div class="container">
       <h2>Two ways to query the graph</h2>
-      <p>One read model, two surfaces. A GraphQL API for people and tools, and a Model Context Protocol server with typed tools your AI assistant calls on your behalf.</p>
-      
-      <div class="grid-2" style="margin-top: 32px;">
+      <p class="lead-text">One read model, two surfaces. A GraphQL API for people and tools, and a Model Context Protocol server with typed tools your AI assistant calls on your behalf.</p>
+
+      <div class="grid-2 mt-32">
         <div>
-          <div style="color: var(--c-muted); font-size: 0.85rem; margin-bottom: 8px;">GraphQL · for humans, dashboards & tools</div>
-          <div class="terminal" style="margin-top: 0; background: var(--c-card-light); border-color: var(--c-line);">
-            <pre style="color: var(--c-ink);"># the same graph, queried directly
+          <div class="sub-label">GraphQL · for humans, dashboards &amp; tools</div>
+          <div class="terminal terminal-light">
+            <pre># the same graph, queried directly
 query {
   entity(id: "db-07") {
     label
@@ -2503,7 +2721,7 @@ query {
             <div class="tool-item"><strong>describe_schema</strong><span>summary + per-type counts to orient the model</span></div>
             <div class="tool-item"><strong>annotate_entity</strong><span>attach operator notes as an overlay — the one write</span></div>
           </div>
-          <p style="font-size: 0.95rem; color: var(--c-muted);">Beyond the tools, the server exposes MCP resources (the live schema and a per-entity view, pinnable as context) and ready-made prompts for common operator workflows (investigate an incident, blast radius, explain an entity).</p>
+          <p class="card-text">Beyond the tools, the server exposes MCP resources (the live schema and a per-entity view, pinnable as context) and ready-made prompts for common operator workflows (investigate an incident, blast radius, explain an entity).</p>
           <div class="prompts">
             <div class="prompt-chip">"What changed in the network in the last hour?"</div>
             <div class="prompt-chip">"What is different now compared to this morning — and what flapped?"</div>
@@ -2516,8 +2734,8 @@ query {
     </div>
   </section>
 
-  <!-- 6. See it as a graph -->
-  <section class="section">
+  <!-- 7. See it as a graph -->
+  <section class="section section-alt">
     <div class="container">
       <h2>See it as a graph</h2>
       <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Drag the nodes to rearrange them, and switch between a single host and a multi-site (on-prem + cloud) topology. Sketches, of course — the real graph is whatever your producers emit.</p>
@@ -2615,7 +2833,7 @@ query {
     </div>
   </section>
 
-  <!-- 7. Or just look at it -->
+  <!-- 8. Or just look at it -->
   <section class="section">
     <div class="container">
       <h2>Or just look at it</h2>
@@ -2639,15 +2857,15 @@ query {
     </div>
   </section>
 
-  <!-- 8. Built temporal -->
-  <section class="section">
+  <!-- 9. Built temporal -->
+  <section class="section section-alt">
     <div class="container">
       <h2>Built temporal, not snapshot</h2>
       <div class="grid-2">
         <div class="card">
           <h3>Two timelines, on purpose</h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Every event records both when it happened (event time) and when Toise learned it (recorded time). Ask for the reality view — “how was it last Tuesday?” — or the audit view — “what did we know at 09:00?” Bi-temporal by construction.</p>
-          <div style="margin-top: 24px; text-align: center;">
+          <p class="card-text">Every event records both when it happened (event time) and when Toise learned it (recorded time). Ask for the reality view — “how was it last Tuesday?” — or the audit view — “what did we know at 09:00?” Bi-temporal by construction.</p>
+          <div class="card-figure">
             <svg width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
               <line x1="10" y1="20" x2="190" y2="20" stroke="var(--c-line)" stroke-width="2"/>
               <line x1="10" y1="60" x2="190" y2="60" stroke="var(--c-line)" stroke-width="2"/>
@@ -2661,106 +2879,92 @@ query {
         </div>
         <div class="card">
           <h3>An identity you can carry</h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">An entity is its identifying attributes, nothing else. A renamed host stays the same host, because a name is descriptive; a change to an identifying key is a different entity, and nothing links the old one to the new unless a producer says so. Every replica computes the same <code>identity_fingerprint</code> from those attributes: that is the handle to store and to carry between calls. The local id is a detail, re-minted after fifteen minutes of silence.</p>
-          <div style="margin-top: 24px; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; color: var(--c-ink);">
-            <div style="text-decoration: line-through; color: var(--c-muted);">host-old-name</div>
+          <p class="card-text">An entity is its identifying attributes, nothing else. A renamed host stays the same host, because a name is descriptive; a change to an identifying key is a different entity, and nothing links the old one to the new unless a producer says so. Every replica computes the same <code>identity_fingerprint</code> from those attributes: that is the handle to store and to carry between calls. The local id is a detail, re-minted after fifteen minutes of silence.</p>
+          <div class="fp-demo">
+            <div class="fp-old">host-old-name</div>
             <div>host-new-name</div>
-            <div style="margin-top: 8px; background: var(--c-paper); padding: 4px 8px; border-radius: 4px; display: inline-block; border: 1px solid var(--c-line);">fp: a7b8c9d0</div>
+            <div class="fp-chip">fp: a7b8c9d0</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. Roadmap -->
+  <!-- 10. Roadmap -->
   <section class="section">
     <div class="container">
       <h2>Roadmap</h2>
-      <p>High-level direction. Dates are targets, not commitments — they shift as the design firms up and as we learn from early deployments.</p>
-      
-      <div class="roadmap" style="margin-top: 32px;">
+      <p class="lead-text">High-level direction. Dates are targets, not commitments — they shift as the design firms up and as we learn from early deployments.</p>
+
+      <div class="roadmap mt-32">
         <div class="roadmap-item done">
-          <h3>Foundations <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Event-sourced graph store, an entity model built on the OpenTelemetry entity data model, OTLP ingestion, real-time subscriptions, the GraphQL + MCP read surfaces, a debug UI, and a public demo scenario.</p>
-        </div>
-        <div class="roadmap-item done">
-          <h3>Operational foundations & multi-tenancy <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, operational endpoints and metrics, retention and snapshots, plus release binaries and a Docker image.</p>
-        </div>
-        <div class="roadmap-item done">
-          <h3>Time travel & the producer SDK <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">As-of event-time queries across MCP and GraphQL, impact analysis, and the first public producer SDK with a conformance kit.</p>
-        </div>
-        <div class="roadmap-item done">
-          <h3>Integration & stability <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Operator annotations (a <code>get_entity</code> overlay and the first GraphQL mutation), MCP resources and prompts, read-only and ingest-only token roles, response verbosity tiers, a conformance CLI plus a producer directory, and a pinned, documented API surface.</p>
-        </div>
-        <div class="roadmap-item done">
-          <h3>Connection topology <span class="status-pill done">done</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Who depends on whom: a producer asserts a durable <code>depends_on</code> edge to an observable network endpoint, and the graph resolves it to the remote listener at read time, never writing the join back. The same graph answers "what does this service depend on?" and "who connects to it?".</p>
+          <h3>Shipped so far</h3>
+          <span class="status-pill done">done</span>
+          <p class="roadmap-text">Foundations · Operational foundations &amp; multi-tenancy · Time travel &amp; the producer SDK · Integration &amp; stability · Connection topology — <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">details in the roadmap</a>.</p>
         </div>
         <div class="roadmap-item now">
-          <h3>Producer ecosystem & stabilisation <span class="status-pill now">now</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">More OpenTelemetry producers emitting entity events across host, network, virtualization, directory and cloud inventory sources, and an API and data model stabilised toward 1.0 by what real deployments exercise.</p>
+          <h3>Producer ecosystem &amp; stabilisation</h3>
+          <span class="status-pill now">now</span>
+          <p class="roadmap-text">More OpenTelemetry producers emitting entity events across host, network, virtualization, directory and cloud inventory sources, and an API and data model stabilised toward 1.0 by what real deployments exercise.</p>
         </div>
         <div class="roadmap-item next">
-          <h3>Toward 1.0 <span class="status-pill next">next</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">A release candidate once the public surfaces (the wire contract, GraphQL, the MCP tools, resources and prompts) have settled across real deployments, plus the hardening and operability work that production use surfaces.</p>
+          <h3>Toward 1.0</h3>
+          <span class="status-pill next">next</span>
+          <p class="roadmap-text">A release candidate once the public surfaces (the wire contract, GraphQL, the MCP tools, resources and prompts) have settled across real deployments, plus the hardening and operability work that production use surfaces.</p>
         </div>
         <div class="roadmap-item beyond">
-          <h3>Beyond <span class="status-pill beyond">beyond</span></h3>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Federation across sites, richer graph-query semantics, and a wider integration ecosystem.</p>
+          <h3>Beyond</h3>
+          <span class="status-pill beyond">beyond</span>
+          <p class="roadmap-text">Federation across sites, richer graph-query semantics, and a wider integration ecosystem.</p>
         </div>
       </div>
-      <p style="margin-top: 24px;">See the <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">full roadmap</a> for detail.</p>
+      <p class="mt-24">See the <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">full roadmap</a> for detail.</p>
     </div>
   </section>
 
-  <!-- 10. FAQ -->
-  <section class="section">
+  <!-- 11. FAQ -->
+  <section class="section section-alt">
     <div class="container">
       <h2>FAQ</h2>
-      <div style="max-width: 800px;">
-        <details>
-          <summary>Is Toise ready for production?</summary>
-          <p>Toise is alpha and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
-        </details>
-        <details>
-          <summary>Does Toise collect data from my devices?</summary>
-          <p>No. Toise ingests OpenTelemetry entity events sent over OTLP; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job.</p>
-        </details>
-        <details>
-          <summary>How is this different from a CMDB?</summary>
-          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present.</p>
-        </details>
-        <details>
-          <summary>What is MCP?</summary>
-          <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
-        </details>
-        <details>
-          <summary>Is Toise tied to a particular agent or vendor?</summary>
-          <p>No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the <a href="/docs/latest/data-model/">data model</a>); the <code>accept_unknown_types</code> option also accepts other types, still validated for shape and counted on <code>/metrics</code>. <code>toise-probe</code> ships with every release, and <a href="https://agent.senhub.io">senhub-agent</a> is one external producer.</p>
-        </details>
-        <details>
-          <summary>Where does it fit in the observability stack?</summary>
-          <p>It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time.</p>
-        </details>
-      </div>
+      <details>
+        <summary>Is Toise ready for production?</summary>
+        <p>Toise is alpha and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
+      </details>
+      <details>
+        <summary>Does Toise collect data from my devices?</summary>
+        <p>No. Toise ingests OpenTelemetry entity events sent over OTLP; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job.</p>
+      </details>
+      <details>
+        <summary>How is this different from a CMDB?</summary>
+        <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present.</p>
+      </details>
+      <details>
+        <summary>What is MCP?</summary>
+        <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
+      </details>
+      <details>
+        <summary>Is Toise tied to a particular agent or vendor?</summary>
+        <p>No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the <a href="/docs/latest/data-model/">data model</a>); the <code>accept_unknown_types</code> option also accepts other types, still validated for shape and counted on <code>/metrics</code>. <code>toise-probe</code> ships with every release, and <a href="https://agent.senhub.io">senhub-agent</a> is one external producer.</p>
+      </details>
+      <details>
+        <summary>Where does it fit in the observability stack?</summary>
+        <p>It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time.</p>
+      </details>
     </div>
   </section>
 
-  <!-- 11. Status & Follow along -->
+  <!-- 12. Status & Follow along -->
   <section class="section">
     <div class="container">
       <div class="grid-2">
         <div class="card">
-          <h2>Status</h2>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise is alpha and pre-1.0. The engine, OTLP ingestion, GraphQL and MCP surfaces, auth, and multi-tenancy are in place. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. The data model and APIs can still change between releases — expect breaking changes until 1.0, each one stated in the changelog with its upgrade note.</p>
+          <h3>Status</h3>
+          <p class="card-text">Toise is alpha and pre-1.0. The engine, OTLP ingestion, GraphQL and MCP surfaces, auth, and multi-tenancy are in place. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. The data model and APIs can still change between releases — expect breaking changes until 1.0, each one stated in the changelog with its upgrade note.</p>
         </div>
         <div class="card">
-          <h2>Follow along</h2>
-          <p style="color: var(--c-muted); font-size: 0.95rem;">Toise is built in the open. Try it, open an issue when something does not fit your infrastructure, and watch the roadmap to see what is landing next. A star on GitHub also tells us the direction resonates.</p>
-          <div style="margin-top: 24px; display: flex; gap: 16px; align-items: center;">
+          <h3>Follow along</h3>
+          <p class="card-text">Toise is built in the open. Try it, open an issue when something does not fit your infrastructure, and watch the roadmap to see what is landing next. A star on GitHub also tells us the direction resonates.</p>
+          <div class="btn-row">
             <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
             <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
           </div>
@@ -2769,11 +2973,11 @@ query {
     </div>
   </section>
 
-  <!-- 12. CTA Band -->
-  <section class="section theme-dark" style="padding: 64px 0; text-align: center;">
+  <!-- 13. CTA Band -->
+  <section class="section theme-dark section-cta">
     <div class="container">
       <h2>Want this operated at scale?</h2>
-      <p style="max-width: 600px; margin: 0 auto 24px auto;">Toise is built and maintained by Sensor Factory, who design and run modern observability for mid-market and enterprise teams. If you'd like help putting an AI-queryable infrastructure graph into production, let's talk.</p>
+      <p class="cta-text">Toise is built and maintained by Sensor Factory, who design and run modern observability for mid-market and enterprise teams. If you'd like help putting an AI-queryable infrastructure graph into production, let's talk.</p>
       <a href="https://sensorfactory.fr/en/contact-us/" class="btn">Talk to Sensor Factory</a>
     </div>
   </section>
@@ -2781,7 +2985,7 @@ query {
 </div>
 </main>
 <div class="page-rest">
-  <!-- 13. Footer -->
+  <!-- 14. Footer -->
   <div class="theme-dark">
     <div class="container">
       <footer class="footer">

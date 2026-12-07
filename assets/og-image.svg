@@ -1,58 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- ============================================================
-       Open Graph card for toise.dev — 1200x630.
-       "old map" palette: cream paper, anthracite ink, terracotta accent.
-       Source of truth; rasterized to og-image.png with rsvg-convert.
-       ============================================================ -->
   <defs>
-    <style>
-      .ink    { fill: #1a1a1a; }
-      .muted  { fill: #6b6259; }
-      .accent { fill: #b8593d; }
-      .sans   { font-family: 'Helvetica Neue','Helvetica','Arial',sans-serif; }
-    </style>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#0a1024"/>
+      <stop offset="100%" stop-color="#05070f"/>
+    </radialGradient>
   </defs>
 
-  <!-- background -->
-  <rect width="1200" height="630" fill="#faf7f2"/>
-  <!-- top accent rule -->
-  <rect x="0" y="0" width="1200" height="10" class="accent"/>
+  <rect width="1200" height="630" fill="url(#bg)"/>
 
-  <!-- brand lockup: two-tone "T" mark + wordmark -->
-  <rect x="90"  y="66" width="50" height="11" rx="3" class="ink"/>
-  <rect x="108" y="66" width="14" height="42" rx="3" class="accent"/>
-  <text x="156" y="106" class="sans ink" font-size="42" font-weight="700"
-        letter-spacing="0.5">Toise</text>
-
-  <!-- main tagline -->
-  <text x="90" y="270" class="sans ink" font-size="62" font-weight="800"
-        letter-spacing="-0.5">The living map</text>
-  <text x="90" y="344" class="sans ink" font-size="62" font-weight="800"
-        letter-spacing="-0.5">of your infrastructure.</text>
-
-  <!-- subtagline -->
-  <text x="90" y="412" class="sans muted" font-size="29" font-weight="400">An OpenTelemetry-native infrastructure graph,</text>
-  <text x="90" y="452" class="sans muted" font-size="29" font-weight="400">built to be queried by your AI assistant.</text>
-
-  <!-- call-to-action button -->
-  <rect x="90" y="486" width="324" height="58" rx="10" class="accent"/>
-  <text x="252" y="524" class="sans" fill="#faf7f2" font-size="27" font-weight="700"
-        text-anchor="middle" letter-spacing="0.2">Star it on GitHub  &#8594;</text>
-
-  <!-- footer ruler motif (a toise: graduated measure) -->
-  <g stroke="#d8cdbc" stroke-width="2">
-    <line x1="90" y1="575" x2="1110" y2="575"/>
-    <line x1="90"   y1="565" x2="90"   y2="585"/>
-    <line x1="260"  y1="569" x2="260"  y2="581"/>
-    <line x1="430"  y1="569" x2="430"  y2="581"/>
-    <line x1="600"  y1="569" x2="600"  y2="581"/>
-    <line x1="770"  y1="569" x2="770"  y2="581"/>
-    <line x1="940"  y1="569" x2="940"  y2="581"/>
-    <line x1="1110" y1="565" x2="1110" y2="585"/>
+  <!-- stars -->
+  <g>
+    <circle cx="120" cy="90" r="1.6" fill="#f4efe6" opacity="0.7"/>
+    <circle cx="210" cy="45" r="1.1" fill="#b9c8e8" opacity="0.55"/>
+    <circle cx="330" cy="120" r="1.4" fill="#e8c9a0" opacity="0.6"/>
+    <circle cx="470" cy="55" r="1.0" fill="#f4efe6" opacity="0.5"/>
+    <circle cx="610" cy="95" r="1.7" fill="#b9c8e8" opacity="0.65"/>
+    <circle cx="745" cy="40" r="1.2" fill="#f4efe6" opacity="0.5"/>
+    <circle cx="880" cy="110" r="1.5" fill="#e8c9a0" opacity="0.6"/>
+    <circle cx="1010" cy="60" r="1.1" fill="#b9c8e8" opacity="0.55"/>
+    <circle cx="1120" cy="130" r="1.8" fill="#f4efe6" opacity="0.7"/>
+    <circle cx="1160" cy="35" r="1.0" fill="#e8c9a0" opacity="0.5"/>
+    <circle cx="70" cy="200" r="1.2" fill="#b9c8e8" opacity="0.5"/>
+    <circle cx="175" cy="290" r="1.0" fill="#f4efe6" opacity="0.45"/>
+    <circle cx="95" cy="420" r="1.4" fill="#e8c9a0" opacity="0.55"/>
+    <circle cx="45" cy="540" r="1.1" fill="#b9c8e8" opacity="0.5"/>
+    <circle cx="255" cy="560" r="1.5" fill="#f4efe6" opacity="0.55"/>
+    <circle cx="540" cy="575" r="1.0" fill="#b9c8e8" opacity="0.45"/>
+    <circle cx="760" cy="555" r="1.3" fill="#e8c9a0" opacity="0.55"/>
+    <circle cx="960" cy="585" r="1.1" fill="#f4efe6" opacity="0.5"/>
+    <circle cx="1085" cy="520" r="1.5" fill="#b9c8e8" opacity="0.55"/>
+    <circle cx="1155" cy="435" r="1.2" fill="#f4efe6" opacity="0.5"/>
+    <circle cx="1050" cy="330" r="1.0" fill="#e8c9a0" opacity="0.5"/>
+    <circle cx="1145" cy="240" r="1.4" fill="#b9c8e8" opacity="0.55"/>
+    <circle cx="930" cy="230" r="1.1" fill="#f4efe6" opacity="0.45"/>
+    <circle cx="820" cy="320" r="1.0" fill="#b9c8e8" opacity="0.4"/>
+    <circle cx="640" cy="180" r="1.2" fill="#f4efe6" opacity="0.5"/>
+    <circle cx="400" cy="210" r="1.0" fill="#e8c9a0" opacity="0.45"/>
+    <circle cx="300" cy="330" r="1.3" fill="#b9c8e8" opacity="0.5"/>
+    <circle cx="160" cy="470" r="1.0" fill="#f4efe6" opacity="0.4"/>
   </g>
 
-  <!-- footer text -->
-  <text x="90" y="612" class="sans accent" font-size="26" font-weight="700">toise.dev</text>
-  <text x="1110" y="612" class="sans muted" font-size="24" font-weight="400"
-        text-anchor="end">Open source · Apache 2.0</text>
+  <!-- logo + wordmark -->
+  <g transform="translate(60,52)">
+    <g transform="scale(0.75)">
+      <rect x="26" y="18" width="12" height="34" rx="3" fill="#b8593d"/>
+      <rect x="31" y="31" width="7" height="3.5" fill="#0a1024"/>
+      <rect x="31" y="43" width="7" height="3.5" fill="#0a1024"/>
+      <rect x="33.5" y="25" width="4.5" height="3.5" fill="#0a1024"/>
+      <rect x="33.5" y="37" width="4.5" height="3.5" fill="#0a1024"/>
+      <line x1="14" y1="18" x2="50" y2="18" stroke="#f4efe6" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="14" cy="18" r="6.5" fill="#f4efe6"/>
+      <circle cx="50" cy="18" r="6.5" fill="#f4efe6"/>
+    </g>
+    <text x="62" y="34" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="650" fill="#f4efe6">Toise</text>
+  </g>
+
+  <!-- headline -->
+  <text x="60" y="200" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#f4efe6">What changed in your</text>
+  <text x="60" y="278" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#f4efe6">infrastructure, <tspan fill="#b8593d">just before</tspan></text>
+  <text x="60" y="356" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#f4efe6">the alert.</text>
+
+  <!-- subline -->
+  <text x="60" y="416" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" fill="#b9b3c9">The living, queryable map of your infrastructure, for you and your AI agent.</text>
+
+  <!-- timeline -->
+  <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="18">
+    <!-- labels above the line -->
+    <text x="60" y="490" fill="#b9b3c9">13:50</text>
+    <text x="1050" y="490" fill="#b9b3c9">14:05</text>
+
+    <line x1="60" y1="520" x2="1140" y2="520" stroke="#b9b3c9" stroke-width="2" opacity="0.5"/>
+
+    <!-- dots -->
+    <circle cx="150" cy="520" r="8" fill="#b8593d"/>
+    <text x="150" y="560" text-anchor="middle" fill="#f4efe6">13:52 os.version</text>
+
+    <circle cx="560" cy="520" r="8" fill="#b8593d"/>
+    <text x="560" y="560" text-anchor="middle" fill="#f4efe6">14:00 listener gone</text>
+
+    <circle cx="760" cy="520" r="8" fill="#b8593d"/>
+    <text x="760" y="498" text-anchor="middle" fill="#f4efe6">14:01 10.0.2.7 → db-2</text>
+
+    <!-- alert marker -->
+    <circle cx="1080" cy="520" r="10" fill="#e5484d"/>
+    <circle cx="1080" cy="520" r="17" fill="none" stroke="#e5484d" stroke-width="2" opacity="0.5"/>
+    <text x="1080" y="560" text-anchor="middle" fill="#e5484d">14:05 alert</text>
+  </g>
+
+  <!-- footer -->
+  <text x="60" y="600" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" fill="#b9b3c9">toise.dev · open source · Apache 2.0</text>
 </svg>
