@@ -2420,6 +2420,40 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
       <rect x="530" y="428" width="140" height="44" rx="8" fill="#e9dfcf" stroke="#cbb89e"/><text x="600" y="447" text-anchor="middle" class="host">fw-1</text><text x="600" y="463" text-anchor="middle" class="mut">network.device · firewall</text>
       <line x1="600" y1="472" x2="600" y2="506" class="cable" stroke-dasharray="3 4"/><text x="600" y="522" text-anchor="middle" class="mut">Internet uplink · outside the map</text></g>
       </svg>
+      <template id="chain-phone"><svg id="chain" viewBox="0 0 360 450" role="img" aria-label="An order application at 14:05, when orders-api raised an alert. Going back fifteen minutes reveals three changes: four hosts with a new os.version between 13:52 and 13:58, the postgres listener on db-1 reported gone at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01. Toise lists these changes unranked; the agent, knowing db-2 is a replica, concludes that writes reached a read-only database.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b6259"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e5484d"/></marker><marker id="ar-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b8593d"/></marker></defs>
+<g id="alert-badge" opacity="0"><rect x="46" y="22" width="268" height="24" rx="12" fill="#c93a3f"/><circle id="alert-dot" cx="62" cy="34" r="4" fill="#fff"/><text x="190" y="38.5" text-anchor="middle" class="badge">INCIDENT 14:05 · orders fail · HTTP 503</text></g>
+<text id="t-app" x="180" y="70" text-anchor="middle" class="tier">Application</text>
+<text id="t-data" x="180" y="236" text-anchor="middle" class="tier">Data</text>
+<g id="h-app-1" class="hostcard"><rect class="card" x="20" y="84" width="150" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="20" y="84" width="5" height="84" rx="2" fill="#b8593d"/>
+<text x="34" y="105" class="host">app-1</text>
+<text id="l-app-1" x="34" y="123" class="mono">java :8080</text>
+<text id="r-app-1" x="34" y="138" class="mut">orders-api</text>
+<g id="chip-app-1" opacity="0" class="fade-group" data-group="hosts"><rect x="28" y="145" width="134" height="16" rx="8" fill="#b8593d"/><text x="95" y="157" text-anchor="middle" class="chip">os.version 13:52</text></g>
+</g><circle id="e-app-1" cx="95" cy="168" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+<g id="h-app-2" class="hostcard"><rect class="card" x="190" y="84" width="150" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="190" y="84" width="5" height="84" rx="2" fill="#b8593d"/>
+<text x="204" y="105" class="host">app-2</text>
+<text id="l-app-2" x="204" y="123" class="mono">java :8080</text>
+<text id="r-app-2" x="204" y="138" class="mut">orders-api</text>
+<g id="chip-app-2" opacity="0" class="fade-group" data-group="hosts"><rect x="198" y="145" width="134" height="16" rx="8" fill="#b8593d"/><text x="265" y="157" text-anchor="middle" class="chip">os.version 13:54</text></g>
+</g><circle id="e-app-2" cx="265" cy="168" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4" class="dim"/>
+<g><line id="dep-app-data" x1="180" y1="178" x2="180" y2="224" class="dep" marker-end="url(#ar)"/><text id="dep-app-data-label" x="172" y="205" text-anchor="end" class="mono">10.0.2.7:5432</text></g>
+<g id="incident" opacity="0"><line id="inc-app-data" x1="180" y1="178" x2="180" y2="224" stroke="#e5484d" stroke-width="2.4" marker-end="url(#ar-red)"/><g id="inc-cross"><circle cx="180" cy="200" r="8" fill="#e5484d"/><path d="M176,196L184,204M184,196L176,204" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><text id="inc-why" x="310" y="350" text-anchor="middle" class="incwhy">writes refused</text></g>
+<g id="h-db-1" class="hostcard"><rect class="card" x="20" y="244" width="150" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="20" y="244" width="5" height="84" rx="2" fill="#b8593d"/>
+<text x="34" y="265" class="host">db-1</text>
+<text id="l-db-1" x="34" y="283" class="mono gone fade-group" opacity="0" data-group="listener">postgres :5432</text><text id="r-db-1" x="34" y="298" class="mut hot fade-group" opacity="0" data-group="listener">gone 14:00</text>
+<g id="chip-db-1" opacity="0" class="fade-group" data-group="hosts"><rect x="28" y="305" width="134" height="16" rx="8" fill="#b8593d"/><text x="95" y="317" text-anchor="middle" class="chip">os.version 13:58</text></g>
+</g><circle id="e-db-1" cx="95" cy="328" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
+<g id="h-db-2" class="hostcard"><rect class="card" x="190" y="244" width="150" height="84" rx="8" fill="#fffdf9" stroke="#e0d4c3"/><rect x="190" y="244" width="5" height="84" rx="2" fill="#b8593d"/>
+<text x="204" y="265" class="host">db-2</text>
+<text id="l-db-2" x="204" y="283" class="mono">postgres :5432</text>
+<text id="r-db-2" x="204" y="298" class="mut">replica</text>
+<g id="chip-db-2" opacity="0" class="fade-group" data-group="hosts"><rect x="198" y="305" width="134" height="16" rx="8" fill="#b8593d"/><text x="265" y="317" text-anchor="middle" class="chip">os.version 13:56</text></g>
+</g><circle id="e-db-2" cx="265" cy="328" r="3.5" fill="#fffdf9" stroke="#6b6259" stroke-width="1.4"/>
+<g id="vip-ghost" opacity="0" class="fade-group" data-group="address"><line x1="139" y1="364" x2="95" y2="331" class="bound" stroke-dasharray="3 3"/><rect x="139" y="352" width="82" height="24" rx="12" fill="none" stroke="#b8593d" stroke-width="1.3" stroke-dasharray="4 3"/><text x="180" y="368" text-anchor="middle" class="mono hot" opacity="0.75">10.0.2.7</text>
+<line x1="180" y1="378" x2="180" y2="402" stroke="#b8593d" stroke-width="1.5" marker-end="url(#ar-hot)"/><text x="188" y="394" class="mut hot">14:01</text></g>
+<g id="vip" class="fade-group" data-group="address"><line id="vip-line" x1="221" y1="420" x2="265" y2="331" class="bound"/><rect id="vip-pill" x="139" y="408" width="82" height="24" rx="12" fill="#fffdf9" stroke="#b8593d" stroke-width="1.5"/><text x="180" y="424" text-anchor="middle" class="mono acc">10.0.2.7</text></g>
+</svg></template>
     </div>
   </div>
 </div>
@@ -2565,22 +2599,33 @@ const statusEl = document.getElementById('status');
 const clockEl = document.getElementById('clock');
 const trackFill = document.getElementById('track-fill');
 const trackMarker = document.getElementById('track-marker');
-const chainSvg = document.getElementById('chain');
+let chainSvg = document.getElementById('chain');
 const btnReplay = document.getElementById('btn-replay');
 const btnPause = document.getElementById('btn-pause');
 const schemaPanel = document.querySelector('.schema-panel');
 
-// Phones: crop the viewBox to the Application + Data tiers instead of
-// forcing a 760px-wide SVG and scroll-hacking the container.
+// Phones get their own vertical drawing of the same story, with the same
+// ids, swapped in for the wide one so the loop below drives either.
 const phoneMq = window.matchMedia('(max-width: 699px)');
+const chainDesktop = chainSvg;
+const chainPhoneTpl = document.getElementById('chain-phone');
+const chainPhone = chainPhoneTpl ? chainPhoneTpl.content.firstElementChild : null;
+const VIP_COORDS = {
+  desktop: { final: [946, 300, 970, 219], start: [868, 244, 842, 219] },
+  phone:   { final: [221, 420, 265, 331], start: [139, 364, 95, 331] }
+};
+let vipCoords = VIP_COORDS.desktop;
 function applyChainView() {
-  chainSvg.setAttribute('viewBox', phoneMq.matches ? '460 20 730 300' : '0 20 1200 520');
+  const want = phoneMq.matches && chainPhone ? chainPhone : chainDesktop;
+  vipCoords = want === chainPhone ? VIP_COORDS.phone : VIP_COORDS.desktop;
+  if (want !== chainSvg) {
+    chainSvg.replaceWith(want);
+    chainSvg = want;
+    if (typeof els !== 'undefined') Object.assign(els, grabEls());
+  }
 }
-if (phoneMq.addEventListener) phoneMq.addEventListener('change', applyChainView);
-else phoneMq.addListener(applyChainView); // older Safari
-applyChainView();
 
-const els = {
+function grabEls() { return {
   incident: document.getElementById('incident'),
   alertBadge: document.getElementById('alert-badge'),
   alertDot: document.getElementById('alert-dot'),
@@ -2599,7 +2644,17 @@ const els = {
   chipApp2: document.getElementById('chip-app-2'),
   chipApp1: document.getElementById('chip-app-1'),
   depAppData: document.getElementById('dep-app-data')
-};
+}; }
+const els = grabEls();
+function onChainViewChange() {
+  applyChainView();
+  if (prefersReducedMotion) { showReducedMotion(); return; }
+  runToken++;
+  runLoop(runToken);
+}
+if (phoneMq.addEventListener) phoneMq.addEventListener('change', onChainViewChange);
+else phoneMq.addListener(onChainViewChange); // older Safari
+applyChainView();
 
 let isPaused = false;
 let isHovering = false;
@@ -2816,10 +2871,7 @@ function resetTo1405() {
   chainSvg.classList.remove('dimmed');
   els.vipPill.style.transform = '';
   els.vipText.style.transform = '';
-  els.vipLine.setAttribute('x1', '946');
-  els.vipLine.setAttribute('y1', '300');
-  els.vipLine.setAttribute('x2', '970');
-  els.vipLine.setAttribute('y2', '219');
+  ['x1','y1','x2','y2'].forEach((k, i) => els.vipLine.setAttribute(k, String(vipCoords.final[i])));
   trackFill.style.width = '0%';
   termOut.innerHTML = ''; // clears the pre-rendered static output
 }
@@ -2840,10 +2892,7 @@ function resetSchemaTo1350() {
   });
   els.vipPill.style.transform = 'translateY(-56px)';
   els.vipText.style.transform = 'translateY(-56px)';
-  els.vipLine.setAttribute('x1', '868');
-  els.vipLine.setAttribute('y1', '244');
-  els.vipLine.setAttribute('x2', '842');
-  els.vipLine.setAttribute('y2', '219');
+  ['x1','y1','x2','y2'].forEach((k, i) => els.vipLine.setAttribute(k, String(vipCoords.start[i])));
 }
 
 function clearActiveGroups() {
@@ -2913,10 +2962,7 @@ async function runLoop(token) {
       resetSchemaTo1350();
       els.vipPill.style.transform = '';
       els.vipText.style.transform = '';
-      els.vipLine.setAttribute('x1', '946');
-      els.vipLine.setAttribute('y1', '300');
-      els.vipLine.setAttribute('x2', '970');
-      els.vipLine.setAttribute('y2', '219');
+      ['x1','y1','x2','y2'].forEach((k, i) => els.vipLine.setAttribute(k, String(vipCoords.final[i])));
       els.incident.style.opacity = '0.3';
       statusEl.innerHTML = '<span class="rw-blink">◀◀ What changed before?</span>';
       statusEl.style.color = 'var(--ink)';
@@ -3021,10 +3067,7 @@ async function runLoop(token) {
         } else if (min === -4) {
           els.vipPill.style.transform = '';
           els.vipText.style.transform = '';
-          els.vipLine.setAttribute('x1', '946');
-          els.vipLine.setAttribute('y1', '300');
-          els.vipLine.setAttribute('x2', '970');
-          els.vipLine.setAttribute('y2', '219');
+          ['x1','y1','x2','y2'].forEach((k, i) => els.vipLine.setAttribute(k, String(vipCoords.final[i])));
           els.vipGhost.style.opacity = '1';
           clearActiveGroups();
           document.querySelector('[data-group="address"]').classList.add('active');
