@@ -100,7 +100,7 @@ body {
 .hero {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 120px 24px 48px;
+  padding: 104px 24px 40px;
   position: relative;
 }
 
@@ -193,7 +193,7 @@ h1 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 400px;
+  height: 384px;
 }
 
 .term-header {
@@ -250,7 +250,7 @@ h1 {
   background: var(--paper);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-  margin-top: 28px;
+  margin-top: 20px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -2289,7 +2289,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   <div class="row1">
     <div class="col-left">
       <h1>What changed in your infrastructure, just before the alert.</h1>
-      <p class="lead">Toise is an open-source, time-aware graph of your hosts, services and networks, built from OpenTelemetry entity events (a Development-status spec). When an alert fires, you or your AI agent ask it what changed in the minutes before.</p>
+      <p class="lead">Toise is an open-source, time-aware graph of your hosts, services and networks, built from OpenTelemetry entity events. When an alert fires, you or your AI agent ask it what changed in the minutes before.</p>
       <div class="actions">
         <a href="#quickstart" class="btn btn-primary">Try it in two minutes</a>
         <a href="/docs/latest/" class="btn btn-secondary">Read the docs</a>
@@ -2311,7 +2311,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
     <span class="term-indent">postgres :5432 on db-1</span></div>
 <div class="term-group" tabindex="0" data-group="hosts"><span class="term-accent">●</span> <span class="term-count">4</span> host changed · os.version · 13:52 → 13:58
     <span class="term-indent">db-1, db-2, app-2, app-1</span></div></div>
-        <div class="term-foot">Simplified output of a real tool, change_digest. Types: host is from OpenTelemetry semantic conventions; network.address, service.listener, bound_to and these attributes are as Toise models them.</div>
+        <div class="term-foot">Simplified output of a real tool, change_digest.</div>
       </div>
     </div>
   </div>
@@ -3252,7 +3252,8 @@ if (prefersReducedMotion) {
           <!-- producers -> toise -->
           <g aria-hidden="true">
             <path id="pr-feed-l5" class="pr-feed-link pr-feed-link-main" d="M404 121 H556"/>
-            <text class="pr-feed-otlp" x="480" y="110">OTLP · entity events</text>
+            <text class="pr-feed-otlp" x="483" y="94">OTLP</text>
+            <text class="pr-feed-otlp" x="483" y="109">entity events</text>
             <path class="pr-feed-arrowhead" d="M548 114 560 121 548 128 Z"/>
           </g>
           <!-- toise box -->
@@ -3281,7 +3282,6 @@ if (prefersReducedMotion) {
             <text class="pr-feed-boxtext" x="811" y="90">GraphQL</text>
             <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="746" y="135" width="130" height="34" rx="8"/>
             <text class="pr-feed-boxtext" x="811" y="152">MCP</text>
-            <text class="pr-feed-you" x="811" y="200">you / your AI agent</text>
           </g>
           <!-- moving dots -->
           <g class="pr-feed-dots" aria-hidden="true">
@@ -3332,7 +3332,6 @@ if (prefersReducedMotion) {
             <path id="pr-feed-m-l7" class="pr-feed-link" d="M160 454 V478"/>
             <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="85" y="480" width="150" height="32" rx="8"/>
             <text class="pr-feed-boxtext" x="160" y="496">MCP</text>
-            <text class="pr-feed-you" x="160" y="540">you / your AI agent</text>
           </g>
           <g class="pr-feed-dots" aria-hidden="true">
             <circle class="pr-feed-dot pr-feed-dot-1" r="4"><mpath href="#pr-feed-m-l1"/></circle>
@@ -3382,11 +3381,12 @@ if (prefersReducedMotion) {
   <section class="section theme-dark" id="quickstart">
     <div class="container">
       <h2>Try it in two minutes</h2>
-      <p class="lead-text">One static binary, no database to provision. Download a release, start the server, and point the bundled probe at it:</p>
+      <p class="lead-text">One static binary, no database to provision. Download the latest release, start the server, and point the bundled probe at it:</p>
 
       <div class="terminal">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre id="quickstart-code">V=v0.29.0 P=linux_amd64
+        <pre id="quickstart-code">P=linux_amd64
+V=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/toise-dev/toise/releases/latest | sed 's#.*/##')
 curl -fsSL https://github.com/toise-dev/toise/releases/download/$V/toise_${V}_$P.tar.gz | tar -xz
 cd toise_${V}_$P
 ./toise-server --data-dir ./toise-data &
@@ -3508,16 +3508,8 @@ query {
   <section class="section section-alt">
     <div class="container">
       <h2>See it as a graph</h2>
-      <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Drag the nodes to rearrange them, and switch between a single host and a multi-site (on-prem + cloud) topology. Sketches, of course — the real graph is whatever your producers emit.</p>
+      <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Here, a multi-site estate: on-prem hosts and VMs, network gear, a VPN tunnel and a cloud application, in one graph. Drag the nodes to rearrange them.</p>
 
-      <div class="graph-toggle" id="graph-toggle" hidden>
-        <button type="button" data-set="host" aria-pressed="true">
-          Single host
-        </button>
-        <button type="button" data-set="multisite" aria-pressed="false">
-          Multi-site · on-prem + cloud
-        </button>
-      </div>
       <figure class="graphwrap" id="entity-graph">
         <svg
           class="graph"
@@ -4363,7 +4355,7 @@ query {
             });
           }
 
-          build("host");
+          build("multisite");
           fig.textContent = "";
           fig.appendChild(svg);
 
