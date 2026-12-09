@@ -8,7 +8,7 @@ A typical use: when an alert fires, an AI assistant calls the `change_digest` MC
 
 The same graph serves inventory and security reviews: when a producer reports installed packages (deb, rpm and Windows installs), each package is a `host.software` entity on its host with its name and version, and its history shows when each version arrived. Toise holds no vulnerability database; an assistant compares the versions it returns with an advisory.
 
-Toise was initiated and is primarily maintained by Sensor Factory. Current release: 0.29.0 (2026-12-07).
+Toise was initiated and is primarily maintained by Sensor Factory. Current release: 0.30.0 (2026-12-09). Install: `curl -fsSL https://toise.dev/install.sh | sh` (Linux and macOS, amd64 and arm64; verifies the SHA-256).
 
 MCP tools (13): find_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, describe_type, describe_schema, telemetry_keys, annotate_entity. All are read-only except annotate_entity.
 

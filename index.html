@@ -2151,7 +2151,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
           {
             "@type": "SoftwareApplication",
             "@id": "https://toise.dev/#software",
-            "softwareVersion": "0.29.0",
+            "softwareVersion": "0.30.0",
             "dateModified": "2026-12-07",
             "releaseNotes": "https://github.com/toise-dev/toise/releases/tag/v0.29.0",
             "author": { "@type": "Organization", "name": "Sensor Factory", "url": "https://sensorfactory.fr" },
@@ -3425,20 +3425,17 @@ if (prefersReducedMotion) {
   <section class="section theme-dark" id="quickstart">
     <div class="container">
       <h2>Try it in two minutes</h2>
-      <p class="lead-text">One static binary, no database to provision. Download the latest release, start the server, and point the bundled probe at it:</p>
+      <p class="lead-text">One static binary, no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
 
       <div class="terminal">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre id="quickstart-code">P=linux_amd64
-V=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/toise-dev/toise/releases/latest | sed 's#.*/##')
-curl -fsSL https://github.com/toise-dev/toise/releases/download/$V/toise_${V}_$P.tar.gz | tar -xz
-cd toise_${V}_$P
-./toise-server --data-dir ./toise-data &
-./toise-probe --producer agent-a</pre>
+        <pre id="quickstart-code">curl -fsSL https://toise.dev/install.sh | sh
+toise-server --data-dir ./toise-data &amp;
+toise-probe --producer agent-a</pre>
       </div>
 
       <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
-      <p>Set <code>P</code> to <code>darwin_arm64</code>, <code>darwin_amd64</code> or <code>linux_arm64</code> for other platforms.</p>
+      <p>The <a href="/install.sh">install script</a> is short enough to read first: it picks the archive for your platform (Linux or macOS, amd64 or arm64), checks its SHA-256 and copies two binaries to <code>~/.local/bin</code>. Add <code>--dir</code> or <code>--version</code> after <code>sh -s --</code> to change either.</p>
       <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
     </div>
   </section>
