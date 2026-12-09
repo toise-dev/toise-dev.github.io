@@ -1,10 +1,10 @@
 # Toise
 
-> Toise maintains a live, queryable graph of your infrastructure: what exists, how it connects, and how that changed over time. It is built on OpenTelemetry entity events (Development status upstream), event-sourced and bi-temporal, and it ships a native MCP server so an AI assistant can query it directly. Open source, Apache 2.0.
+> Toise tells you what changed in your infrastructure just before an alert. It maintains a live, rewindable graph of your infrastructure: what exists, how it connects, and how that changed over time. It is built on OpenTelemetry entity events (Development status upstream), event-sourced and bi-temporal, and it ships a native MCP server so an on-call engineer's AI assistant can query it directly. Open source (Apache 2.0) and exploratory: pre-1.0, moving fast.
 
 Toise ingests OpenTelemetry entity events (OTLP) for the entity and relation types in its registry, built on the upstream entity data model, which is still at Development status. It appends every observation to a durable event log, and projects that log into an in-memory graph of entities and typed relationships. The same graph is read through a GraphQL API and a Model Context Protocol (MCP) server over HTTP and stdio. Toise runs no collectors and speaks no device protocols itself: emitting entity events is the producers' job.
 
-A typical use: when an alert fires, an AI assistant calls the `change_digest` MCP tool to list what changed in the minutes before it (addresses moved, listeners gone, versions changed), grouped and unranked, then draws its own conclusion. Toise does not detect incidents or determine root cause: it gives the change evidence.
+A typical use: when an alert fires, an AI assistant calls the `change_digest` MCP tool to list what changed in the minutes before it (addresses moved, listeners gone, versions changed), grouped and unranked, then draws its own conclusion. Toise supplies the change evidence; the assistant or the engineer names the cause.
 
 The same graph serves inventory and security reviews: when a producer reports installed packages (deb, rpm and Windows installs), each package is a `host.software` entity on its host with its name and version, and its history shows when each version arrived. Toise holds no vulnerability database; an assistant compares the versions it returns with an advisory.
 
@@ -12,7 +12,7 @@ Toise was initiated and is primarily maintained by Sensor Factory. Current relea
 
 MCP tools (13): find_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, describe_type, describe_schema, telemetry_keys, annotate_entity. All are read-only except annotate_entity.
 
-It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Toise is pre-1.0: the data model and APIs can still change between releases.
+It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Status: exploratory and pre-1.0, thirty-nine releases since June 2026. The host model runs in production and the network topology model in one production deployment; the data model and APIs can still change between releases, each change stated in the changelog. Toise started at Sensor Factory, which builds and runs observability, from a recurring question after every alert: what changed? Contributions, issues and new producers are welcome.
 
 ## Documentation
 
