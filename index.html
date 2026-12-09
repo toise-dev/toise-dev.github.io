@@ -981,6 +981,7 @@ h1 {
   .page-rest .copy-btn:hover { background: #3a3d4a; }
 
   /* Lead Text: the single intro style for paragraphs directly after an h2 */
+  .page-rest .pr-why-sign { margin-top: 20px; font-style: italic; color: var(--c-muted); }
   .page-rest .lead-text {
     font-size: 1.2rem;
     line-height: 1.6;
@@ -2200,26 +2201,10 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
               },
               {
                 "@type": "Question",
-                "name": "Can Toise help with vulnerability exposure?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. When a producer reports installed packages, Toise tells you which hosts carry which version of a package, and since when. Your agent compares those versions with a security advisory and names the hosts to patch; Toise itself holds no CVE database."
-                }
-              },
-              {
-                "@type": "Question",
                 "name": "Is Toise ready for production?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Toise is alpha and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Toise collect data from my devices?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Toise ingests OpenTelemetry entity events sent over OTLP; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job."
+                  "text": "Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
                 }
               },
               {
@@ -2244,22 +2229,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is Toise tied to a particular agent or vendor?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the data model); the accept_unknown_types option also accepts other types, still validated for shape and counted on /metrics. toise-probe ships with every release, and senhub-agent is one external producer."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Where does it fit in the observability stack?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time."
                 }
               }
             ]
@@ -2289,12 +2258,12 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   <div class="row1">
     <div class="col-left">
       <h1>What changed in your infrastructure, just before the alert.</h1>
-      <p class="lead">Toise is an open-source, time-aware graph of your hosts, services and networks, built from OpenTelemetry entity events. When an alert fires, you or your AI agent ask it what changed in the minutes before.</p>
+      <p class="lead">Your monitoring tells you something broke. Toise tells you what changed just before: a live map of your infrastructure that you, or your on-call agent, can rewind.</p>
       <div class="actions">
         <a href="#quickstart" class="btn btn-primary">Try it in two minutes</a>
         <a href="/docs/latest/" class="btn btn-secondary">Read the docs</a>
       </div>
-      <div class="meta">Open source · Apache 2.0 · single binary</div>
+      <div class="meta">Open source · Apache 2.0 · exploratory, pre-1.0</div>
     </div>
     <div class="col-right">
       <div class="terminal" role="group" aria-label="Terminal output showing changes">
@@ -3199,62 +3168,27 @@ if (prefersReducedMotion) {
 
 </script>
 <div class="page-rest">
-  <!-- 1. Incident investigation story -->
-  <section class="section">
+  <!-- 2. Quickstart -->
+  <section class="section theme-dark" id="quickstart">
     <div class="container">
-      <h2>Incident investigation: what changed before the alert</h2>
-      <p class="lead-text">An alert fires at 14:05: orders fail with HTTP 503. Your AI agent calls Toise's change_digest tool for the fifteen minutes before. Toise answers with three groups of observed changes, unranked: four hosts with a new os.version between 13:52 and 13:58, the postgres listener on db-1 reported gone at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01. Knowing that db-2 is a replica, the agent concludes that writes reached a read-only database.</p>
-      <p>Toise does not detect incidents or determine root cause. It gives you, or your agent, the change evidence: what changed, where and when it was observed.</p>
-    </div>
-  </section>
+      <h2>Try it in two minutes</h2>
+      <p class="lead-text">One static binary, no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
 
-  <!-- 1b. Inventory and exposure -->
-  <!-- Inventory and exposure -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="pr-inv-grid">
-        <div class="pr-inv-copy pr-reveal">
-          <h2>Inventory and exposure: what runs where, in which version</h2>
-          <p class="lead-text">The same map answers the questions of an inventory or a security review. When a producer reports installed packages (deb, rpm and Windows installs are defined), each package is an entity on its host, with its name and its version. An upgrade is a change on that same entity, so its history shows when each version arrived. Operating system versions and listening ports are in the graph too.</p>
-          <ul class="pr-inv-chips">
-            <li>"Which hosts have openssl installed, and in which version?"</li>
-            <li>"How many packages are deployed, on how many hosts?"</li>
-            <li>"Since when has this version been on app-2?"</li>
-            <li>"Which hosts listen on port 5432, and since when?"</li>
-          </ul>
-          <p class="pr-inv-note">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2 4v4c0 3.5 2.5 5.8 6 6.5 3.5-.7 6-3 6-6.5V4L8 1.5Z" stroke="#6b6259" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 7v3.5" stroke="#6b6259" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5.4" r="0.9" fill="#6b6259"/></svg>
-            <span>Toise is not a vulnerability scanner: it holds no CVE database. Your agent compares the versions Toise returns with an advisory and names the hosts to patch.</span>
-          </p>
-        </div>
-        <figure class="pr-inv-figure pr-reveal">
-          <div class="pr-inv-card" id="pr-inv-card" role="group" aria-label="Illustration: an AI agent asks Toise which hosts have openssl, in which version">
-            <div class="pr-inv-card-title">Your AI agent asks Toise · MCP</div>
-            <div class="pr-inv-tablewrap">
-              <table class="pr-inv-table">
-                <caption class="pr-inv-comment"># which hosts have openssl, in which version?</caption>
-                <thead>
-                  <tr><th scope="col">host</th><th scope="col">package</th><th scope="col">version</th><th scope="col">since</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>web-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
-                  <tr><td>web-2</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
-                  <tr><td>app-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
-                  <tr class="pr-inv-old" id="pr-inv-old-row"><td>app-2</td><td>openssl</td><td>3.0.2 <span class="pr-inv-tag">older</span></td><td>2025-03-04</td></tr>
-                  <tr><td>db-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-14</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="pr-inv-footer">5 hosts · 1 package · 2 versions</div>
-          </div>
-          <figcaption class="pr-inv-caption">Illustrative. The agent then checks 3.0.2 against the advisory.</figcaption>
-        </figure>
+      <div class="terminal">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre id="quickstart-code">curl -fsSL https://toise.dev/install.sh | sh
+toise-server --data-dir ./toise-data &amp;
+toise-probe --producer agent-a</pre>
       </div>
+
+      <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
+      <p>The <a href="/install.sh">install script</a> is short enough to read first: it picks the archive for your platform (Linux or macOS, amd64 or arm64), checks its SHA-256 and copies two binaries to <code>~/.local/bin</code>. Add <code>--dir</code> or <code>--version</code> after <code>sh -s --</code> to change either.</p>
+      <p>From there, the docs cover <a href="/docs/latest/querying/graphql/">GraphQL</a>, the <a href="/docs/latest/querying/mcp/">MCP tools</a>, the <a href="/docs/latest/querying/debug-ui/">debug UI</a> and the <a href="/docs/latest/data-model/">time model</a> behind them.</p>
+      <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
     </div>
   </section>
 
-  <!-- 1c. Where the data comes from -->
-  <!-- 2. Where the data comes from -->
+  <!-- 3. Where the data comes from -->
   <section class="section">
     <div class="container">
       <h2 class="pr-reveal">Where the data comes from</h2>
@@ -3413,343 +3347,98 @@ if (prefersReducedMotion) {
     </div>
   </section>
 
-  <!-- 2. Why Toise -->
-  <section class="section section-alt">
+  <!-- 4. Status & Follow along -->
+  <section class="section section-alt" aria-labelledby="status-h">
     <div class="container">
-      <h2>Why Toise</h2>
-      <p class="lead-text">Modern observability stacks have closed the visibility gap for applications, hosts, containers, and services. The living inventory of the underlying infrastructure — what exists, how it connects, and how it changes over time — remains a blind spot. Toise fills it: the missing inventory-and-topology brick of the open-source observability stack, designed so an AI assistant can answer an operator's questions about it directly.</p>
-    </div>
-  </section>
-
-  <!-- 3. Quickstart -->
-  <section class="section theme-dark" id="quickstart">
-    <div class="container">
-      <h2>Try it in two minutes</h2>
-      <p class="lead-text">One static binary, no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
-
-      <div class="terminal">
-        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre id="quickstart-code">curl -fsSL https://toise.dev/install.sh | sh
-toise-server --data-dir ./toise-data &amp;
-toise-probe --producer agent-a</pre>
-      </div>
-
-      <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
-      <p>The <a href="/install.sh">install script</a> is short enough to read first: it picks the archive for your platform (Linux or macOS, amd64 or arm64), checks its SHA-256 and copies two binaries to <code>~/.local/bin</code>. Add <code>--dir</code> or <code>--version</code> after <code>sh -s --</code> to change either.</p>
-      <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
-    </div>
-  </section>
-
-  <!-- 4. How it works -->
-  <section class="section">
-    <div class="container">
-      <h2>How it works</h2>
-      <p class="lead-text">Toise is a pipeline, not a poller. Telemetry flows in as OpenTelemetry entity events over OTLP; Toise records every change and serves the resulting graph to humans and machines alike.</p>
-
-      <div class="pipeline mt-32">
-        <div class="pipeline-step">
-          <div class="step-label">Producers</div>
-          <h3>OpenTelemetry producers</h3>
-          <p class="step-text">Host and network agents emit OTLP entity events for the types in Toise's registry. Toise runs no collectors and speaks no device protocols itself — emitting those events is the producers' job.</p>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-label">Ingest &amp; store</div>
-          <h3>Durable event log</h3>
-          <p class="step-text">The OTLP receiver appends every observation to an append-only, event-sourced log — the system of record for what was seen and when.</p>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-label">Project</div>
-          <h3>Live, time-aware graph</h3>
-          <p class="step-text">A projection replays the log into an in-memory graph of entities and relationships — current state, with the full history one step away.</p>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-label">Query</div>
-          <h3>GraphQL &amp; MCP</h3>
-          <p class="step-text">Read the same graph two ways: a GraphQL API for humans, dashboards, and tools — and a native MCP server your AI assistant drives directly.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. What it does -->
-  <section class="section section-alt">
-    <div class="container">
-      <h2>What it does</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Built for your AI assistant</h3>
-          <p class="card-text">Toise ships a native MCP server. Your AI assistant queries it on your behalf to answer questions about inventory, topology, dependencies, and what changed — in plain language.</p>
-        </div>
-        <div class="card">
-          <h3>OpenTelemetry-native ingestion</h3>
-          <p class="card-text">Toise ingests OpenTelemetry entity events over OTLP, following the entity data model, which is still at Development status upstream. It runs no collectors of its own and adds no proprietary protocol; where it extends the model, the docs say so.</p>
-        </div>
-        <div class="card">
-          <h3>Temporal by construction</h3>
-          <p class="card-text">Event-sourced and bi-temporal. Not just the current state: what changed, how it differs from yesterday, and the full timeline of any entity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Two ways to query -->
-  <section class="section">
-    <div class="container">
-      <h2>Two ways to query the graph</h2>
-      <p class="lead-text">One read model, two surfaces. A GraphQL API for people and tools, and a Model Context Protocol server with typed tools your AI assistant calls on your behalf.</p>
-
-      <div class="grid-2 mt-32">
-        <div>
-          <div class="sub-label">GraphQL · for humans, dashboards &amp; tools</div>
-          <div class="terminal terminal-light">
-            <pre># the same graph, as it was before the alert
-query {
-  entity(id: "host:host.id=db-1", asOf: "2026-12-07T13:55:00Z") {
-    displayName
-    type
-    attributes { key value }
-  }
-  recentChanges(window: "1h") {
-    edges { node { changeType eventTime entity { displayName } } }
-  }
-}</pre>
-          </div>
-        </div>
-        <div>
-          <h3>MCP tools your assistant can call</h3>
-          <div class="tools-list">
-            <div class="tool-item"><strong>find_entities</strong><span>filter by type and attributes</span></div>
-            <div class="tool-item"><strong>get_entity</strong><span>fetch one entity by id, with operator annotations</span></div>
-            <div class="tool-item"><strong>get_neighbors</strong><span>traverse relationships, depth-bounded</span></div>
-            <div class="tool-item"><strong>entity_history</strong><span>timeline of an entity, with audit view</span></div>
-            <div class="tool-item"><strong>recent_changes</strong><span>what changed in a window, budgeted + digested</span></div>
-            <div class="tool-item"><strong>change_digest</strong><span>what changed in the minutes before an alert, folded into groups</span></div>
-            <div class="tool-item"><strong>graph_diff</strong><span>net difference between two instants, flapping surfaced</span></div>
-            <div class="tool-item"><strong>find_path</strong><span>shortest path between two entities, or a true "not connected"</span></div>
-            <div class="tool-item"><strong>telemetry_keys</strong><span>the join keys to this entity's metrics and logs</span></div>
-            <div class="tool-item"><strong>impact_of</strong><span>blast radius of a failure, direction-aware per relation type</span></div>
-            <div class="tool-item"><strong>describe_type</strong><span>zoom on one entity type — observed shape and edges</span></div>
-            <div class="tool-item"><strong>describe_schema</strong><span>summary + per-type counts to orient the model</span></div>
-            <div class="tool-item"><strong>annotate_entity</strong><span>attach operator notes as an overlay — the one write</span></div>
-          </div>
-          <p class="card-text">Beyond the tools, the server exposes MCP resources (the live schema and a per-entity view, pinnable as context) and ready-made prompts for common operator workflows (investigate an incident, blast radius, explain an entity).</p>
-          <div class="prompts">
-            <div class="prompt-chip">"What changed in the network in the last hour?"</div>
-            <div class="prompt-chip">"What is different now compared to this morning — and what flapped?"</div>
-            <div class="prompt-chip">"If leaf-sw-3 goes down, what loses connectivity?"</div>
-            <div class="prompt-chip">"Show db-07's dependencies as they were last Tuesday."</div>
-            <div class="prompt-chip">"What did we know about this host at 09:00 — not what we know now?"</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. See it as a graph -->
-  <section class="section section-alt">
-    <div class="container">
-      <h2>See it as a graph</h2>
-      <p class="lead-text">Entities and the relationships between them — hosts, processes, interfaces, addresses, and the edges that link them — the way Toise holds them. Here, a multi-site estate: on-prem hosts and VMs, network gear, a VPN tunnel and a cloud application, in one graph. Drag the nodes to rearrange them.</p>
-
-      <figure class="graphwrap" id="entity-graph">
-        <svg
-          class="graph"
-          viewBox="0 0 640 460"
-          role="img"
-          aria-label="An entity graph: the processes nginx and postgres run on the host web-server-1; its interface eth0 carries an address and the nginx listener, and is connected to a port of the switch core-sw, whose other port connects to the interface of a second host."
-        >
-          <g class="gfloat">
-            <!-- edges -->
-            <line class="gedge" x1="120" y1="115" x2="250" y2="230" />
-            <line class="gedge rev" x1="120" y1="345" x2="250" y2="230" />
-            <line class="gedge" x1="250" y1="230" x2="330" y2="330" />
-            <line class="gedge rev" x1="160" y1="420" x2="330" y2="330" />
-            <line class="gedge" x1="270" y1="420" x2="330" y2="330" />
-            <line class="gedge rev" x1="330" y1="330" x2="440" y2="300" />
-            <line class="gedge" x1="520" y1="250" x2="440" y2="300" />
-            <line class="gedge rev" x1="520" y1="250" x2="560" y2="175" />
-            <line class="gedge" x1="560" y1="175" x2="600" y2="110" />
-            <line class="gedge rev" x1="520" y1="60" x2="600" y2="110" />
-
-            <!-- edge labels -->
-            <g>
-              <rect class="gelabel-bg" x="162" y="164" width="46" height="14" rx="3" />
-              <text class="gelabel" x="185" y="174">runs_on</text>
-            </g>
-            <g>
-              <rect class="gelabel-bg" x="251" y="273" width="78" height="14" rx="3" />
-              <text class="gelabel" x="290" y="283">has_interface</text>
-            </g>
-            <g>
-              <rect class="gelabel-bg" x="350" y="300" width="74" height="14" rx="3" />
-              <text class="gelabel" x="387" y="310">connected_to</text>
-            </g>
-            <g>
-              <rect class="gelabel-bg" x="207" y="368" width="62" height="14" rx="3" />
-              <text class="gelabel" x="238" y="378">listens_on</text>
-            </g>
-
-            <!-- pulsing halos -->
-            <circle class="ghalo" cx="250" cy="230" r="22" />
-            <circle class="ghalo" cx="520" cy="60" r="20" style="animation-delay: 1.1s" />
-            <circle class="ghalo" cx="520" cy="250" r="16" style="animation-delay: 2.1s" />
-
-            <!-- nodes -->
-            <circle class="n-host" cx="250" cy="230" r="22" />
-            <circle class="n-host" cx="520" cy="60" r="20" />
-            <circle class="n-proc" cx="120" cy="115" r="14" />
-            <circle class="n-proc" cx="120" cy="345" r="14" />
-            <circle class="n-proc" cx="160" cy="420" r="12" />
-            <circle class="n-dev" cx="520" cy="250" r="16" />
-            <circle class="n-net" cx="330" cy="330" r="11" />
-            <circle class="n-net" cx="270" cy="420" r="9" />
-            <circle class="n-net" cx="440" cy="300" r="9" />
-            <circle class="n-net" cx="560" cy="175" r="9" />
-            <circle class="n-net" cx="600" cy="110" r="9" />
-
-            <!-- node labels -->
-            <text class="glabel host" x="250" y="273">web-server-1</text>
-            <text class="glabel host" x="520" y="34">app-server-2</text>
-            <text class="glabel" x="120" y="143">nginx</text>
-            <text class="glabel" x="120" y="373">postgres</text>
-            <text class="glabel" x="160" y="446">nginx :80</text>
-            <text class="glabel" x="520" y="278">core-sw</text>
-            <text class="glabel" x="345" y="356">eth0</text>
-            <text class="glabel" x="270" y="446">10.0.2.7</text>
-            <text class="glabel" x="440" y="326">ge-0/1</text>
-            <text class="glabel" x="530" y="182">ge-0/2</text>
-            <text class="glabel" x="625" y="114">eth0</text>
-          </g>
-        </svg>
-      </figure>
-      <ul class="graph-legend">
-        <li><span class="lg lg-host"></span>host</li>
-        <li><span class="lg lg-proc"></span>process / service</li>
-        <li><span class="lg lg-db"></span>database</li>
-        <li><span class="lg lg-dev"></span>network device</li>
-        <li><span class="lg lg-net"></span>interface / address</li>
-      </ul>
-      <p class="demo-caption">
-        Illustrative — colour is the entity type, each edge one of Toise's relationship types.
-        Hover a node to focus its neighbours; drag to explore.
-      </p>
-    </div>
-  </section>
-
-  <!-- 8. Or just look at it -->
-  <section class="section">
-    <div class="container">
-      <h2>Or just look at it</h2>
-      <p class="lead-text">Sometimes you don't want a query or an assistant — you want to <em>see</em> the graph. Toise ships a built-in, zero-dependency debug UI to inspect an entity, its neighbors, and its full history directly. It's a developer aid, not a dashboard product — reading the same graph that GraphQL and MCP do.</p>
-
-      <figure class="browser">
-        <div class="browser-bar" aria-hidden="true">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="browser-url">127.0.0.1:8080/entity</div>
-        </div>
-        <img
-          src="/assets/debug-ui-entity.png"
-          width="1024"
-          height="759"
-          loading="lazy"
-          alt="Toise debug UI showing the host web-server-1 — its identity and attributes, its neighbors (eth0, nginx, postgres) linked by structural relations, and its full change history oldest-first."
-        />
-      </figure>
-    </div>
-  </section>
-
-  <!-- 9. Built temporal -->
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="pr-reveal">Built temporal, not snapshot</h2>
+      <h2 id="status-h" class="sr-only">Project status</h2>
       <div class="grid-2">
         <div class="card pr-reveal">
-          <h3>Two timelines, on purpose</h3>
-          <p class="card-text">Every event records both when it happened (event time) and when Toise learned it (recorded time). Ask for the reality view — “how was it last Tuesday?” — or the audit view — “what did we know at 09:00?” Bi-temporal by construction.</p>
-          <div class="card-figure pr-bitemporal">
-            <svg class="pr-bt-svg" viewBox="0 0 320 130" width="100%" role="img" aria-label="Two parallel timelines: a late-arriving event is observed later on recorded time than on event time">
-              <line x1="16" y1="34" x2="304" y2="34" stroke="#e6ddd0" stroke-width="2"/>
-              <line x1="16" y1="96" x2="304" y2="96" stroke="#e6ddd0" stroke-width="2"/>
-              <text x="16" y="18" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">event time</text>
-              <text x="16" y="122" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">recorded time</text>
-              <circle class="pr-bt-ev" cx="60" cy="34" r="5" fill="#b8593d"/>
-              <circle class="pr-bt-ev pr-bt-ev2" cx="140" cy="34" r="5" fill="#b8593d"/>
-              <circle class="pr-bt-ev pr-bt-ev3" cx="222" cy="34" r="5" fill="#b8593d"/>
-              <circle class="pr-bt-rec pr-bt-rec1" cx="64" cy="96" r="5" fill="#6b6259"/>
-              <circle class="pr-bt-rec pr-bt-rec2" cx="144" cy="96" r="5" fill="#6b6259"/>
-              <line class="pr-bt-link pr-bt-link1" x1="60" y1="34" x2="64" y2="96" stroke="#e6ddd0" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <line class="pr-bt-link pr-bt-link2" x1="140" y1="34" x2="144" y2="96" stroke="#e6ddd0" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <line class="pr-bt-link pr-bt-link3" x1="222" y1="34" x2="252" y2="96" stroke="#b8593d" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <circle class="pr-bt-rec pr-bt-rec3" cx="252" cy="96" r="5" fill="#b8593d"/>
-              <text class="pr-bt-note" x="228" y="116" fill="#a94f35" font-size="9" font-family="ui-monospace, monospace">late arrival</text>
-              <g class="pr-bt-cursor">
-                <line x1="0" y1="26" x2="0" y2="104" stroke="#b8593d" stroke-width="1.5"/>
-                <circle cx="0" cy="34" r="3" fill="#b8593d"/>
-              </g>
+          <h3>Status: exploratory, pre-1.0</h3>
+          <p class="card-text">Toise is an exploratory project, built in the open and moving fast: thirty-nine releases since June 2026. The host model runs in production, the network topology model in one production deployment, and an incident query answers in milliseconds on a 10,000-host estate. Until 1.0 the data model and APIs still change between releases; the changelog states each change with its upgrade note.</p>
+          <div class="pr-status-strip" role="img" aria-label="Release status: exploratory, pre-1.0, stabilising toward 1.0">
+            <svg viewBox="0 0 280 86" width="100%" aria-hidden="true">
+              <rect x="12" y="18" width="256" height="50" rx="25" fill="#faf7f2" stroke="#e6ddd0"/>
+              <circle class="pr-st-dot" cx="40" cy="43" r="6" fill="#b8593d"/>
+              <text x="58" y="40" fill="#1a1a1a" font-size="13" font-weight="650" font-family="system-ui, sans-serif">exploratory · pre-1.0</text>
+              <text x="58" y="57" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">stabilising → 1.0</text>
+              <text x="262" y="48" text-anchor="end" fill="#a94f35" font-size="11" font-family="ui-monospace, monospace">v0.x</text>
             </svg>
           </div>
         </div>
         <div class="card pr-reveal">
-          <h3>An identity you can carry</h3>
-          <p class="card-text">An entity is its identifying attributes, nothing else. A renamed host stays the same host, because a name is descriptive; a change to an identifying key is a different entity, and nothing links the old one to the new unless a producer says so. Every replica computes the same <code>identity_fingerprint</code> from those attributes: that is the handle to store and to carry between calls. The local id is a detail, re-minted after fifteen minutes of silence.</p>
-          <div class="fp-demo pr-ident">
-            <svg viewBox="0 0 260 130" width="100%" aria-hidden="true">
-              <rect x="10" y="8" width="240" height="114" rx="10" fill="#faf7f2" stroke="#e6ddd0"/>
-              <circle cx="28" cy="28" r="4" fill="#b8593d"/>
-              <text x="40" y="32" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">host · prod-eu-1</text>
-              <text class="pr-id-name pr-id-old" x="24" y="66" fill="#6b6259" font-size="14" font-family="ui-monospace, monospace">host-old-name</text>
-              <line class="pr-id-strike" x1="22" y1="61" x2="150" y2="61" stroke="#6b6259" stroke-width="1.5"/>
-              <text class="pr-id-name pr-id-new" x="24" y="66" fill="#1a1a1a" font-size="14" font-family="ui-monospace, monospace">host-new-name</text>
-              <rect class="pr-id-chip" x="24" y="84" width="122" height="24" rx="6" fill="#faf7f2" stroke="#b8593d"/>
-              <text x="34" y="100" fill="#a94f35" font-size="11" font-family="ui-monospace, monospace">fp: a7b8c9d0</text>
-              <text x="158" y="100" fill="#6b6259" font-size="9" font-family="ui-monospace, monospace">stable</text>
-            </svg>
+          <h3>Follow along</h3>
+          <p class="card-text">Try it on your own estate and tell us where it breaks: open an issue when something does not fit, bring a producer for a source we do not cover yet, or watch the roadmap to see what lands next. A star on GitHub also tells us the idea resonates.</p>
+          <div class="pr-repo-card" aria-hidden="true">
+            <div class="pr-repo-head">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="#6b6259"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38l-.01-1.5c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+              <span>toise-dev / <strong>toise</strong></span>
+              <span class="pr-repo-star">★ star</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
+            <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 10. Roadmap -->
+  <!-- 5. Why we started Toise -->
   <section class="section">
     <div class="container">
-      <h2 class="pr-reveal">Roadmap</h2>
-      <p class="lead-text pr-reveal">Framed by progress, not dates: what has shipped, what is in flight, and where Toise is heading. Thirty-eight releases since June 2026.</p>
-
-      <div class="roadmap pr-roadmap mt-32">
-        <svg class="pr-road-track" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="2" x2="100" y2="2" stroke="#e6ddd0" stroke-width="2"/>
-          <line class="pr-road-fill" x1="0" y1="2" x2="100" y2="2" stroke="#b8593d" stroke-width="2"/>
-        </svg>
-        <div class="roadmap-item done pr-reveal">
-          <h3>Shipped so far</h3>
-          <span class="status-pill done">done</span>
-          <p class="roadmap-text">The event-sourced graph, GraphQL and MCP · production and multi-tenancy: auth, TLS, OIDC, audit log, backups, read replicas · time travel and the producer SDK · incident investigation: <code>change_digest</code>, <code>graph_diff</code> and impact analysis, answering in milliseconds on a 10,000-host estate · a wider vocabulary: Kubernetes pods, network segments, OpenTelemetry entity types as they are, installed software. <a href="/docs/latest/whats-new/">Release notes</a>.</p>
-        </div>
-        <div class="roadmap-item now pr-reveal">
-          <h3>Producer ecosystem &amp; stabilisation</h3>
-          <span class="status-pill now">now</span>
-          <p class="roadmap-text">More OpenTelemetry producers emitting entity events across host, network, virtualization, directory and cloud inventory sources, and an API and data model stabilised toward 1.0 by what real deployments exercise.</p>
-        </div>
-        <div class="roadmap-item next pr-reveal">
-          <h3>Toward 1.0</h3>
-          <span class="status-pill next">next</span>
-          <p class="roadmap-text">A release candidate once the public surfaces (the wire contract, GraphQL, the MCP tools, resources and prompts) have settled across real deployments, plus the hardening and operability work that production use surfaces.</p>
-        </div>
-        <div class="roadmap-item beyond pr-reveal">
-          <h3>Beyond</h3>
-          <span class="status-pill beyond">beyond</span>
-          <p class="roadmap-text">Federation across sites, richer graph-query semantics, and a wider integration ecosystem.</p>
-        </div>
-      </div>
-      <p class="mt-24 pr-reveal">See the <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">full roadmap</a> for detail.</p>
+      <h2>Why we started Toise</h2>
+      <p class="lead-text">We build and run observability for a living. Metrics, logs and traces tell us that something broke; the next question is almost always what changed, and that answer used to be scattered across change tickets, config repositories and someone's memory.</p>
+      <p class="lead-text">Toise is our attempt at one place for it: every host, service and address as an entity, every change recorded with the time it was observed, so the map reads as it is now or as it was at any instant. OpenTelemetry now gives infrastructure entities a shared model, and we wanted to see how far it goes. It is early, and we would rather find its limits with you.</p>
+      <p class="pr-why-sign">The Toise maintainers, at <a href="https://sensorfactory.fr/en/">Sensor Factory</a></p>
     </div>
   </section>
 
-  <!-- 11. FAQ -->
+  <!-- 6. Inventory and exposure -->
+  <!-- Inventory and exposure -->
   <section class="section section-alt">
+    <div class="container">
+      <div class="pr-inv-grid">
+        <div class="pr-inv-copy pr-reveal">
+          <h2>Inventory and exposure: what runs where, in which version</h2>
+          <p class="lead-text">The same map answers an inventory or a security review: every installed package is an entity on its host, with its version and the date each version arrived.</p>
+          <ul class="pr-inv-chips">
+            <li>"Which hosts have openssl installed, and in which version?"</li>
+            <li>"Since when has this version been on app-2?"</li>
+          </ul>
+          <p class="pr-inv-note">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2 4v4c0 3.5 2.5 5.8 6 6.5 3.5-.7 6-3 6-6.5V4L8 1.5Z" stroke="#6b6259" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 7v3.5" stroke="#6b6259" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5.4" r="0.9" fill="#6b6259"/></svg>
+            <span>Hand the versions to your agent with an advisory, and it names the hosts to patch.</span>
+          </p>
+        </div>
+        <figure class="pr-inv-figure pr-reveal">
+          <div class="pr-inv-card" id="pr-inv-card" role="group" aria-label="Illustration: an AI agent asks Toise which hosts have openssl, in which version">
+            <div class="pr-inv-card-title">Your AI agent asks Toise · MCP</div>
+            <div class="pr-inv-tablewrap">
+              <table class="pr-inv-table">
+                <caption class="pr-inv-comment"># which hosts have openssl, in which version?</caption>
+                <thead>
+                  <tr><th scope="col">host</th><th scope="col">package</th><th scope="col">version</th><th scope="col">since</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>web-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr><td>web-2</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr><td>app-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-12</td></tr>
+                  <tr class="pr-inv-old" id="pr-inv-old-row"><td>app-2</td><td>openssl</td><td>3.0.2 <span class="pr-inv-tag">older</span></td><td>2025-03-04</td></tr>
+                  <tr><td>db-1</td><td>openssl</td><td>3.0.13</td><td>2026-11-14</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pr-inv-footer">5 hosts · 1 package · 2 versions</div>
+          </div>
+          <figcaption class="pr-inv-caption">Illustrative. The agent then checks 3.0.2 against the advisory.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="section">
     <div class="container">
       <div class="pr-faq-head pr-reveal">
         <h2>FAQ</h2>
@@ -3768,16 +3457,8 @@ query {
           <p>It gives you, or your AI agent, the evidence to find it fast: <code>change_digest</code> lists everything that changed in the minutes before an alert, across the whole fleet, grouped by kind. Your agent adds what it knows from other sources and draws the conclusion.</p>
         </details>
         <details class="pr-reveal">
-          <summary>Can Toise help with vulnerability exposure?</summary>
-          <p>Yes. When a producer reports installed packages, Toise tells you which hosts carry which version of a package, and since when. Your agent compares those versions with a security advisory and names the hosts to patch; Toise itself holds no CVE database.</p>
-        </details>
-        <details class="pr-reveal">
           <summary>Is Toise ready for production?</summary>
-          <p>Toise is alpha and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
-        </details>
-        <details class="pr-reveal">
-          <summary>Does Toise collect data from my devices?</summary>
-          <p>No. Toise ingests OpenTelemetry entity events sent over OTLP; it runs no collectors and speaks no device protocols itself. Emitting those events — from hosts, network gear, or cloud APIs — is the producers' job.</p>
+          <p>Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
         </details>
         <details class="pr-reveal">
           <summary>How do I feed Toise?</summary>
@@ -3791,69 +3472,24 @@ query {
           <summary>What is MCP?</summary>
           <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
         </details>
-        <details class="pr-reveal">
-          <summary>Is Toise tied to a particular agent or vendor?</summary>
-          <p>No. Any producer that emits OpenTelemetry entity events over OTLP works, for the entity and relation types in Toise's registry (listed in the <a href="/docs/latest/data-model/">data model</a>); the <code>accept_unknown_types</code> option also accepts other types, still validated for shape and counted on <code>/metrics</code>. <code>toise-probe</code> ships with every release, and <a href="https://agent.senhub.io">senhub-agent</a> is one external producer.</p>
-        </details>
-        <details class="pr-reveal">
-          <summary>Where does it fit in the observability stack?</summary>
-          <p>It's the missing inventory-and-topology brick alongside OpenTelemetry, VictoriaMetrics, Grafana, Loki, and Tempo — the live map of what exists and how it connects, over time.</p>
-        </details>
       </div>
     </div>
   </section>
 
-  <!-- 12. Status & Follow along -->
-  <section class="section" aria-labelledby="status-h">
-    <div class="container">
-      <h2 id="status-h" class="sr-only">Project status</h2>
-      <div class="grid-2">
-        <div class="card pr-reveal">
-          <h3>Status</h3>
-          <p class="card-text">Toise is alpha and pre-1.0. The engine, OTLP ingestion, GraphQL and MCP surfaces, auth, and multi-tenancy are in place. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. The data model and APIs can still change between releases — expect breaking changes until 1.0, each one stated in the changelog with its upgrade note.</p>
-          <div class="pr-status-strip" role="img" aria-label="Release status: alpha, pre-1.0, stabilising toward 1.0">
-            <svg viewBox="0 0 280 86" width="100%" aria-hidden="true">
-              <rect x="12" y="18" width="256" height="50" rx="25" fill="#faf7f2" stroke="#e6ddd0"/>
-              <circle class="pr-st-dot" cx="40" cy="43" r="6" fill="#b8593d"/>
-              <text x="58" y="40" fill="#1a1a1a" font-size="13" font-weight="650" font-family="system-ui, sans-serif">alpha · pre-1.0</text>
-              <text x="58" y="57" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">stabilising → 1.0</text>
-              <text x="262" y="48" text-anchor="end" fill="#a94f35" font-size="11" font-family="ui-monospace, monospace">v0.x</text>
-            </svg>
-          </div>
-        </div>
-        <div class="card pr-reveal">
-          <h3>Follow along</h3>
-          <p class="card-text">Toise is built in the open. Try it, open an issue when something does not fit your infrastructure, and watch the roadmap to see what is landing next. A star on GitHub also tells us the direction resonates.</p>
-          <div class="pr-repo-card" aria-hidden="true">
-            <div class="pr-repo-head">
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="#6b6259"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38l-.01-1.5c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              <span>toise-dev / <strong>toise</strong></span>
-              <span class="pr-repo-star">★ star</span>
-            </div>
-          </div>
-          <div class="btn-row">
-            <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
-            <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13. CTA Band -->
+  <!-- 8. Sensor Factory -->
   <section class="section theme-dark section-cta pr-cta">
     <canvas id="pr-cta-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container pr-cta-in">
-      <h2 class="pr-reveal">Want this operated at scale?</h2>
-      <p class="cta-text pr-reveal">Toise is built and maintained by Sensor Factory, who design and run modern observability for mid-market and enterprise teams. If you'd like help putting an AI-queryable infrastructure graph into production, let's talk.</p>
-      <a href="https://sensorfactory.fr/en/contact-us/" class="btn pr-reveal">Talk to Sensor Factory</a>
+      <h2 class="pr-reveal">Built in the open by Sensor Factory</h2>
+      <p class="cta-text pr-reveal">Sensor Factory designs and runs observability for mid-market and enterprise teams, and maintains Toise. If you want to try it on your estate with the people who build it, we would like to hear from you.</p>
+      <a href="https://sensorfactory.fr/en/contact-us/" class="btn pr-reveal">Get in touch</a>
     </div>
   </section>
 
 </div>
 </main>
 <div class="page-rest">
-  <!-- 14. Footer -->
+  <!-- 9. Footer -->
   <div class="theme-dark pr-night">
     <canvas id="pr-foot-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container">
@@ -4142,281 +3778,5 @@ query {
   }
 </script>
 
-    <!-- Progressive enhancement: upgrade the static entity graph into an
-         interactive force-directed graph. No dependency; if anything throws,
-         the static SVG fallback above stays in place. -->
-    <script>
-      (function () {
-        var fig = document.getElementById("entity-graph");
-        if (!fig || !document.createElementNS) return;
-        var NS = "http://www.w3.org/2000/svg";
-        var W = 640, H = 460, PAD = 48;
-        var R = { host: 20, db: 16, dev: 15, proc: 13, net: 9 };
-
-        var SETS = {
-          host: {
-            nodes: [
-              { id: "web", label: "web-server-1", type: "host" },
-              { id: "app2", label: "app-server-2", type: "host" },
-              { id: "nginx", label: "nginx", type: "proc" },
-              { id: "pg", label: "postgres", type: "proc" },
-              { id: "l80", label: "nginx :80", type: "proc" },
-              { id: "eth0", label: "eth0", type: "net" },
-              { id: "addr", label: "10.0.2.7", type: "net" },
-              { id: "a2eth", label: "eth0", type: "net" },
-              { id: "sw", label: "core-sw", type: "dev" },
-              { id: "p1", label: "ge-0/1", type: "net" },
-              { id: "p2", label: "ge-0/2", type: "net" }
-            ],
-            edges: [
-              ["nginx", "web", "runs_on"],
-              ["pg", "web", "runs_on"],
-              ["web", "eth0", "has_interface"],
-              ["l80", "eth0", "listens_on"],
-              ["addr", "eth0", "bound_to"],
-              ["sw", "p1", "has_interface"],
-              ["sw", "p2", "has_interface"],
-              ["eth0", "p1", "connected_to"],
-              ["app2", "a2eth", "has_interface"],
-              ["a2eth", "p2", "connected_to"]
-            ]
-          },
-          multisite: {
-            nodes: [
-              { id: "rtr", label: "core-rtr", type: "dev" },
-              { id: "rport", label: "ge-0/0/1", type: "net" },
-              { id: "esxi", label: "esxi-01", type: "host" },
-              { id: "vmnic", label: "vmnic0", type: "net" },
-              { id: "vm", label: "vm-app-01", type: "host" },
-              { id: "pgp", label: "pg-prod", type: "db" },
-              { id: "appsvc", label: "app-svc", type: "proc" },
-              { id: "route", label: "10.20.0.0/16", type: "net" },
-              { id: "nh", label: "10.0.0.2", type: "net" },
-              { id: "vpn", label: "vpn-gw", type: "dev" },
-              { id: "tun", label: "tun0", type: "net" },
-              { id: "ec2", label: "cloud-app-1", type: "host" },
-              { id: "apisvc", label: "api-svc", type: "proc" },
-              { id: "ep", label: "pg-prod:5432", type: "net" }
-            ],
-            edges: [
-              ["appsvc", "vm", "runs_on"],
-              ["vm", "esxi", "runs_on"],
-              ["pgp", "esxi", "runs_on"],
-              ["esxi", "vmnic", "has_interface"],
-              ["rtr", "rport", "has_interface"],
-              ["vmnic", "rport", "connected_to"],
-              ["rtr", "route", "has_route"],
-              ["route", "nh", "next_hop_via"],
-              ["nh", "tun", "bound_to"],
-              ["vpn", "tun", "has_interface"],
-              ["apisvc", "ec2", "runs_on"],
-              ["apisvc", "ep", "depends_on"]
-            ]
-          }
-        };
-
-        var reduce =
-          window.matchMedia &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        try {
-          var svg = document.createElementNS(NS, "svg");
-          svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-          svg.setAttribute("class", "graph interactive");
-          svg.setAttribute("role", "img");
-          svg.setAttribute("aria-label", "Interactive entity graph — drag nodes to rearrange.");
-          var gE = document.createElementNS(NS, "g");
-          var gL = document.createElementNS(NS, "g");
-          var gN = document.createElementNS(NS, "g");
-          svg.appendChild(gE);
-          svg.appendChild(gL);
-          svg.appendChild(gN);
-
-          var nodes, edges, raf = null, dragging = false;
-          var pt = svg.createSVGPoint ? svg.createSVGPoint() : null;
-
-          function toSvg(evt) {
-            if (svg.createSVGPoint && svg.getScreenCTM) {
-              pt.x = evt.clientX; pt.y = evt.clientY;
-              var m = svg.getScreenCTM();
-              if (m) return pt.matrixTransform(m.inverse());
-            }
-            var r = svg.getBoundingClientRect();
-            return {
-              x: ((evt.clientX - r.left) / r.width) * W,
-              y: ((evt.clientY - r.top) / r.height) * H
-            };
-          }
-
-          function attachDrag(n) {
-            n.g.addEventListener("pointerdown", function (evt) {
-              evt.preventDefault();
-              dragging = true;
-              n.g.classList.add("dragging");
-              if (n.g.setPointerCapture) n.g.setPointerCapture(evt.pointerId);
-              var p = toSvg(evt); n.fx = p.x; n.fy = p.y;
-              kick();
-              function move(ev) {
-                var q = toSvg(ev); n.fx = q.x; n.fy = q.y;
-                if (reduce) { for (var i = 0; i < 30; i++) tick(); }
-              }
-              function up() {
-                /* sticky: keep the node pinned where it is dropped */
-                dragging = false;
-                n.g.classList.remove("dragging");
-                n.g.removeEventListener("pointermove", move);
-                n.g.removeEventListener("pointerup", up);
-                n.g.removeEventListener("pointercancel", up);
-                if (reduce) { for (var i = 0; i < 200; i++) tick(); render(); }
-              }
-              n.g.addEventListener("pointermove", move);
-              n.g.addEventListener("pointerup", up);
-              n.g.addEventListener("pointercancel", up);
-            });
-          }
-
-          function build(key) {
-            gE.textContent = ""; gL.textContent = ""; gN.textContent = "";
-            var data = SETS[key], byId = {};
-            nodes = data.nodes.map(function (n, i) {
-              var a = (i / data.nodes.length) * Math.PI * 2;
-              var nn = {
-                id: n.id, label: n.label, type: n.type, r: R[n.type] || 12,
-                x: W / 2 + Math.cos(a) * 130 + (Math.random() - 0.5) * 24,
-                y: H / 2 + Math.sin(a) * 95 + (Math.random() - 0.5) * 24,
-                vx: 0, vy: 0, fx: null, fy: null
-              };
-              byId[n.id] = nn; return nn;
-            });
-            edges = data.edges.map(function (e) {
-              return { s: byId[e[0]], t: byId[e[1]], label: e[2] };
-            });
-            edges.forEach(function (e) {
-              e.el = document.createElementNS(NS, "line");
-              e.el.setAttribute("class", "gedge");
-              gE.appendChild(e.el);
-              e.lab = document.createElementNS(NS, "text");
-              e.lab.setAttribute("class", "gelabel");
-              e.lab.textContent = e.label;
-              gL.appendChild(e.lab);
-            });
-            nodes.forEach(function (n) {
-              n.g = document.createElementNS(NS, "g");
-              n.g.setAttribute("class", "gnode");
-              n.c = document.createElementNS(NS, "circle");
-              n.c.setAttribute("class", "n-" + n.type);
-              n.c.setAttribute("r", n.r);
-              n.t = document.createElementNS(NS, "text");
-              n.t.setAttribute("class", "glabel" + (n.type === "host" ? " host" : ""));
-              n.t.textContent = n.label;
-              n.g.appendChild(n.c);
-              n.g.appendChild(n.t);
-              gN.appendChild(n.g);
-              attachDrag(n);
-              n.g.addEventListener("mouseenter", function () { highlight(n); });
-              n.g.addEventListener("mouseleave", unhighlight);
-            });
-            kick();
-          }
-
-          function tick() {
-            var i, a, b;
-            for (i = 0; i < nodes.length; i++) {
-              a = nodes[i];
-              for (var j = i + 1; j < nodes.length; j++) {
-                b = nodes[j];
-                var dx = a.x - b.x, dy = a.y - b.y;
-                var d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
-                var f = 6200 / d2, ux = dx / d, uy = dy / d;
-                a.vx += ux * f; a.vy += uy * f;
-                b.vx -= ux * f; b.vy -= uy * f;
-              }
-              a.vx += (W / 2 - a.x) * 0.012;
-              a.vy += (H / 2 - a.y) * 0.012;
-            }
-            edges.forEach(function (e) {
-              var dx = e.t.x - e.s.x, dy = e.t.y - e.s.y;
-              var d = Math.sqrt(dx * dx + dy * dy) + 0.01;
-              var f = (d - 108) * 0.02, ux = dx / d, uy = dy / d;
-              e.s.vx += ux * f; e.s.vy += uy * f;
-              e.t.vx -= ux * f; e.t.vy -= uy * f;
-            });
-            var ke = 0;
-            nodes.forEach(function (n) {
-              if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = 0; n.vy = 0; return; }
-              n.vx *= 0.86; n.vy *= 0.86;
-              n.x += n.vx; n.y += n.vy;
-              n.x = Math.max(PAD, Math.min(W - PAD, n.x));
-              n.y = Math.max(PAD - 6, Math.min(H - PAD - 8, n.y));
-              ke += n.vx * n.vx + n.vy * n.vy;
-            });
-            render();
-            return ke;
-          }
-
-          function render() {
-            edges.forEach(function (e) {
-              e.el.setAttribute("x1", e.s.x); e.el.setAttribute("y1", e.s.y);
-              e.el.setAttribute("x2", e.t.x); e.el.setAttribute("y2", e.t.y);
-              e.lab.setAttribute("x", (e.s.x + e.t.x) / 2);
-              e.lab.setAttribute("y", (e.s.y + e.t.y) / 2 - 3);
-            });
-            nodes.forEach(function (n) {
-              n.c.setAttribute("cx", n.x); n.c.setAttribute("cy", n.y);
-              n.t.setAttribute("x", n.x); n.t.setAttribute("y", n.y + n.r + 13);
-            });
-          }
-
-          function kick() {
-            if (reduce) { for (var i = 0; i < 420; i++) tick(); render(); return; }
-            if (raf) return;
-            (function loop() {
-              var ke = tick();
-              raf = ke > 0.04 || dragging ? requestAnimationFrame(loop) : null;
-            })();
-          }
-
-          function highlight(n) {
-            if (dragging) return;
-            var keep = {}; keep[n.id] = true;
-            edges.forEach(function (e) {
-              var on = e.s === n || e.t === n;
-              e.el.classList.toggle("hot", on);
-              e.lab.classList.toggle("hot", on);
-              if (on) { keep[e.s.id] = true; keep[e.t.id] = true; }
-            });
-            nodes.forEach(function (m) { m.g.classList.toggle("hot", !!keep[m.id]); });
-            svg.classList.add("dim");
-          }
-          function unhighlight() {
-            svg.classList.remove("dim");
-            nodes.forEach(function (m) { m.g.classList.remove("hot"); });
-            edges.forEach(function (e) {
-              e.el.classList.remove("hot"); e.lab.classList.remove("hot");
-            });
-          }
-
-          build("multisite");
-          fig.textContent = "";
-          fig.appendChild(svg);
-
-          var toggle = document.getElementById("graph-toggle");
-          if (toggle) {
-            toggle.hidden = false;
-            var btns = toggle.querySelectorAll("button");
-            Array.prototype.forEach.call(btns, function (b) {
-              b.addEventListener("click", function () {
-                Array.prototype.forEach.call(btns, function (x) {
-                  x.setAttribute("aria-pressed", x === b ? "true" : "false");
-                });
-                build(b.getAttribute("data-set"));
-              });
-            });
-          }
-        } catch (err) {
-          /* keep the static fallback */
-        }
-      })();
-    </script>
   </body>
 </html>
