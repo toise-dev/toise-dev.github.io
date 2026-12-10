@@ -8,11 +8,13 @@ A typical use: when an alert fires, an AI assistant calls the `change_digest` MC
 
 The same graph serves inventory and security reviews: when a producer reports installed packages (deb, rpm and Windows installs), each package is a `host.software` entity on its host with its name and version, and its history shows when each version arrived. Toise holds no vulnerability database; an assistant compares the versions it returns with an advisory.
 
-Toise was initiated and is primarily maintained by Sensor Factory. Current release: 0.30.0 (2026-12-09). Install: `curl -fsSL https://toise.dev/install.sh | sh` (Linux and macOS, amd64 and arm64; verifies the SHA-256).
+Toise was initiated and is primarily maintained by Sensor Factory. Current release: 0.31.0 (2026-12-10). Install: `curl -fsSL https://toise.dev/install.sh | sh` (Linux and macOS, amd64 and arm64; verifies the SHA-256).
 
-MCP tools (13): find_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, describe_type, describe_schema, telemetry_keys, annotate_entity. All are read-only except annotate_entity.
+MCP tools (14): find_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, describe_type, describe_schema, telemetry_keys, group_summary, annotate_entity. All are read-only except annotate_entity.
 
-It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Status: exploratory and pre-1.0, thirty-nine releases since June 2026. The host model runs in production and the network topology model in one production deployment; the data model and APIs can still change between releases, each change stated in the changelog. Toise started at Sensor Factory, which builds and runs observability, from a recurring question after every alert: what changed? Contributions, issues and new producers are welcome.
+For a graph too large to list, `group_summary` (GraphQL `groupSummary`) counts entities and relations per value of one attribute key, such as a site or a namespace, and the relations between groups. Relations carry the identity fingerprint of both ends, so a client joins them to entities whichever replica answers, and `excludeTypes` filters drop types on the server before paging.
+
+It is the inventory-and-topology brick of an open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki, Tempo). Unlike a hand-curated CMDB, it is populated from telemetry and can answer for any past instant as well as the present. Status: exploratory and pre-1.0, forty releases since June 2026. The host model runs in production and the network topology model in one production deployment; the data model and APIs can still change between releases, each change stated in the changelog. Toise started at Sensor Factory, which builds and runs observability, from a recurring question after every alert: what changed? Contributions, issues and new producers are welcome.
 
 ## Documentation
 
