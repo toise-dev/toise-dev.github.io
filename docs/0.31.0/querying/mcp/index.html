@@ -1122,6 +1122,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../whats-new/0.31.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.31.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../whats-new/0.26.0/" class="md-nav__link">
         
   
@@ -2015,8 +2043,8 @@ question without a second lookup.</p>
 <td>zoom on one type: observed attribute keys with examples, empirical relation shapes and peers — or, for a relation type, endpoint shapes and failure-propagation direction</td>
 </tr>
 <tr>
-<td><code>group_summary(key, no_inherit, include_types, exclude_types)</code></td>
-<td>entities counted per value of one attribute key (a site, a team), how many carry it themselves, per type, and relations within and between the groups; an entity without the value takes it from what it is placed on. The overview before listing anything; GraphQL <code>groupSummary</code> answers the same</td>
+<td><code>group_summary(key, no_inherit, include_types, exclude_types, as_of)</code></td>
+<td>entities counted per value of one attribute key (a site, a team), how many carry it themselves, per type, and relations within and between the groups; an entity without the value takes it from what it is placed on. The overview before listing anything; GraphQL <code>groupSummary</code> answers the same (<a href="../graphql/#grouping-the-graph-by-an-attribute">details</a>)</td>
 </tr>
 <tr>
 <td><code>find_entities(type, match, limit, verbosity)</code></td>
@@ -2064,6 +2092,11 @@ question without a second lookup.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Relations name their ends by fingerprint.</strong> The relations returned by
+<code>recent_changes</code>, <code>entity_history</code> and <code>graph_diff</code> carry <code>from_fingerprint</code> and <code>to_fingerprint</code>, the
+<code>identity_fingerprint</code> of each end. An assistant that keeps entities and edges
+between calls can join them on these, whichever replica answers. The fields are
+omitted when the answering replica does not know that end.</p>
 <p><strong>Pivoting to telemetry.</strong> <code>telemetry_keys</code> walks one hop to the entity that
 <strong>owns</strong> the one you asked about and inherits its keys — a listener gains its
 host's <code>host.id</code> through <code>runs_on</code>, a route gains its device's through

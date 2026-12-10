@@ -702,6 +702,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#grouping-the-graph-by-an-attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grouping the graph by an attribute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aliases-when-one-machine-is-observed-twice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1169,6 +1180,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/0.31.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.31.0
   
 
     
@@ -2021,6 +2060,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#grouping-the-graph-by-an-attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grouping the graph by an attribute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aliases-when-one-machine-is-observed-twice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2177,6 +2227,16 @@ and the design rationale is
 <td>changes across all entities within a window; heartbeats excluded by default</td>
 </tr>
 <tr>
+<td><code>groupSummary(key!, inherit = true, includeTypes, excludeTypes, asOf)</code></td>
+<td><code>GroupSummary!</code></td>
+<td>entities counted per value of one attribute key, with relations within and between groups (see <a href="#grouping-the-graph-by-an-attribute">Grouping</a>)</td>
+</tr>
+<tr>
+<td><code>graphDiff(from!, to, entityType, relationType, limit = 50)</code></td>
+<td><code>GraphDiff!</code></td>
+<td>the folded net difference between two instants: created, deleted, changed and transient entities and relations</td>
+</tr>
+<tr>
 <td><code>canonical(id!, asOf)</code></td>
 <td><code>CanonicalGroup</code></td>
 <td>what is believed to be the same real thing as this entity (null if nothing is)</td>
@@ -2230,48 +2290,51 @@ Annotations surface on <code>Entity.annotations</code>.</p>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="w">              </span><span class="c"># replica-local logical id (ULID); re-minted after 15 min of</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">                       </span><span class="c"># silence, and an identity change yields a DIFFERENT entity.</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">                       </span><span class="c"># Carry identityFingerprint between calls, not this.</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># e.g. "host", "process", "network.interface"</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nl">identity</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nl">attributes</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nl">schemaUrl</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nl">deleted</span><span class="p">:</span><span class="w"> </span><span class="n">Boolean</span><span class="err">!</span><span class="w">    </span><span class="c"># soft-deleted (history retained)</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nl">annotations</span><span class="p">:</span><span class="w"> </span><span class="n">Annotation</span><span class="w">  </span><span class="c"># operator overlay, null if none</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">}</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">type</span><span class="w"> </span><span class="err">Annotation</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c"># operator notes — an overlay, NOT producer truth</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="nl">values</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">AnnotationEntry</span><span class="err">!]!</span><span class="w">   </span><span class="c"># entries sorted by key</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span><span class="nl">author</span><span class="p">:</span><span class="w"> </span><span class="n">String</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="nl">updatedAt</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="w">      </span><span class="c"># RFC 3339</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="p">}</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="k">type</span><span class="w"> </span><span class="err">Relation</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># e.g. "runs_on", "has_interface", "connected_to"</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">  </span><span class="nl">fromId</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">  </span><span class="nl">toId</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">  </span><span class="nl">attributes</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="nl">structural</span><span class="p">:</span><span class="w"> </span><span class="n">Boolean</span><span class="err">!</span><span class="w"> </span><span class="c"># add/remove is significant (alertable)</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="p">}</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="k">type</span><span class="w"> </span><span class="err">ChangeEvent</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">  </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">  </span><span class="nl">changeType</span><span class="p">:</span><span class="w"> </span><span class="n">ChangeType</span><span class="err">!</span><span class="w">   </span><span class="c"># see the change taxonomy below</span>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">  </span><span class="nl">eventTime</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># when the producer observed it (RFC 3339)</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="nl">recordedAt</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">       </span><span class="c"># when Toise recorded it (RFC 3339)</span>
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="nl">changedKeys</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">String</span><span class="err">!]!</span>
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">  </span><span class="nl">entity</span><span class="p">:</span><span class="w"> </span><span class="n">Entity</span><span class="w">            </span><span class="c"># set for entity events</span>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">  </span><span class="nl">relation</span><span class="p">:</span><span class="w"> </span><span class="n">Relation</span><span class="w">        </span><span class="c"># set for relation events</span>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="p">}</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="k">type</span><span class="w"> </span><span class="err">CanonicalGroup</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c"># read-time identity overlay — derived, never stored</span>
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">  </span><span class="nl">aliases</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">CanonicalMember</span><span class="err">!]!</span><span class="w">  </span><span class="c"># sorted by id, never includes the entity queried</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">  </span><span class="nl">links</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">SameAsLink</span><span class="err">!]!</span><span class="w">         </span><span class="c"># the same_as edges that justify the group</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="p">}</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="k">type</span><span class="w"> </span><span class="err">CanonicalMember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">label</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="k">type</span><span class="w"> </span><span class="err">SameAsLink</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">from</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">to</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">confidence</span><span class="p">:</span><span class="w"> </span><span class="n">Float</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">basis</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nl">identityFingerprint</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">  </span><span class="c"># names the entity on every replica, across re-mints</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># e.g. "host", "process", "network.interface"</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nl">identity</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nl">attributes</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nl">schemaUrl</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nl">deleted</span><span class="p">:</span><span class="w"> </span><span class="n">Boolean</span><span class="err">!</span><span class="w">    </span><span class="c"># soft-deleted (history retained)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="nl">annotations</span><span class="p">:</span><span class="w"> </span><span class="n">Annotation</span><span class="w">  </span><span class="c"># operator overlay, null if none</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">type</span><span class="w"> </span><span class="err">Annotation</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c"># operator notes — an overlay, NOT producer truth</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span><span class="nl">values</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">AnnotationEntry</span><span class="err">!]!</span><span class="w">   </span><span class="c"># entries sorted by key</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="nl">author</span><span class="p">:</span><span class="w"> </span><span class="n">String</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="nl">updatedAt</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="w">      </span><span class="c"># RFC 3339</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="k">type</span><span class="w"> </span><span class="err">Relation</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">  </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># e.g. "runs_on", "has_interface", "connected_to"</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">  </span><span class="nl">fromId</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">  </span><span class="nl">toId</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="nl">fromFingerprint</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="w">  </span><span class="c"># identityFingerprint of each end: the same on every</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">  </span><span class="nl">toFingerprint</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="w">    </span><span class="c"># replica, so join relations to entities on these</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="nl">attributes</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">Attribute</span><span class="err">!]!</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="nl">structural</span><span class="p">:</span><span class="w"> </span><span class="n">Boolean</span><span class="err">!</span><span class="w"> </span><span class="c"># add/remove is significant (alertable)</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="p">}</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="k">type</span><span class="w"> </span><span class="err">ChangeEvent</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="nl">changeType</span><span class="p">:</span><span class="w"> </span><span class="n">ChangeType</span><span class="err">!</span><span class="w">   </span><span class="c"># see the change taxonomy below</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">  </span><span class="nl">eventTime</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">        </span><span class="c"># when the producer observed it (RFC 3339)</span>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">  </span><span class="nl">recordedAt</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w">       </span><span class="c"># when Toise recorded it (RFC 3339)</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">  </span><span class="nl">changedKeys</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">String</span><span class="err">!]!</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">  </span><span class="nl">entity</span><span class="p">:</span><span class="w"> </span><span class="n">Entity</span><span class="w">            </span><span class="c"># set for entity events</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">  </span><span class="nl">relation</span><span class="p">:</span><span class="w"> </span><span class="n">Relation</span><span class="w">        </span><span class="c"># set for relation events</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="p">}</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="k">type</span><span class="w"> </span><span class="err">CanonicalGroup</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c"># read-time identity overlay — derived, never stored</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">  </span><span class="nl">aliases</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">CanonicalMember</span><span class="err">!]!</span><span class="w">  </span><span class="c"># sorted by id, never includes the entity queried</span>
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">  </span><span class="nl">links</span><span class="p">:</span><span class="w"> </span><span class="err">[</span><span class="n">SameAsLink</span><span class="err">!]!</span><span class="w">         </span><span class="c"># the same_as edges that justify the group</span>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="p">}</span>
 <a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="k">type</span><span class="w"> </span><span class="err">Attribute</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">key</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">value</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">ValueType</span><span class="err">!</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c"># ValueType: STRING|INT|DOUBLE|BOOL</span>
+<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="k">type</span><span class="w"> </span><span class="err">CanonicalMember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">id</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">label</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="k">type</span><span class="w"> </span><span class="err">SameAsLink</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">from</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">to</span><span class="p">:</span><span class="w"> </span><span class="n">ID</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">confidence</span><span class="p">:</span><span class="w"> </span><span class="n">Float</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">basis</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>
+<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="k">type</span><span class="w"> </span><span class="err">Attribute</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">key</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">value</span><span class="p">:</span><span class="w"> </span><span class="n">String</span><span class="err">!</span><span class="p">,</span><span class="w"> </span><span class="nl">type</span><span class="p">:</span><span class="w"> </span><span class="n">ValueType</span><span class="err">!</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c"># ValueType: STRING|INT|DOUBLE|BOOL</span>
 </code></pre></div>
 <p><code>ChangeType</code> is the Toise change taxonomy: <code>ENTITY_CREATED</code>, <code>ENTITY_DELETED</code>,
 <code>ENTITY_IDENTITY_CHANGED</code>, <code>ENTITY_ATTRIBUTE_UPDATED</code>, <code>ENTITY_STATE_CHANGED</code>,
@@ -2347,18 +2410,48 @@ query both directions via <code>relations</code>):</p>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nl">incoming</span><span class="p">:</span><span class="w"> </span><span class="n">relations</span><span class="p">(</span><span class="n">filter</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">toId</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="w"> </span><span class="p">})</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">fromId</span><span class="w"> </span><span class="n">structural</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
 </code></pre></div>
+<p><strong>Join relations to entities on fingerprints.</strong> An <code>id</code> belongs to the replica
+that answered; two pages read from two replicas, or an entity re-minted after a
+silence, give ids that do not match. <code>fromFingerprint</code> and <code>toFingerprint</code>
+carry the <code>identityFingerprint</code> of each end, on every relation the API returns:
+<code>relations</code>, <code>ChangeEvent.relation</code> and the <code>graphDiff</code> lists. In a diff, an end
+created and deleted inside the window is still named. They are null only when
+the replica that answers does not know that end.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">Edges</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n">entities</span><span class="p">(</span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">identityFingerprint</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">relations</span><span class="p">(</span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">fromFingerprint</span><span class="w"> </span><span class="n">toFingerprint</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Leave types out on the server.</strong> <code>EntityFilter.excludeTypes</code> drops entities of
+the listed types, and <code>RelationFilter.excludeEndpointTypes</code> drops relations with
+either end of one of them. Both apply before paging, so every page of <code>first</code>
+is full and <code>totalCount</code> counts what you will draw:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">Drawable</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="n">entities</span><span class="p">(</span><span class="n">filter</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">excludeTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"host.service"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">totalCount</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">identityFingerprint</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">pageInfo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">endCursor</span><span class="w"> </span><span class="n">hasNextPage</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="n">relations</span><span class="p">(</span><span class="n">filter</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">excludeEndpointTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"host.service"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="n">totalCount</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">fromFingerprint</span><span class="w"> </span><span class="n">toFingerprint</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>To show how many items a filter hides, ask for the count alone:
+<code>entities(filter: { type: "host.service" }, first: 0) { totalCount }</code>.</p>
 <p><strong>Recent structural churn across the fleet:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">Recent</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n">recentChanges</span><span class="p">(</span><span class="n">window</span><span class="p">:</span><span class="w"> </span><span class="s">"24h"</span><span class="p">,</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">      </span><span class="n">node</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="n">changeType</span><span class="w"> </span><span class="n">eventTime</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="n">entity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">identity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="n">relation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">fromId</span><span class="w"> </span><span class="n">toId</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">      </span><span class="p">}</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">Recent</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">recentChanges</span><span class="p">(</span><span class="n">window</span><span class="p">:</span><span class="w"> </span><span class="s">"24h"</span><span class="p">,</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">      </span><span class="n">node</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">        </span><span class="n">changeType</span><span class="w"> </span><span class="n">eventTime</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="n">entity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">identity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="n">relation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">fromId</span><span class="w"> </span><span class="n">toId</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>window</code> is a Go duration string (<code>"15m"</code>, <code>"2h"</code>, <code>"24h"</code>) and defaults to
 <code>"1h"</code>, and <code>entity.unchanged</code> heartbeats are excluded unless
@@ -2366,10 +2459,46 @@ query both directions via <code>relations</code>):</p>
 same window gives the same answer on either surface.</p>
 <p><strong>Subscribe to live changes</strong> (WebSocket, <code>graphql-ws</code> subprotocol, on
 <code>ws://127.0.0.1:8080/graphql</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">subscription</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="n">entityChanged</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">changeType</span><span class="w"> </span><span class="n">eventTime</span><span class="w"> </span><span class="n">entity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">subscription</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="n">entityChanged</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">changeType</span><span class="w"> </span><span class="n">eventTime</span><span class="w"> </span><span class="n">entity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">}</span>
 </code></pre></div>
+<h2 id="grouping-the-graph-by-an-attribute">Grouping the graph by an attribute<a class="headerlink" href="#grouping-the-graph-by-an-attribute" title="Permanent link">&para;</a></h2>
+<p>A graph too large to draw opens better on a summary. <code>groupSummary</code> groups the
+entities by the value of one attribute key, such as a site or a team key, or
+<code>service.namespace</code>, and counts:</p>
+<ul>
+<li>for each group: the entities, how many carry the value themselves (<code>direct</code>),
+  the count per type, and the relations with both ends inside the group;</li>
+<li>for each pair of groups: the relations from one to the other, per relation
+  type (<code>links</code>).</li>
+</ul>
+<p>The counts add up: the groups' <code>count</code> sum to <code>totalEntities</code>, and the groups'
+<code>internalRelations</code> plus the links' <code>count</code> sum to <code>totalRelations</code>. The group
+without a value (<code>""</code>) comes last. Every spelling of a renamed governance key is
+read, so data written before a rename lands in the same group.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">Namespaces</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">groupSummary</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="s">"service.namespace"</span><span class="p">,</span><span class="w"> </span><span class="n">excludeTypes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"host.service"</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">totalEntities</span><span class="w"> </span><span class="n">totalRelations</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">groups</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="n">direct</span><span class="w"> </span><span class="n">internalRelations</span><span class="w"> </span><span class="n">byType</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">links</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="n">byType</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Inheritance.</strong> By default (<code>inherit: true</code>), an entity without the value takes
+it from what it is placed on: a process from the host it runs on, an interface
+from its device. The placement relations are <code>runs_on</code>, <code>scheduled_on</code>,
+<code>installed_on</code>, <code>bound_to</code> and <code>listens_on</code> (toward their target), and
+<code>has_interface</code> and <code>has_route</code> (toward their source). A dependency never
+carries a value: a client does not land on its server's site. An entity's own
+value always wins; between two parents with different values, the one with the
+smaller <code>identityFingerprint</code> wins, so the answer is the same on every replica
+and every call. <code>direct</code> tells the carried values from the inherited ones.</p>
+<p><strong>Type filters count, they do not regroup.</strong> Membership is decided on the whole
+graph; <code>includeTypes</code> and <code>excludeTypes</code> only choose what is counted. Hiding
+hosts does not move the processes that run on them out of their site. A relation
+is counted when both of its ends are. <code>asOf</code> reads the graph at a past instant.</p>
+<p>The MCP tool <code>group_summary</code> gives the same numbers.</p>
 <h2 id="aliases-when-one-machine-is-observed-twice">Aliases — when one machine is observed twice<a class="headerlink" href="#aliases-when-one-machine-is-observed-twice" title="Permanent link">&para;</a></h2>
 <p>Two producers can describe the same real machine from different vantage points:
 a hypervisor reports a <code>compute.vm</code>, an in-guest agent reports a <code>host</code>. Neither
@@ -2380,13 +2509,13 @@ producer saw what.</p>
 carrying a <code>confidence</code> and a <code>basis</code> (the evidence — <code>hyperv-kvp</code>,
 <code>serial_match</code>). That edge is producer truth, stored like any other. What Toise
 derives at read time is the grouping:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">WhoElseIsThis</span><span class="p">(</span><span class="nv">$id</span><span class="p">:</span><span class="w"> </span><span class="nb">ID</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">entity</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">identity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="n">canonical</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">aliases</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">links</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">confidence</span><span class="w"> </span><span class="n">basis</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">WhoElseIsThis</span><span class="p">(</span><span class="nv">$id</span><span class="p">:</span><span class="w"> </span><span class="nb">ID</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">entity</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">identity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">canonical</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">aliases</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="n">links</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">confidence</span><span class="w"> </span><span class="n">basis</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>canonical</code> is null when nothing qualifies — an entity that is only itself has
 no group. Otherwise <code>aliases</code> holds every entity reachable over <code>same_as</code> edges
@@ -2424,11 +2553,11 @@ including the bridge. So after the cutover,
 meaningless in the present. But someone verifying a migration with the
 obvious query will read zero and conclude nothing was ever emitted. <strong>Verify
 with a dated read at the cutover instant instead:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">BridgeAtCutover</span><span class="p">(</span><span class="nv">$t</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="n">relations</span><span class="p">(</span><span class="n">filter</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="s">"same_as"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">asOf</span><span class="p">:</span><span class="w"> </span><span class="nv">$t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fromId</span><span class="w"> </span><span class="n">toId</span><span class="w"> </span><span class="n">attributes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">query</span><span class="w"> </span><span class="nf">BridgeAtCutover</span><span class="p">(</span><span class="nv">$t</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="n">relations</span><span class="p">(</span><span class="n">filter</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="s">"same_as"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">asOf</span><span class="p">:</span><span class="w"> </span><span class="nv">$t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">edges</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fromId</span><span class="w"> </span><span class="n">toId</span><span class="w"> </span><span class="n">attributes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">}</span>
 </code></pre></div>
 </div>
 <h2 id="guardrails-and-limits">Guardrails and limits<a class="headerlink" href="#guardrails-and-limits" title="Permanent link">&para;</a></h2>
@@ -2460,7 +2589,7 @@ with a dated read at the cutover instant instead:</strong></p>
 </tbody>
 </table>
 <p>The timeout message is deliberately actionable:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span><span class="nt">"errors"</span><span class="p">:[{</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"query timed out: narrow your selection, lower first:, or split it into smaller queries"</span><span class="p">}]}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span><span class="nt">"errors"</span><span class="p">:[{</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"query timed out: narrow your selection, lower first:, or split it into smaller queries"</span><span class="p">}]}</span>
 </code></pre></div>
 <p>To stay within limits: request only the fields you need, keep <code>first</code> modest and
 page with <code>after</code>, and split very large traversals into successive queries.</p>
