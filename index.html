@@ -1691,6 +1691,11 @@ html.js-reveal .page-rest .pr-faq-grid details p {
     font-size: 0.85rem;
     padding-bottom: 10px;
   }
+  @media (max-width: 699px) {
+    .page-rest .pr-inv-table { min-width: 0; }
+    #quickstart .terminal pre { white-space: pre-wrap; }
+    #quickstart .terminal pre .nowrap { white-space: nowrap; }
+  }
   .page-rest .pr-inv-table th,
   .page-rest .pr-inv-table td {
     text-align: left;
@@ -2793,7 +2798,7 @@ if (prefersReducedMotion) {
       <div class="terminal">
         <button class="copy-btn" onclick="copyCode(this)" data-goatcounter-click="install-copy">Copy</button>
         <pre id="quickstart-code">curl -fsSL https://toise.dev/install.sh | sh
-toise-server --data-dir ./toise-data &amp;
+toise-server <span class="nowrap">--data-dir ./toise-data &amp;</span>
 toise-probe --producer agent-a</pre>
       </div>
 
