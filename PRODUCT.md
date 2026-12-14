@@ -8,9 +8,10 @@ web
 
 ## Users
 
-Primary: the on-call engineer or SRE who, when an alert fires, needs to know
-what changed in the infrastructure just before it, and who works more and more
-through an AI assistant.
+Primary: the AI assistant an engineer asks during an incident, which queries
+Toise through MCP; behind it, the on-call engineer or SRE who needs to know
+what changed in the infrastructure just before the alert. GraphQL and the debug
+UI serve humans and demos at the edge.
 
 Secondary: people who write or connect an OpenTelemetry producer to Toise, and
 open-source contributors.
@@ -82,7 +83,8 @@ source that emits entity events; the Sensor Factory agent is one example. Visito
 
 ## Product Principles
 
-1. The on-call engineer's question comes first: what changed before the alert.
+1. LLM-first: the assistant reading Toise through MCP is the primary reader,
+   answering the on-call engineer's question, what changed before the alert.
 2. Show the real thing (commands that run, real screenshots, measured figures).
 3. Toise gives evidence, the reader concludes; never claim more.
 4. Open source and moving fast is the proof; say it plainly.
