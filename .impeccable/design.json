@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T21:53:54.042570+00:00",
+  "title": "Design System: Toise",
+  "extensions": {
+    "colorMeta": {
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Surveyor's Terracotta",
+        "canonical": "#b8593d",
+        "tonalRamp": [
+          "#3d1a10",
+          "#5e2a1a",
+          "#7d3824",
+          "#9c4631",
+          "#b8593d",
+          "#cf7c60",
+          "#e4ab97",
+          "#f5ddd3"
+        ]
+      },
+      "terracotta-deep": {
+        "role": "primary",
+        "displayName": "Surveyor's Terracotta Deep",
+        "canonical": "#9c4631"
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Ledger Link",
+        "canonical": "#a94f35"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#faf7f2",
+        "tonalRamp": [
+          "#2a2520",
+          "#4a433d",
+          "#6b6259",
+          "#9c8f80",
+          "#cbb89e",
+          "#e6ddd0",
+          "#f3eee4",
+          "#faf7f2"
+        ]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Paper Alt",
+        "canonical": "#f3eee4"
+      },
+      "card-light": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#fffdf9"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a1a"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Umber",
+        "canonical": "#6b6259"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e6ddd0"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0a1024",
+        "tonalRamp": [
+          "#02030a",
+          "#0a1024",
+          "#12141c",
+          "#2a2d3a",
+          "#3a3d4a",
+          "#8f89a3",
+          "#b9b3c9",
+          "#f4efe6"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#12141c"
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "Night Border",
+        "canonical": "#2a2d3a"
+      },
+      "light-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#f4efe6"
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#b9b3c9"
+      },
+      "night-link": {
+        "role": "neutral",
+        "displayName": "Night Link",
+        "canonical": "#d9825f"
+      },
+      "alert-red": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "canonical": "#c93a3f"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, on night."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and step titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The single intro paragraph after a headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, step labels, table headers."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Terminals, code, types, keys, ids."
+      }
+    },
+    "shadows": [
+      {
+        "name": "object-screenshot",
+        "value": "0 12px 34px rgba(26, 26, 26, 0.16)",
+        "purpose": "Browser-framed debug UI screenshot."
+      },
+      {
+        "name": "object-cause-card",
+        "value": "0 8px 24px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.08)",
+        "purpose": "Hero cause card."
+      },
+      {
+        "name": "hairline-lift",
+        "value": "0 1px 3px rgba(26, 26, 26, 0.05)",
+        "purpose": "Graph frame."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Button background."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0.6s ease, transform 0.6s ease (18px)",
+        "purpose": "Scroll reveal, JS-gated."
+      },
+      {
+        "name": "card-in",
+        "value": "300ms ease",
+        "purpose": "Cause card appearance."
+      },
+      {
+        "name": "replay-loop",
+        "value": "7s linear infinite",
+        "purpose": "Bi-temporal illustration."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "phone",
+        "value": "699px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per section: install, try, open an issue.",
+      "html": "<button class=\"ds-btn-primary\">Install Toise</button>",
+      "css": ".ds-btn-primary{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:none;border-radius:8px;background:#b8593d;color:#fff;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s}.ds-btn-primary:hover{background:#9c4631}.ds-btn-primary:focus-visible{outline:2px solid #b8593d;outline-offset:2px}.ds-btn-primary:active{background:#9c4631}"
+    },
+    {
+      "name": "Secondary Button on Night",
+      "kind": "button",
+      "refersTo": "button-secondary-night",
+      "description": "Second action on a night section.",
+      "html": "<div style=\"background:#0a1024;padding:24px\"><button class=\"ds-btn-night\">View on GitHub</button></div>",
+      "css": ".ds-btn-night{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:8px;background:transparent;color:#f4efe6;border:1px solid rgba(244,239,230,.5);font-weight:600;font-size:16px;cursor:pointer;transition:background .2s}.ds-btn-night:hover{background:rgba(255,255,255,.1)}.ds-btn-night:focus-visible{outline:2px solid #d9825f;outline-offset:2px}.ds-btn-night:active{background:rgba(255,255,255,.15)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tonal container on paper.",
+      "html": "<div class=\"ds-card\"><h3>Rewind any instant</h3><p>Every observation is kept, so the graph can be read as it was.</p></div>",
+      "css": ".ds-card{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fffdf9;border:1px solid #e6ddd0;border-radius:12px;padding:24px;color:#1a1a1a;max-width:360px}.ds-card h3{margin:0 0 .5rem;font-size:1.25rem;font-weight:650;letter-spacing:-.01em}.ds-card p{margin:0;color:#6b6259;font-size:.95rem;line-height:1.6}"
+    },
+    {
+      "name": "Terminal",
+      "kind": "custom",
+      "refersTo": "terminal",
+      "description": "Real commands on a night card.",
+      "html": "<div class=\"ds-term\"><button class=\"ds-term-copy\">Copy</button><pre>curl -fsSL https://toise.dev/install.sh | sh</pre></div>",
+      "css": ".ds-term{position:relative;background:#12141c;border:1px solid #2a2d3a;border-radius:12px;padding:20px;color-scheme:dark}.ds-term pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9rem;color:#f4efe6;white-space:pre-wrap}.ds-term-copy{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:absolute;top:12px;right:12px;background:#2a2d3a;color:#f4efe6;border:none;padding:6px 12px;border-radius:6px;font-size:.8rem;cursor:pointer}.ds-term-copy:hover{background:#3a3d4a}.ds-term-copy:focus-visible{outline:2px solid #d9825f;outline-offset:2px}.ds-term-copy:active{background:#3a3d4a}"
+    },
+    {
+      "name": "Mono Chip",
+      "kind": "chip",
+      "refersTo": "chip-mono",
+      "description": "An entity type or key shown as a token.",
+      "html": "<span class=\"ds-chip\">host.software</span>",
+      "css": ".ds-chip{display:inline-block;background:#fffdf9;border:1px solid #e6ddd0;border-radius:999px;padding:6px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88rem;color:#1a1a1a}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-now",
+      "description": "Roadmap step states.",
+      "html": "<span class=\"ds-pill ds-now\">Now</span> <span class=\"ds-pill ds-next\">Next</span> <span class=\"ds-pill ds-done\">Done</span> <span class=\"ds-pill ds-beyond\">Beyond</span>",
+      "css": ".ds-pill{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:12px}.ds-now{background:#b8593d;color:#fff}.ds-next{border:1px solid #b8593d;color:#b8593d}.ds-done{border:1px solid #6b6259;color:#6b6259}.ds-beyond{border:1px dashed #6b6259;color:#6b6259}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "description": "Native details row with a terracotta sign.",
+      "html": "<details class=\"ds-faq\"><summary>Does Toise find the cause?</summary><p>It gives the changes; your agent draws the conclusion.</p></details>",
+      "css": ".ds-faq{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;border-bottom:1px solid #e6ddd0;padding:16px 0;color:#1a1a1a;max-width:520px}.ds-faq summary{font-weight:650;font-size:1.1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::after{content:'+';color:#b8593d;font-size:1.5rem;font-weight:400;line-height:1}.ds-faq[open] summary::after{content:'\\2212'}.ds-faq summary:hover{color:#9c4631}.ds-faq summary:focus-visible{outline:2px solid #b8593d;outline-offset:2px}.ds-faq p{margin:12px 0 0;color:#6b6259}"
+    },
+    {
+      "name": "Link on Paper",
+      "kind": "custom",
+      "description": "Ledger Link text link.",
+      "html": "<p class=\"ds-p\">Read the <a href=\"#\">entity types</a>.</p>",
+      "css": ".ds-p{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a}.ds-p a{color:#a94f35;text-decoration:none}.ds-p a:hover{color:#9c4631;text-decoration:underline}.ds-p a:focus-visible{outline:2px solid #b8593d;outline-offset:2px}.ds-p a:active{color:#9c4631}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Log",
+    "overview": "A toise is a surveyor's measure, and the site reads like the register a\nsurveyor keeps: every thing has a place and a date, every entry is a measured\nfact, and any past page can be read again. The page is warm paper with dark\nink and one annotation colour, terracotta, which marks what changed, what is\ncurrent, or what to do next. Nothing on the page is decoration: diagrams are\nreal topologies, the terminal runs real commands, the screenshot is the real\ndebug UI.\n\nThe night belongs to the incident. The hero, the terminal and the closing band\nsit on a blue-black night where the alert fires and the replay runs; the rest of\nthe page is the day after, on paper, where the reader understands what\nhappened. Moving between the two is the story of the product.\n\nRejected: the generic dark SaaS landing (gradient glows, starfields, glass\ncards), stock illustration, fake dashboards, invented metrics, testimonials or\nlogos, and anything that suggests Toise names the cause by itself.",
+    "keyCharacteristics": [
+      "Two grounds: warm paper for understanding, blue-black night for the incident.",
+      "One accent, terracotta, used as an annotation, never as a fill for large areas.",
+      "Flat surfaces separated by hairlines and tone, not shadows.",
+      "System fonts, monospace for anything a machine reads or prints.",
+      "Motion that replays a timeline, always paused off screen and off for reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Annotation Rule",
+        "body": "Terracotta is the only saturated colour on paper. If a second colour is needed to explain something, it is a tone of umber or ink, not a new hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Alert Rule",
+        "body": "Red appears only where something is failing in the story. A red button, badge or heading is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Machine Speaks Mono Rule",
+        "body": "Anything a reader would type or a machine would print (a command, `host.software`, a key, an id) is set in mono. Prose never is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "A new container gets a 1px Hairline border and a tonal ground before it gets a shadow. A shadow means \"this is a physical object on the page\".",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Ledger Link (#a94f35) for links on paper and Night Link (#d9825f) on night.",
+      "**Do** keep one accent: Surveyor's Terracotta (#b8593d) for the thing that changed, the current step, or the next action.",
+      "**Do** separate surfaces with a 1px Hairline (#e6ddd0) and a tonal ground.",
+      "**Do** set commands, types, keys and ids in the mono stack.",
+      "**Do** pause every animation off screen and disable it under `prefers-reduced-motion`; content stays visible without JavaScript.",
+      "**Do** show real artefacts: working commands, the real debug UI, measured figures with their condition."
+    ],
+    "donts": [
+      "**Don't** set body text in Terracotta on paper (4.33:1 fails AA).",
+      "**Don't** use Alert Red (#c93a3f) outside the failing part of a story.",
+      "**Don't** add drop shadows to cards; only objects laid on the page get one.",
+      "**Don't** bring back gradient glows, starfields, VHS effects or glass cards.",
+      "**Don't** load web fonts or icon packages.",
+      "**Don't** use em dashes in copy."
+    ]
+  }
+}
