@@ -380,10 +380,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prebuilt-binaries-recommended" class="md-nav__link">
+  <a href="#install-script-recommended" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prebuilt binaries (recommended)
+        Install script (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prebuilt-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prebuilt archive
       
     </span>
   </a>
@@ -423,6 +434,17 @@
   
     <nav class="md-nav" aria-label="Build from source">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#try-the-bundled-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try the bundled demo
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#alternative-go-install" class="md-nav__link">
@@ -1123,6 +1145,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/0.32.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.32.0
   
 
     
@@ -2010,10 +2060,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prebuilt-binaries-recommended" class="md-nav__link">
+  <a href="#install-script-recommended" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prebuilt binaries (recommended)
+        Install script (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prebuilt-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prebuilt archive
       
     </span>
   </a>
@@ -2053,6 +2114,17 @@
   
     <nav class="md-nav" aria-label="Build from source">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#try-the-bundled-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try the bundled demo
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#alternative-go-install" class="md-nav__link">
@@ -2149,45 +2221,71 @@
 <p>Toise ships as a single Apache-2.0 Go binary with <strong>no external runtime
 dependencies</strong> — no cluster, no orchestrator, no database to provision. The
 storage engine (<a href="https://github.com/cockroachdb/pebble">Pebble</a>) is embedded.</p>
-<p>Choose whichever fits: a <strong>prebuilt binary</strong>, the <strong>Docker image</strong>, or <strong>build
-from source</strong>. For most users a prebuilt binary or the container image is the
-quickest start; building from source is the path for contributors.</p>
-<h2 id="prebuilt-binaries-recommended">Prebuilt binaries (recommended)<a class="headerlink" href="#prebuilt-binaries-recommended" title="Permanent link">&para;</a></h2>
-<p>Every release attaches static, dependency-free binaries to the
-<a href="https://github.com/toise-dev/toise/releases">GitHub Releases page</a> — one tarball
-per platform with a <code>.sha256</code> sidecar, named
-<code>toise_&lt;version&gt;_&lt;os&gt;_&lt;arch&gt;.tar.gz</code> (<code>os</code> is <code>linux</code> or <code>darwin</code>; <code>arch</code> is
-<code>amd64</code> or <code>arm64</code>).</p>
-<p>Download the one for your platform, verify it, and extract:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">VERSION</span><span class="o">=</span>v0.26.1<span class="w">         </span><span class="c1"># the release you want</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">OSARCH</span><span class="o">=</span>linux_amd64<span class="w">      </span><span class="c1"># or linux_arm64, darwin_amd64, darwin_arm64</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nv">BASE</span><span class="o">=</span>toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>.tar.gz
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://github.com/toise-dev/toise/releases/download/<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>/<span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://github.com/toise-dev/toise/releases/download/<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>/<span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>.sha256
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>.sha256<span class="w">    </span><span class="c1"># on macOS: shasum -a 256 -c ${BASE}.sha256</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>tar<span class="w"> </span>-xzf<span class="w"> </span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>
+<p>Choose whichever fits: the <strong>install script</strong> (recommended), a <strong>prebuilt
+archive</strong>, the <strong>Docker image</strong>, or <strong>build from source</strong>. Building from source
+is the path for contributors.</p>
+<h2 id="install-script-recommended">Install script (recommended)<a class="headerlink" href="#install-script-recommended" title="Permanent link">&para;</a></h2>
+<p>The script resolves the latest release, downloads the archive for your platform,
+verifies its sha256, and copies <code>toise-server</code> and <code>toise-probe</code> into a
+directory. It does nothing else.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://toise.dev/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </code></pre></div>
-<p>Up to v0.26.1 the <code>.sha256</code> file separates hash and name with a single space,
-which <code>shasum -c</code> on macOS refuses; compare the hash by hand there
-(<code>shasum -a 256 ${BASE}</code> against the file's first field).</p>
-<p>Each tarball contains <code>toise-server</code> and <code>toise-probe</code> (plus README, LICENSE, and
-CHANGELOG). Check what you extracted, then run it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>/toise-server<span class="w"> </span>--version<span class="w">     </span><span class="c1"># version (commit)</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>/toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./toise-data
+<p>It installs into <code>~/.local/bin</code> by default and prints a note if that directory is
+not on your <code>PATH</code>. Two options:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://toise.dev/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--version<span class="w"> </span>&lt;tag&gt;<span class="w"> </span>--dir<span class="w"> </span>&lt;path&gt;
+</code></pre></div>
+<ul>
+<li><code>--version &lt;tag&gt;</code> installs a specific release (for example <code>v0.32.0</code>) instead
+  of the latest.</li>
+<li><code>--dir &lt;path&gt;</code> sets the install directory. For a system-wide install, use
+  <code>sudo sh -s -- --dir /usr/local/bin</code>.</li>
+</ul>
+<p>Check the result:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>toise-server<span class="w"> </span>--version<span class="w">     </span><span class="c1"># version (commit)</span>
 </code></pre></div>
 <p><code>--version</code> answers without starting anything, which matters when the file on
-disk has been renamed — the running server also prints its version on the first
+disk has been renamed. The running server also prints its version on the first
 line of stdout and publishes it as <code>toise_build_info{version,commit}</code> on
-<code>/metrics</code>, but both of those need it started first.</p>
+<code>/metrics</code>, but both need it started first.</p>
+<h2 id="prebuilt-archive">Prebuilt archive<a class="headerlink" href="#prebuilt-archive" title="Permanent link">&para;</a></h2>
+<p>Every release attaches static, dependency-free archives to the
+<a href="https://github.com/toise-dev/toise/releases">GitHub Releases page</a>, one per
+platform with a <code>.sha256</code> sidecar, named <code>toise_&lt;version&gt;_&lt;os&gt;_&lt;arch&gt;.tar.gz</code>
+(<code>os</code> is <code>linux</code> or <code>darwin</code>; <code>arch</code> is <code>amd64</code> or <code>arm64</code>).</p>
+<p>Download the one for your platform, verify it, and extract. <code>VERSION</code> below is
+resolved to the latest release tag. To install another release, set it yourself
+to a tag from the releases page (for example <code>VERSION=v0.32.0</code>, an example only).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">VERSION</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-fsSLI<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{url_effective}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>https://github.com/toise-dev/toise/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s|.*/||'</span><span class="k">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nv">OSARCH</span><span class="o">=</span>linux_amd64<span class="w">      </span><span class="c1"># or linux_arm64, darwin_amd64, darwin_arm64</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nv">BASE</span><span class="o">=</span>toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>.tar.gz
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://github.com/toise-dev/toise/releases/download/<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>/<span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://github.com/toise-dev/toise/releases/download/<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>/<span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>.sha256
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>.sha256<span class="w">    </span><span class="c1"># on macOS: shasum -a 256 -c ${BASE}.sha256</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>tar<span class="w"> </span>-xzf<span class="w"> </span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Releases up to v0.26.1</p>
+<p>In these releases the <code>.sha256</code> file separates hash and name with a single
+space, which <code>shasum -c</code> on macOS refuses. Compare the hash by hand there
+(<code>shasum -a 256 ${BASE}</code> against the file's first field).</p>
+</div>
+<p>Each archive contains <code>toise-server</code> and <code>toise-probe</code> (plus README, LICENSE, and
+CHANGELOG). Copy both to a directory on your <code>PATH</code>, for example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">755</span><span class="w"> </span>toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>/toise-server<span class="w"> </span>toise_<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>_<span class="si">${</span><span class="nv">OSARCH</span><span class="si">}</span>/toise-probe<span class="w"> </span>~/.local/bin/
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>toise-server<span class="w"> </span>--version
+</code></pre></div>
 <h2 id="docker-image">Docker image<a class="headerlink" href="#docker-image" title="Permanent link">&para;</a></h2>
 <p>A distroless (static, nonroot) image is published to GHCR on every release,
 tagged with the version and <code>latest</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">4317</span>:4317<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-v<span class="w"> </span>toise-data:/data<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>ghcr.io/toise-dev/toise:v0.26.1<span class="w">     </span><span class="c1"># or :latest</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">4317</span>:4317<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-v<span class="w"> </span>toise-data:/data<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>ghcr.io/toise-dev/toise:latest
 </code></pre></div>
+<p>To pin a release, replace <code>latest</code> with its tag from the releases page (for
+example <code>:v0.32.0</code>, an example only).</p>
 <p>The container serves the HTTP surface (GraphQL/MCP/debug UI) on <code>8080</code> and OTLP/gRPC
 on <code>4317</code>, and keeps its event log in the <code>/data</code> volume. It runs <code>toise-server</code>
 with no authentication by default — front it with TLS and a bearer token for any
@@ -2199,9 +2297,9 @@ exposed deployment (see <a href="../configuration/#authentication-tls">Authentic
 <li>A POSIX shell (Linux or macOS). Windows builds are produced in CI.</li>
 </ul>
 <h2 id="build-from-source">Build from source<a class="headerlink" href="#build-from-source" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/toise-dev/toise.git
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>toise
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>make<span class="w"> </span>build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/toise-dev/toise.git
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>toise
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>make<span class="w"> </span>build
 </code></pre></div>
 <p><code>make build</code> produces three binaries in <code>bin/</code>:</p>
 <table>
@@ -2231,38 +2329,36 @@ exposed deployment (see <a href="../configuration/#authentication-tls">Authentic
 <p>The Makefile injects version metadata via <code>-ldflags</code> and sets the build
 environment. Prefer <code>make build</code> over calling <code>go build</code> directly.</p>
 </div>
+<h3 id="try-the-bundled-demo">Try the bundled demo<a class="headerlink" href="#try-the-bundled-demo" title="Permanent link">&para;</a></h3>
+<p><code>toise-demo</code> seeds a "day in the life of <code>web-server-1</code>" dataset, so you do not
+need a producer yet. It is built by <code>make build</code> but is <strong>not</strong> in the release
+archives, so this path needs a source build:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./bin/toise-demo<span class="w">   </span>--data-dir<span class="w"> </span>./demo-data<span class="w">     </span><span class="c1"># seed the demo event log</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./bin/toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./demo-data<span class="w">     </span><span class="c1"># serve it</span>
+</code></pre></div>
+<p>Then open <strong><a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a></strong> for the debug UI, or the GraphQL
+playground at <strong><a href="http://127.0.0.1:8080/playground">http://127.0.0.1:8080/playground</a></strong>.</p>
 <h3 id="alternative-go-install">Alternative: <code>go install</code><a class="headerlink" href="#alternative-go-install" title="Permanent link">&para;</a></h3>
 <p>To install just the server into your <code>GOBIN</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>go<span class="w"> </span>install<span class="w"> </span>github.com/toise-dev/toise/cmd/toise-server@latest
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>go<span class="w"> </span>install<span class="w"> </span>github.com/toise-dev/toise/cmd/toise-server@latest
 </code></pre></div>
 <p>This skips the version-stamping that <code>make build</code> performs, but is convenient
 for a quick try.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
-<p>The fastest way to <em>see</em> something is the bundled demo — it seeds a
-"day in the life of <code>web-server-1</code>" dataset, so you don't need a producer yet:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./bin/toise-demo<span class="w">   </span>--data-dir<span class="w"> </span>./demo-data<span class="w">     </span><span class="c1"># seed the demo event log</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>./bin/toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./demo-data<span class="w">     </span><span class="c1"># serve it</span>
-</code></pre></div>
-<p>Then open <strong><a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a></strong> for the debug UI, or the GraphQL
-playground at <strong><a href="http://127.0.0.1:8080/playground">http://127.0.0.1:8080/playground</a></strong>.</p>
-<div class="admonition note">
-<p class="admonition-title"><code>toise-demo</code> is a source build</p>
-<p>The <code>toise-demo</code> seeder is built by <code>make build</code> but is <strong>not</strong> in the
-release tarballs (which carry <code>toise-server</code> and <code>toise-probe</code>). With a
-prebuilt binary or the Docker image, use the live <code>toise-probe</code> path below
-instead.</p>
-</div>
+<p>With <code>toise-server</code> and <code>toise-probe</code> on your <code>PATH</code> (from the install script or an archive),
+the quickest way to see something is a live run over the real OTLP path. After a
+source build, run the same commands from <code>bin/</code>.</p>
 <h3 id="a-live-run-over-the-real-otlp-path">A live run over the real OTLP path<a class="headerlink" href="#a-live-run-over-the-real-otlp-path" title="Permanent link">&para;</a></h3>
 <p>To exercise the real ingestion path, run a fresh server and point one or more
 <code>toise-probe</code> agents at it — a real OTLP/gRPC producer that heartbeats an
 evolving topology (process restarts, an interface flap, multi-agent reference
 counting):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./bin/toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./live-data<span class="w"> </span><span class="p">&amp;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>./bin/toise-probe<span class="w"> </span>--producer<span class="w"> </span>agent-a<span class="w">            </span><span class="c1"># in another terminal</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>./bin/toise-probe<span class="w"> </span>--producer<span class="w"> </span>agent-b<span class="w">            </span><span class="c1"># a second agent sharing a host/db</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./live-data<span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>toise-probe<span class="w"> </span>--producer<span class="w"> </span>agent-a<span class="w">            </span><span class="c1"># in another terminal</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>toise-probe<span class="w"> </span>--producer<span class="w"> </span>agent-b<span class="w">            </span><span class="c1"># a second agent sharing a host/db</span>
 </code></pre></div>
 <p>Or simulate a larger fabric in one process:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./bin/toise-probe<span class="w"> </span>--hosts<span class="w"> </span><span class="m">60</span><span class="w"> </span>--interval<span class="w"> </span>60s<span class="w"> </span>--heartbeat<span class="w"> </span>6s<span class="w">   </span><span class="c1"># a 60-machine fleet</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>toise-probe<span class="w"> </span>--hosts<span class="w"> </span><span class="m">60</span><span class="w"> </span>--interval<span class="w"> </span>60s<span class="w"> </span>--heartbeat<span class="w"> </span>6s<span class="w">   </span><span class="c1"># a 60-machine fleet</span>
 </code></pre></div>
 <h2 id="default-endpoints">Default endpoints<a class="headerlink" href="#default-endpoints" title="Permanent link">&para;</a></h2>
 <table>
@@ -2442,6 +2538,8 @@ and TLS and run with <code>--production</code>. See
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/dev-banner.js"></script>
+      
+        <script src="../javascripts/goatcounter.js"></script>
       
     
   </body>

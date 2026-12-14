@@ -1087,6 +1087,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../whats-new/0.32.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.32.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../whats-new/0.31.0/" class="md-nav__link">
         
   
@@ -2099,7 +2127,8 @@ their logical entity IDs (<code>from</code>, <code>to</code>). It carries a <str
 marking whether its appearance or disappearance is significant (alertable)
 rather than merely descriptive.</p>
 <p>Relations are <strong>attribute-free on the wire</strong>, with one exception: a <code>same_as</code>
-identity belief carries <code>confidence</code> (0–1) and <code>basis</code>. These two attributes are
+identity belief carries <code>toise.relationship.confidence</code> (0–1) and
+<code>toise.relationship.basis</code> (named <code>confidence</code> and <code>basis</code> before 0.27.0). These two attributes are
 a Toise extension, not OpenTelemetry semantic conventions; Toise stores them as
 sent and groups on <code>confidence</code> ≥ 0.9 for the canonical view. Anything else that
 would describe <em>how</em> two things relate becomes an <strong>entity</strong> instead (a port is a <code>network.interface</code>,
@@ -2262,6 +2291,8 @@ changed, never deriving or guessing state
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/dev-banner.js"></script>
+      
+        <script src="../javascripts/goatcounter.js"></script>
       
     
   </body>

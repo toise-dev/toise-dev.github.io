@@ -1106,6 +1106,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../whats-new/0.32.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.32.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../whats-new/0.31.0/" class="md-nav__link">
         
   
@@ -2201,8 +2229,8 @@ settled figure.</p>
 is roughly <strong>84×</strong> faster than 100 individual Sync'd appends.</p>
 <h2 id="measure-it-yourself">Measure it yourself<a class="headerlink" href="#measure-it-yourself" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>bench<span class="w">                                  </span><span class="c1"># the microbenchmark suite</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>./bin/toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./live-data<span class="w"> </span><span class="p">&amp;</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>./bin/toise-probe<span class="w"> </span>--hosts<span class="w"> </span><span class="m">250</span><span class="w"> </span>--interval<span class="w"> </span>60s<span class="w"> </span>--heartbeat<span class="w"> </span>6s
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>toise-server<span class="w"> </span>--data-dir<span class="w"> </span>./live-data<span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>toise-probe<span class="w"> </span>--hosts<span class="w"> </span><span class="m">250</span><span class="w"> </span>--interval<span class="w"> </span>60s<span class="w"> </span>--heartbeat<span class="w"> </span>6s
 </code></pre></div>
 <p>Then watch ingest latency and query a host detail via
 <a href="../../querying/graphql/">GraphQL</a> or <a href="../../querying/mcp/">MCP</a>.</p>
@@ -2347,6 +2375,8 @@ is roughly <strong>84×</strong> faster than 100 individual Sync'd appends.</p>
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/dev-banner.js"></script>
+      
+        <script src="../../javascripts/goatcounter.js"></script>
       
     
   </body>

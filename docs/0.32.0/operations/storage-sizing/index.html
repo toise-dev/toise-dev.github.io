@@ -1078,6 +1078,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../whats-new/0.32.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.32.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../whats-new/0.31.0/" class="md-nav__link">
         
   
@@ -2045,7 +2073,7 @@ events are indexed under both endpoints).</p>
 </code></pre></div>
 <p>with <code>bytes_per_event ≈ 400</code>.</p>
 <p>Crucially, this counts <strong>meaningful, persisted events</strong> — not raw emissions.
-<a href="https://github.com/toise-dev/toise/blob/main/docs/architecture/adr/0013-retention-and-compaction.md">Heartbeat coalescing</a>
+<a href="https://github.com/toise-dev/toise/blob/main/docs/architecture/adr/0013-event-log-retention-strategy.md">Heartbeat coalescing</a>
 collapses repeated "still here, unchanged" heartbeats, so heartbeat-dominated
 workloads write far fewer events than they emit.</p>
 <h2 id="worked-table-per-1000-entities-400-bevent">Worked table (per 1,000 entities, ~400 B/event)<a class="headerlink" href="#worked-table-per-1000-entities-400-bevent" title="Permanent link">&para;</a></h2>
@@ -2220,6 +2248,8 @@ in the repository.</p>
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/dev-banner.js"></script>
+      
+        <script src="../../javascripts/goatcounter.js"></script>
       
     
   </body>
