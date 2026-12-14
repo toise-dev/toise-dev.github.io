@@ -72,13 +72,6 @@ body {
   background: var(--night-bg);
 }
 
-#sky {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  z-index: -1;
-  display: block;
-}
-
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -134,6 +127,7 @@ h1 {
   color: var(--text-light);
   margin-bottom: 16px;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 @media (min-width: 1000px) { h1 { font-size: 40px; } }
@@ -218,6 +212,10 @@ h1 {
   white-space: pre-wrap;
   overflow-y: auto;
   color-scheme: dark;
+}
+
+@media (min-width: 1000px) {
+  .term-body { font-size: 12.5px; }
 }
 
 .term-foot {
@@ -314,7 +312,25 @@ h1 {
   background: var(--line);
   border-radius: 3px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.track-tick {
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: #e0d4c3;
+  transition: background 300ms ease, transform 300ms ease;
+}
+
+.track-tick.lit {
+  background: #6e2a17;
+  transform: scaleY(1.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-tick { transition: none !important; transform: none !important; }
 }
 
 .track-fill {
@@ -382,227 +398,6 @@ h1 {
 .fade-group { transition: opacity 0.3s; }
 .fade-out { opacity: 0.35 !important; }
 
-/* ---- base container adjustments (scoped so plain containers are untouched) ---- */
-.svg-container.vhs,
-.svg-container.vhs-jump {
-  position: relative;
-  overflow: hidden;
-}
-
-.svg-container.vhs > svg,
-.svg-container.vhs-jump > svg {
-  display: block; /* avoid baseline gap / layout shift */
-  will-change: transform, filter;
-}
-
-/* ---- overlays: pseudo-elements, clipped, non-interactive ---- */
-.svg-container.vhs::before,
-.svg-container.vhs::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* visible scanlines */
-.svg-container.vhs::before {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(26, 26, 26, 0.14) 0px,
-      rgba(26, 26, 26, 0.14) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 6px,
-      rgba(255, 255, 255, 0.05) 6px,
-      rgba(255, 255, 255, 0.05) 7px
-    );
-  opacity: 1;
-  z-index: 2;
-}
-
-/* several tracking/noise bands (10-30px tall) rolling bottom -> top,
-   layered gradients at different speeds for a smeared rewind look */
-.svg-container.vhs::after {
-  background:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(255, 255, 255, 0.75) 30%,
-      rgba(200, 200, 200, 0.55) 50%,
-      rgba(255, 255, 255, 0.75) 70%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(180, 180, 180, 0.5) 40%,
-      rgba(245, 245, 245, 0.65) 55%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(255, 255, 255, 0.6) 45%,
-      rgba(150, 150, 150, 0.45) 60%,
-      transparent 100%
-    );
-  background-size:
-    100% 24px,
-    100% 16px,
-    100% 30px;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-position:
-    0 100%,
-    0 100%,
-    0 100%;
-  filter: blur(1.2px);
-  opacity: 0.8;
-  z-index: 3;
-  animation: vhs-track 0.8s steps(16, end) infinite;
-}
-
-/* ---- continuous rewind jitter: strong horizontal + vertical roll jumps,
-       RGB split, blur and contrast/brightness wobble, mild flicker ---- */
-.svg-container.vhs > svg {
-  animation:
-    vhs-jitter 0.22s steps(3, end) infinite,
-    vhs-wobble 0.9s steps(6, end) infinite,
-    vhs-flicker 1.4s steps(4, end) infinite;
-}
-
-/* ---- one-shot jump (entering and leaving rewind) ---- */
-.svg-container.vhs-jump > svg {
-  animation: vhs-jump 250ms steps(4, end) 1;
-}
-
-/* strong scanline + tear flash during the jump */
-.svg-container.vhs-jump::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 38%,
-      rgba(255, 255, 255, 0.75) 40%,
-      rgba(255, 255, 255, 0.75) 46%,
-      transparent 48%,
-      transparent 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(26, 26, 26, 0.15) 0px,
-      rgba(26, 26, 26, 0.15) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-  opacity: 1;
-  z-index: 2;
-}
-
-/* ---- keyframes ---- */
-@keyframes vhs-jump {
-  0% {
-    transform: translateY(0) translateX(0) scaleX(1);
-    filter: none;
-  }
-  15% {
-    transform: translateY(-12px) translateX(-8px) scaleX(1.02) skewX(-1deg);
-    filter: blur(1.5px) drop-shadow(4px 0 0 rgba(184, 89, 61, 0.85))
-      drop-shadow(-4px 0 0 rgba(0, 200, 220, 0.75)) contrast(1.3);
-  }
-  35% {
-    transform: translateY(9px) translateX(7px) scaleX(0.98) skewX(1.2deg);
-    filter: blur(1px) drop-shadow(-5px 2px 0 rgba(184, 89, 61, 0.7))
-      drop-shadow(5px -2px 0 rgba(0, 200, 220, 0.6)) contrast(0.8) brightness(1.15);
-  }
-  60% {
-    transform: translateY(-5px) translateX(-3px) scaleX(1.008) skewX(-0.5deg);
-    filter: blur(0.6px) drop-shadow(2px 0 0 rgba(184, 89, 61, 0.4))
-      drop-shadow(-2px 0 0 rgba(0, 200, 220, 0.4));
-  }
-  100% {
-    transform: translateY(0) translateX(0) scaleX(1);
-    filter: none;
-  }
-}
-
-@keyframes vhs-jitter {
-  0%   { transform: translateX(0) translateY(0); }
-  20%  { transform: translateX(-4px) translateY(-2px); }
-  40%  { transform: translateX(5px) translateY(1px); }
-  55%  { transform: translateX(-6px) translateY(-8px); }
-  70%  { transform: translateX(3px) translateY(6px); }
-  85%  { transform: translateX(-2px) translateY(-10px); }
-  100% { transform: translateX(0) translateY(0); }
-}
-
-/* continuous RGB split + slight blur on the picture */
-@keyframes vhs-wobble {
-  0% {
-    filter: blur(0.7px) drop-shadow(3px 0 0 rgba(184, 89, 61, 0.6))
-      drop-shadow(-3px 0 0 rgba(0, 200, 220, 0.55)) contrast(1.12) brightness(1.05);
-  }
-  25% {
-    filter: blur(0.9px) drop-shadow(-4px 1px 0 rgba(184, 89, 61, 0.65))
-      drop-shadow(4px -1px 0 rgba(0, 200, 220, 0.6)) contrast(0.85) brightness(0.95);
-  }
-  50% {
-    filter: blur(0.6px) drop-shadow(2px 0 0 rgba(184, 89, 61, 0.5))
-      drop-shadow(-2px 0 0 rgba(0, 200, 220, 0.5)) contrast(1.15) brightness(1.08);
-  }
-  75% {
-    filter: blur(1px) drop-shadow(4px -1px 0 rgba(184, 89, 61, 0.6))
-      drop-shadow(-3px 1px 0 rgba(0, 200, 220, 0.55)) contrast(0.9) brightness(0.97);
-  }
-  100% {
-    filter: blur(0.7px) drop-shadow(3px 0 0 rgba(184, 89, 61, 0.6))
-      drop-shadow(-3px 0 0 rgba(0, 200, 220, 0.55)) contrast(1.12) brightness(1.05);
-  }
-}
-
-/* mild flicker: well under 3 full-contrast flashes per second, low amplitude */
-@keyframes vhs-flicker {
-  0%   { opacity: 1; }
-  25%  { opacity: 0.88; }
-  50%  { opacity: 0.96; }
-  75%  { opacity: 0.9; }
-  100% { opacity: 1; }
-}
-
-/* three tracking bands, one animation (a property can only be driven by one) */
-@keyframes vhs-track {
-  0%   { background-position: 0 110%, 0 250%, 0 130%; }
-  100% { background-position: 0 -10%, 0 -150%, 0 -30%; }
-}
-
-/* ---- reduced motion: nothing runs, nothing shows ---- */
-@media (prefers-reduced-motion: reduce) {
-  .svg-container.vhs > svg,
-  .svg-container.vhs-jump > svg,
-  .svg-container.vhs::after,
-  .svg-container.vhs-jump::before {
-    animation: none !important;
-    transform: none !important;
-    filter: none !important;
-  }
-  .svg-container.vhs::before,
-  .svg-container.vhs::after,
-  .svg-container.vhs-jump::before {
-    content: none !important;
-  }
-}
-
-.svg-container.vhs:hover > svg, .svg-container.vhs:hover::after { animation-play-state: paused; }
-
-
 .alert-pop {
   transform-box: fill-box;
   transform-origin: center;
@@ -622,18 +417,9 @@ h1 {
   100% { box-shadow: inset 0 0 0 2px rgba(201, 58, 63, 0), inset 0 0 24px rgba(201, 58, 63, 0); }
 }
 
-.term-caret {
-  animation: term-caret-blink 1s steps(1) infinite;
-}
-@keyframes term-caret-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .alert-pop,
-  .alert-flash,
-  .term-caret {
+  .alert-flash {
     animation: none;
   }
 }
@@ -762,10 +548,18 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .cause-card,
   .cause-card-in,
+  .cause-card-out {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin-top: 12px;
+  }
+  .cause-card,
+  .cause-card-in,
   .cause-card-out,
   .cause-pill {
     transition: none !important;
-    transform: translate(-50%, 0);
   }
   .cause-pill {
     transform: none;
@@ -819,6 +613,7 @@ h1 {
   font-size: 15px;
   text-decoration: none;
   transition: color 0.15s ease;
+  padding: 8px 0;
 }
 .site-head-nav a:hover {
   color: #d9825f;
@@ -841,7 +636,7 @@ h1 {
 @media (max-width: 699px) {
   #chain { min-width: 0; } /* viewBox is cropped via JS to the Application + Data tiers */
   #status { min-height: 2.7em; } /* reserve two lines so the layout does not jump */
-  .terminal { height: auto; min-height: 260px; }
+  .hero .terminal { height: 475px; overflow: hidden; }
   /* the cause card sits below the SVG in static flow instead of overlaying it */
   .cause-pill { white-space: normal; line-height: 1.3; }
   .cause-card,
@@ -853,6 +648,20 @@ h1 {
     max-width: none;
     margin-top: 12px;
   }
+  /* on phones the card keeps its slot: dimmed until the replay reaches it */
+  .cause-card, .cause-card-out { visibility: visible; opacity: 0.35; filter: grayscale(1); }
+  .cause-card-in { opacity: 1; filter: none; }
+  .cause-card:not(.cause-card-in) > :not(.cause-eyebrow) { visibility: hidden; }
+  #quickstart .terminal { padding-top: 48px; }
+  .schema-panel { padding: 12px; }
+  #chain .tier, #chain .host { font: 600 15px system-ui, sans-serif; }
+  #chain .mono { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #chain .mut { font: 12.5px system-ui, sans-serif; }
+  #chain .chip { font: 600 11.5px system-ui, sans-serif; }
+  #chain .incwhy, #chain .badge { font: 600 12px system-ui, sans-serif; }
+  .page-rest .pr-inv-table th:nth-child(2),
+  .page-rest .pr-inv-table td:nth-child(2) { display: none; }
+  .page-rest .pr-inv-table caption.pr-inv-comment { white-space: normal; }
 }
   .page-rest {
     --c-night: #0a1024;
@@ -942,6 +751,7 @@ h1 {
   .page-rest .theme-dark code { background: rgba(255,255,255,0.1); color: var(--c-light-text); }
 
   /* Terminal Block */
+  #quickstart .terminal { height: auto; min-height: 0; }
   .page-rest .terminal { height: auto; display: block;
     background: var(--c-dark-card);
     border: 1px solid var(--c-dark-border);
@@ -979,6 +789,9 @@ h1 {
     font-family: var(--font-sans);
   }
   .page-rest .copy-btn:hover { background: #3a3d4a; }
+  .page-rest .qs-shot { margin: 24px 0; }
+  .page-rest .qs-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--c-dark-border); }
+  .page-rest .qs-shot figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--c-light-muted); }
 
   /* Lead Text: the single intro style for paragraphs directly after an h2 */
   .page-rest .pr-why-sign { margin-top: 20px; font-style: italic; color: var(--c-muted); }
@@ -986,7 +799,7 @@ h1 {
     font-size: 1.2rem;
     line-height: 1.6;
     color: var(--c-ink);
-    max-width: 68ch;
+    max-width: 60ch;
   }
 
   /* Shared utility classes (replacing inline styles) */
@@ -1730,7 +1543,6 @@ html.js-reveal .page-rest .pr-roadmap .roadmap-item.now::before {
   gap: 20px;
 }
 .page-rest .pr-faq-head h2 { margin-bottom: 0; }
-.page-rest .pr-qmark { flex: none; opacity: 0.9; }
 .page-rest .pr-faq-grid { margin-top: 32px; }
 @media (min-width: 900px) {
   .page-rest .pr-faq-grid {
@@ -1759,45 +1571,6 @@ html.js-reveal .page-rest .pr-faq-grid details p {
 }
 
 /* ===== 12. Status & Follow ===== */
-.page-rest .pr-status-strip { margin-top: 24px; }
-.page-rest .pr-status-strip svg { max-width: 320px; display: block; }
-html.js-reveal .page-rest .pr-st-dot { animation: pr-pulse 2.4s ease-in-out infinite; }
-.page-rest .pr-repo-card {
-  margin-top: 24px;
-  background: var(--c-paper);
-  border: 1px solid var(--c-line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--c-muted);
-}
-.page-rest .pr-repo-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.page-rest .pr-repo-head strong { color: var(--c-ink); font-weight: 650; }
-.page-rest .pr-repo-star { margin-left: auto; color: var(--c-terra); }
-.page-rest .pr-repo-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 36px;
-  margin-top: 12px;
-}
-.page-rest .pr-repo-bars i {
-  flex: 1;
-  background: rgba(184, 89, 61, 0.35);
-  border-radius: 2px 2px 0 0;
-}
-html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out infinite alternate; }
-.page-rest .pr-repo-bars i:nth-child(2n) { animation-delay: 0.4s; background: rgba(184, 89, 61, 0.6); }
-.page-rest .pr-repo-bars i:nth-child(3n) { animation-delay: 0.9s; }
-@keyframes pr-bar {
-  from { transform: scaleY(0.55); }
-  to { transform: scaleY(1); }
-}
 
 /* ===== 13. CTA night band ===== */
 .page-rest .pr-cta {
@@ -1806,14 +1579,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   padding: 96px 0;
 }
 .page-rest .pr-cta .pr-cta-in { position: relative; z-index: 1; }
-.page-rest .pr-sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
 
 /* ===== 14. Footer night ===== */
 .page-rest .pr-night {
@@ -1847,8 +1612,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   .page-rest .pr-id-strike,
   .page-rest .pr-id-new,
   .page-rest .pr-id-chip,
-  .page-rest .pr-st-dot,
-  .page-rest .pr-repo-bars i,
   .page-rest .pr-roadmap .roadmap-item.now::before {
     animation: none !important;
   }
@@ -2205,7 +1968,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "Is Toise ready for production?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
+                  "text": "We run it in production, and it is pre-1.0: the data model and APIs can still change between releases. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
                 }
               },
               {
@@ -2221,7 +1984,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "How is this different from a CMDB?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present."
+                  "text": "A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed since."
                 }
               },
               {
@@ -2229,7 +1992,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "What is MCP?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
+                  "text": "The Model Context Protocol is an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
                 }
               }
             ]
@@ -2254,7 +2017,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
 </header>
 <main id="content">
 <div class="sky-wrap">
-<canvas id="sky" aria-hidden="true"></canvas>
 <div class="hero">
   <div class="row1">
     <div class="col-left">
@@ -2433,124 +2195,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let userPaused = false;
 
-// Canvas Stars
-const canvas = document.getElementById('sky');
-const ctx = canvas.getContext('2d');
-const skyWrap = document.querySelector('.sky-wrap');
-let stars = [];
-let animationFrameId = null;
-let skyRunning = false;
-
-function seedRandom(seed) {
-  return function() {
-    seed = (seed * 9301 + 49297) % 233280;
-    return seed / 233280;
-  };
-}
-
-function initStars() {
-  const prng = seedRandom(12345);
-  const colors = ['#a8c2ff', '#e9efff', '#fbf4dd', '#ffdf8f', '#ffb46a', '#d7b6ff'];
-  stars = [];
-  for (let i = 0; i < 220; i++) {
-    const r = prng();
-    let radius = 0.4 + prng() * 1.2;
-    let isLarge = false;
-    if (r > 0.95) { radius = 2 + prng(); isLarge = true; }
-    stars.push({
-      x: prng(), y: prng(),
-      radius,
-      color: colors[Math.floor(prng() * colors.length)],
-      phase: prng() * Math.PI * 2,
-      period: 4000 + prng() * 5000,
-      isLarge
-    });
-  }
-}
-
-function drawSky(time) {
-  const w = skyWrap.clientWidth;
-  const h = skyWrap.clientHeight;
-  if (!w || !h) { skyRunning = false; return; }
-
-  const cx = w / 2;
-  const cy = h / 2;
-  const maxDist = Math.max(w, h) / 2;
-
-  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxDist);
-  grad.addColorStop(0, '#0a1024');
-  grad.addColorStop(0.6, '#05070f');
-  grad.addColorStop(1, '#02030a');
-
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  const drift = prefersReducedMotion ? 0 : (time / 60000) * 5;
-
-  stars.forEach(s => {
-    let sx = (s.x * w + drift) % w;
-    let sy = s.y * h;
-
-    let alpha = 1;
-    if (!prefersReducedMotion) {
-      alpha = 0.5 + 0.5 * Math.sin(time / s.period * Math.PI * 2 + s.phase);
-    }
-
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
-    ctx.fillStyle = s.color;
-    ctx.fill();
-
-    if (s.isLarge) {
-      const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.radius * 4);
-      halo.addColorStop(0, `rgba(255,255,255,0.95)`);
-      halo.addColorStop(0.3, `rgba(255,255,255,0.34)`);
-      halo.addColorStop(1, `rgba(255,255,255,0)`);
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(sx, sy, s.radius * 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
-
-  ctx.globalAlpha = 1;
-
-  if (skyRunning && !prefersReducedMotion) {
-    animationFrameId = requestAnimationFrame(drawSky);
-  }
-}
-
-function resizeCanvas() {
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = skyWrap.clientWidth * dpr;
-  canvas.height = skyWrap.clientHeight * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!skyRunning) drawSky(performance.now());
-}
-
-// Start/stop the rAF loop based on real visibility (scroll/resize/hidden tab/user pause).
-// getBoundingClientRect on purpose: IntersectionObserver misreports inside cross-origin iframes.
-function syncSky() {
-  if (prefersReducedMotion) return;
-  const r = skyWrap.getBoundingClientRect();
-  const vis = !document.hidden && !userPaused && r.bottom > 0 && r.top < window.innerHeight;
-  if (vis && !skyRunning) {
-    skyRunning = true;
-    animationFrameId = requestAnimationFrame(drawSky);
-  } else if (!vis && skyRunning) {
-    skyRunning = false;
-    if (animationFrameId) cancelAnimationFrame(animationFrameId);
-    animationFrameId = null;
-  }
-}
-
-window.addEventListener('resize', () => { resizeCanvas(); syncSky(); });
-
-initStars();
-resizeCanvas();
-if (!prefersReducedMotion) syncSky();
-
 // Animation Logic
 const style = document.createElement('style');
 style.textContent = `
@@ -2636,38 +2280,24 @@ const termMarkup = {
   hosts: (count, names) => `<div class="term-group in" tabindex="0" data-group="hosts" id="tg-hosts"><span class="term-accent">●</span> <span class="term-count" id="tc-hosts">${count}</span> host changed · os.version · 13:52 → 13:58\n    <span class="term-indent" id="ti-hosts">${names}</span></div>`
 };
 
-function vhsStart(container) {
-  // clear any pending cleanup from a previous call
-  if (container._vhsTimer) {
-    clearTimeout(container._vhsTimer);
-    container._vhsTimer = null;
-  }
-  // one-shot jump, restarted even if it ran before
-  container.classList.remove('vhs-jump');
-  void container.offsetWidth; // force reflow so the animation restarts
-  container.classList.add('vhs-jump', 'vhs');
-  container._vhsTimer = setTimeout(() => {
-    container.classList.remove('vhs-jump');
-    container._vhsTimer = null;
-  }, 300); // 250 ms animation + small margin
+// Timeline ticks: one per minute at which a change happened on the way back from 14:05.
+const trackEl = document.querySelector('.track');
+[-4, -5, -7, -9, -11, -13].forEach(min => {
+  const tick = document.createElement('div');
+  tick.className = 'track-tick';
+  tick.dataset.min = String(min);
+  tick.style.left = `${(-min / 15) * 100}%`;
+  trackEl.appendChild(tick);
+});
+
+function litTick(min) {
+  const tick = trackEl.querySelector(`.track-tick[data-min="${min}"]`);
+  if (tick) tick.classList.add('lit');
 }
 
-function vhsStop(container) {
-  if (container._vhsTimer) {
-    clearTimeout(container._vhsTimer);
-    container._vhsTimer = null;
-  }
-  // stop the continuous effect, play the jump once on exit
-  container.classList.remove('vhs', 'vhs-jump');
-  void container.offsetWidth;
-  container.classList.add('vhs-jump');
-  container._vhsTimer = setTimeout(() => {
-    container.classList.remove('vhs-jump');
-    container._vhsTimer = null;
-  }, 300);
+function clearTicks() {
+  trackEl.querySelectorAll('.track-tick').forEach(t => t.classList.remove('lit'));
 }
-
-const vhsContainer = document.querySelector('.svg-container');
 
 function triggerSwell(el) {
   el.classList.remove('swell');
@@ -2697,17 +2327,6 @@ async function sleep(ms, token) {
   if (token !== runToken) throw new Error('cancelled');
 }
 
-function typeNode(parent, text, speed, token) {
-  const node = document.createTextNode('');
-  parent.appendChild(node);
-  return (async () => {
-    for (let i = 0; i < text.length; i++) {
-      node.data += text[i];
-      await sleep(speed, token);
-    }
-  })();
-}
-
 function ensureCard(panel) {
   if (getComputedStyle(panel).position === "static") {
     panel.style.position = "relative";
@@ -2721,7 +2340,7 @@ function ensureCard(panel) {
 
   const eyebrow = document.createElement("div");
   eyebrow.className = "cause-eyebrow";
-  eyebrow.textContent = "Probable cause";
+  eyebrow.textContent = "Your agent's conclusion";
 
   const headline = document.createElement("div");
   headline.className = "cause-headline";
@@ -2835,15 +2454,13 @@ function hideCause(panel) {
 
 function resetTo1405() {
   hideCause(schemaPanel);
-  clearTimeout(vhsContainer._vhsTimer);
-  vhsContainer.classList.remove('vhs', 'vhs-jump');
+  clearTicks();
   resetSchemaTo1350();
   chainSvg.classList.remove('dimmed');
   els.vipPill.style.transform = '';
   els.vipText.style.transform = '';
   ['x1','y1','x2','y2'].forEach((k, i) => els.vipLine.setAttribute(k, String(vipCoords.final[i])));
   trackFill.style.width = '0%';
-  termOut.innerHTML = ''; // clears the pre-rendered static output
 }
 
 function resetSchemaTo1350() {
@@ -2885,7 +2502,7 @@ async function runLoop(token) {
       statusEl.textContent = '14:04 · no alert yet';
       statusEl.style.color = 'var(--muted, #6b6259)';
       trackMarker.style.opacity = '1';
-      termOut.innerHTML = '<span class="term-accent">&gt;</span> <span class="term-caret">▍</span>';
+      termOut.innerHTML = '<span class="term-accent">&gt;</span> <span class="term-comment"># what changed in the 15 minutes before 14:05?</span>\n<span class="term-accent">&gt;</span> change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}\n';
 
       // Calm beat before the alert fires
       await sleep(1200, token);
@@ -2910,16 +2527,8 @@ async function runLoop(token) {
       // Hold the alert alone on screen
       await sleep(1250, token);
 
-      // Only now the agent reacts and investigates: comment line, then the call
-      termOut.innerHTML = '<span class="term-accent">&gt;</span> ';
-      const commentSpan = document.createElement('span');
-      commentSpan.className = 'term-comment';
-      termOut.appendChild(commentSpan);
-      await typeNode(commentSpan, '# what changed in the 15 minutes before 14:05?', 14, token);
-      termOut.appendChild(document.createTextNode('\n'));
-      termOut.insertAdjacentHTML('beforeend', '<span class="term-accent">&gt;</span> ');
-      await typeNode(termOut, ' change_digest {"to": "2026-11-30T14:05:00Z", "window": "15m"}', 16, token);
-      termOut.innerHTML += '\n<span class="term-count" id="tc">0</span> groups · newest first · not ranked\n';
+      // Only now the agent's call returns its counter line
+      termOut.innerHTML += '<span class="term-count" id="tc">0</span> groups · newest first · not ranked\n';
 
       await sleep(500, token);
 
@@ -2928,7 +2537,6 @@ async function runLoop(token) {
 
       // Phase 2: REWIND
       trackFill.style.transitionDuration = '260ms';
-      if (!prefersReducedMotion) vhsStart(vhsContainer);
       resetSchemaTo1350();
       els.vipPill.style.transform = '';
       els.vipText.style.transform = '';
@@ -2942,11 +2550,13 @@ async function runLoop(token) {
         trackFill.style.width = `${(-min / 15) * 100}%`;
         
         if (min === -4) { // 14:01
+          litTick(-4);
           els.vipGhost.style.opacity = '1';
           triggerSwell(els.vipPill);
           termOut.innerHTML += termMarkup.address + '\n';
           document.getElementById('tc').textContent = '1';
         } else if (min === -5) { // 14:00
+          litTick(-5);
           els.lDb1.style.opacity = '1';
           els.rDb1.style.opacity = '1';
           els.db1Card.style.stroke = '#b8593d';
@@ -2954,11 +2564,13 @@ async function runLoop(token) {
           termOut.innerHTML += termMarkup.listener + '\n';
           document.getElementById('tc').textContent = '2';
         } else if (min === -7) { // 13:58
+          litTick(-7);
           els.chipDb1.style.opacity = '1';
           triggerSwell(els.chipDb1);
           termOut.innerHTML += termMarkup.hosts(1, 'db-1') + '\n';
           document.getElementById('tc').textContent = '3';
         } else if (min === -9) { // 13:56
+          litTick(-9);
           els.chipDb2.style.opacity = '1';
           els.db2Card.style.stroke = '#b8593d';
           triggerSwell(els.chipDb2);
@@ -2968,6 +2580,7 @@ async function runLoop(token) {
           document.getElementById('tc-hosts').classList.add('bump');
           document.getElementById('ti-hosts').textContent = 'db-1, db-2';
         } else if (min === -11) { // 13:54
+          litTick(-11);
           els.chipApp2.style.opacity = '1';
           els.app2Card.style.stroke = '#b8593d';
           triggerSwell(els.chipApp2);
@@ -2977,6 +2590,7 @@ async function runLoop(token) {
           document.getElementById('tc-hosts').classList.add('bump');
           document.getElementById('ti-hosts').textContent = 'db-1, db-2, app-2';
         } else if (min === -13) { // 13:52
+          litTick(-13);
           els.chipApp1.style.opacity = '1';
           els.app1Card.style.stroke = '#b8593d';
           triggerSwell(els.chipApp1);
@@ -2991,7 +2605,6 @@ async function runLoop(token) {
       }
 
       // Phase 3: HOLD
-      if (!prefersReducedMotion) vhsStop(vhsContainer);
       statusEl.textContent = '3 changes in the 15 minutes before the incident';
       statusEl.style.color = 'var(--accent)';
       await sleep(2500, token);
@@ -3151,14 +2764,16 @@ btnPause.addEventListener('click', () => {
 
 function updatePaused() {
   const r = schemaPanel.getBoundingClientRect();
-  const inView = r.bottom > 0 && r.top < window.innerHeight;
+  const t = document.querySelector('.hero .terminal').getBoundingClientRect();
+  const inView = (r.bottom > 0 && r.top < window.innerHeight) || (t.bottom > 0 && t.top < window.innerHeight);
   isPaused = document.hidden || !inView || userPaused;
-  syncSky();
 }
 document.addEventListener('visibilitychange', updatePaused);
 window.addEventListener('scroll', updatePaused, { passive: true });
 window.addEventListener('resize', updatePaused);
 updatePaused();
+
+ensureCard(schemaPanel); // reserve the cause card's space from the first frame
 
 if (prefersReducedMotion) {
   showReducedMotion();
@@ -3173,7 +2788,7 @@ if (prefersReducedMotion) {
   <section class="section theme-dark" id="quickstart">
     <div class="container">
       <h2>Try it in two minutes</h2>
-      <p class="lead-text">One static binary, no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
+      <p class="lead-text">The server is one static binary, with no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
 
       <div class="terminal">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -3183,6 +2798,10 @@ toise-probe --producer agent-a</pre>
       </div>
 
       <p>Then open <code>http://127.0.0.1:8080/</code> for the debug UI, or connect an MCP client to <code>http://127.0.0.1:8080/mcp</code>.</p>
+      <figure class="qs-shot">
+        <img src="/assets/debug-ui-changes.webp" width="1400" height="814" loading="lazy" alt="Toise debug UI, Recent changes page: relations added and removed as the bundled probe reports a listener appearing and disappearing on its host.">
+        <figcaption>The debug UI after the three commands above, filtered to structural changes: a listener on port 2375 appeared, then went away a minute later.</figcaption>
+      </figure>
       <p>The <a href="/install.sh">install script</a> is short enough to read first: it picks the archive for your platform (Linux or macOS, amd64 or arm64), checks its SHA-256 and copies two binaries to <code>~/.local/bin</code>. Add <code>--dir</code> or <code>--version</code> after <code>sh -s --</code> to change either.</p>
       <p>From there, the docs cover <a href="/docs/latest/querying/graphql/">GraphQL</a>, the <a href="/docs/latest/querying/mcp/">MCP tools</a>, the <a href="/docs/latest/querying/debug-ui/">debug UI</a> and the <a href="/docs/latest/data-model/">time model</a> behind them.</p>
       <p>The server binds to localhost with no authentication by default. The <a href="/docs/latest/installation/">installation guide</a> covers checksums, the Docker image, and authentication and TLS for an exposed deployment.</p>
@@ -3274,7 +2893,7 @@ toise-probe --producer agent-a</pre>
         </svg>
 
         <!-- Mobile / vertical diagram -->
-        <svg id="pr-feed-flow-m" class="pr-feed-svg pr-feed-svg-mob" viewBox="0 0 320 560" role="img" aria-label="Flow diagram: hosts, network gear, cloud APIs and containers are read by producers, which send OTLP entity events to Toise. Toise answers over GraphQL and MCP to you or your AI agent.">
+        <svg id="pr-feed-flow-m" class="pr-feed-svg pr-feed-svg-mob" viewBox="0 0 320 472" role="img" aria-label="Flow diagram: hosts, network gear, cloud APIs and containers are read by producers, which send OTLP entity events to Toise. Toise answers over GraphQL and MCP to you or your AI agent.">
           <g aria-hidden="true">
             <rect class="pr-feed-srcbox" x="85" y="16" width="150" height="32" rx="8"/>
             <text class="pr-feed-boxtext" x="160" y="32">hosts</text>
@@ -3305,12 +2924,12 @@ toise-probe --producer agent-a</pre>
               <circle cx="50" cy="18" r="6.5" fill="#f4efe6"/>
             </svg>
             <text class="pr-feed-boxtext pr-feed-boxtext-light" x="160" y="370">Toise</text>
-            <path id="pr-feed-m-l6" class="pr-feed-link" d="M160 396 V420"/>
-            <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="85" y="422" width="150" height="32" rx="8"/>
-            <text class="pr-feed-boxtext" x="160" y="438">GraphQL</text>
-            <path id="pr-feed-m-l7" class="pr-feed-link" d="M160 454 V478"/>
-            <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="85" y="480" width="150" height="32" rx="8"/>
-            <text class="pr-feed-boxtext" x="160" y="496">MCP</text>
+            <path id="pr-feed-m-l6" class="pr-feed-link" d="M160 396 V412 H85 V428"/>
+            <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="20" y="430" width="130" height="32" rx="8"/>
+            <text class="pr-feed-boxtext" x="85" y="446">GraphQL</text>
+            <path id="pr-feed-m-l7" class="pr-feed-link" d="M160 396 V412 H235 V428"/>
+            <rect class="pr-feed-srcbox pr-feed-srcbox-light" x="170" y="430" width="130" height="32" rx="8"/>
+            <text class="pr-feed-boxtext" x="235" y="446">MCP</text>
           </g>
           <g class="pr-feed-dots" aria-hidden="true">
             <circle class="pr-feed-dot pr-feed-dot-1" r="4"><mpath href="#pr-feed-m-l1"/></circle>
@@ -3355,27 +2974,11 @@ toise-probe --producer agent-a</pre>
       <div class="grid-2">
         <div class="card pr-reveal">
           <h3>Status: exploratory, pre-1.0</h3>
-          <p class="card-text">Toise is an exploratory project, built in the open and moving fast: forty releases since June 2026. The host model runs in production, the network topology model in one production deployment, and an incident query answers in milliseconds on a 10,000-host estate. Until 1.0 the data model and APIs still change between releases; the changelog states each change with its upgrade note.</p>
-          <div class="pr-status-strip" role="img" aria-label="Release status: exploratory, pre-1.0, stabilising toward 1.0">
-            <svg viewBox="0 0 280 86" width="100%" aria-hidden="true">
-              <rect x="12" y="18" width="256" height="50" rx="25" fill="#faf7f2" stroke="#e6ddd0"/>
-              <circle class="pr-st-dot" cx="40" cy="43" r="6" fill="#b8593d"/>
-              <text x="58" y="40" fill="#1a1a1a" font-size="13" font-weight="650" font-family="system-ui, sans-serif">exploratory · pre-1.0</text>
-              <text x="58" y="57" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">stabilising → 1.0</text>
-              <text x="262" y="48" text-anchor="end" fill="#a94f35" font-size="11" font-family="ui-monospace, monospace">v0.x</text>
-            </svg>
-          </div>
+          <p class="card-text">Toise is an exploratory project with <a href="https://github.com/toise-dev/toise/releases">a release most weeks</a> since June 2026. The host model runs in production, the network topology model in one production deployment. At 10,000 hosts, &ldquo;what changed in the last hour&rdquo; went from 7.5&nbsp;s to 21&nbsp;ms <a href="/docs/latest/whats-new/0.16.0/">in 0.16.0</a>. Until 1.0 the data model and APIs still change between releases; the changelog states each change with its upgrade note.</p>
         </div>
         <div class="card pr-reveal">
           <h3>Follow along</h3>
-          <p class="card-text">Try it on your own estate and tell us where it breaks: open an issue when something does not fit, bring a producer for a source we do not cover yet, or watch the roadmap to see what lands next. A star on GitHub also tells us the idea resonates.</p>
-          <div class="pr-repo-card" aria-hidden="true">
-            <div class="pr-repo-head">
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="#6b6259"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38l-.01-1.5c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              <span>toise-dev / <strong>toise</strong></span>
-              <span class="pr-repo-star">★ star</span>
-            </div>
-          </div>
+          <p class="card-text">Try it on your own estate and tell us where it breaks: open an issue when something does not fit, bring a producer for a source we do not cover yet, or watch the roadmap to see what lands next.</p>
           <div class="btn-row">
             <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
             <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
@@ -3443,10 +3046,6 @@ toise-probe --producer agent-a</pre>
     <div class="container">
       <div class="pr-faq-head pr-reveal">
         <h2>FAQ</h2>
-        <svg class="pr-qmark" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="none" stroke="#b8593d" stroke-width="2" stroke-dasharray="4 6"/>
-          <text x="32" y="44" text-anchor="middle" font-size="34" font-weight="650" fill="#b8593d" font-family="system-ui, sans-serif">?</text>
-        </svg>
       </div>
       <div class="pr-faq-grid">
         <details class="pr-reveal">
@@ -3459,7 +3058,7 @@ toise-probe --producer agent-a</pre>
         </details>
         <details class="pr-reveal">
           <summary>Is Toise ready for production?</summary>
-          <p>Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
+          <p>We run it in production, and it is pre-1.0: the data model and APIs can still change between releases. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
         </details>
         <details class="pr-reveal">
           <summary>How do I feed Toise?</summary>
@@ -3467,11 +3066,11 @@ toise-probe --producer agent-a</pre>
         </details>
         <details class="pr-reveal">
           <summary>How is this different from a CMDB?</summary>
-          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present.</p>
+          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed since.</p>
         </details>
         <details class="pr-reveal">
           <summary>What is MCP?</summary>
-          <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
+          <p>The Model Context Protocol is an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
         </details>
       </div>
     </div>
@@ -3479,11 +3078,10 @@ toise-probe --producer agent-a</pre>
 
   <!-- 8. Sensor Factory -->
   <section class="section theme-dark section-cta pr-cta">
-    <canvas id="pr-cta-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container pr-cta-in">
       <h2 class="pr-reveal">Built in the open by Sensor Factory</h2>
-      <p class="cta-text pr-reveal">Sensor Factory designs and runs observability for mid-market and enterprise teams, and maintains Toise. If you want to try it on your estate with the people who build it, we would like to hear from you.</p>
-      <a href="https://sensorfactory.fr/en/contact-us/" class="btn pr-reveal">Get in touch</a>
+      <p class="cta-text pr-reveal">Toise is maintained by Sensor Factory, where we make monitoring software. Questions, bugs and ideas are welcome on GitHub; to try it on your estate with us, <a href="https://sensorfactory.fr/en/contact-us/">write to us</a>.</p>
+      <a href="https://github.com/toise-dev/toise/issues" class="btn pr-reveal">Open an issue</a>
     </div>
   </section>
 
@@ -3492,7 +3090,6 @@ toise-probe --producer agent-a</pre>
 <div class="page-rest">
   <!-- 9. Footer -->
   <div class="theme-dark pr-night">
-    <canvas id="pr-foot-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container">
       <footer class="footer">
         <div class="footer-brand pr-reveal">
@@ -3575,100 +3172,6 @@ toise-probe --producer agent-a</pre>
   window.addEventListener('resize', onScroll);
   check();
 
-  /* ---------- star canvases (CTA band + footer) ---------- */
-  function makeSky(canvas, withGraph) {
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    var stars = [], nodes = [], edges = [];
-    var W = 0, H = 0, dpr = 1, raf = null, visible = false;
-    var TERRA = 'rgba(184,89,61,';
-
-    function resize() {
-      var r = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, Math.round(r.width));
-      H = Math.max(1, Math.round(r.height));
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = [];
-      var n = Math.round(W * H / 4500);
-      for (var i = 0; i < n; i++) {
-        stars.push({ x: Math.random() * W, y: Math.random() * H,
-          r: 0.6 + Math.random() * 1.1, p: Math.random() * Math.PI * 2,
-          s: 0.4 + Math.random() * 0.9 });
-      }
-      if (withGraph) {
-        nodes = []; edges = [];
-        var nn = Math.min(14, Math.max(6, Math.round(W / 90)));
-        for (var j = 0; j < nn; j++) {
-          nodes.push({ x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.08, vy: (Math.random() - 0.5) * 0.08 });
-        }
-        for (var a = 0; a < nn; a++) for (var b = a + 1; b < nn; b++) {
-          var dx = nodes[a].x - nodes[b].x, dy = nodes[a].y - nodes[b].y;
-          if (Math.sqrt(dx * dx + dy * dy) < W / 3.5) edges.push([a, b]);
-        }
-      }
-    }
-
-    function frame(t) {
-      raf = null;
-      if (!visible || doc.hidden) return;
-      ctx.clearRect(0, 0, W, H);
-      var i;
-      for (i = 0; i < stars.length; i++) {
-        var st = stars[i];
-        var a = 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.001 * st.s + st.p));
-        ctx.fillStyle = 'rgba(244,239,230,' + a.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill();
-      }
-      if (withGraph) {
-        for (i = 0; i < nodes.length; i++) {
-          var nd = nodes[i];
-          nd.x += nd.vx; nd.y += nd.vy;
-          if (nd.x < -20) nd.x = W + 20; if (nd.x > W + 20) nd.x = -20;
-          if (nd.y < -20) nd.y = H + 20; if (nd.y > H + 20) nd.y = -20;
-        }
-        ctx.lineWidth = 1;
-        for (i = 0; i < edges.length; i++) {
-          var e = edges[i];
-          ctx.strokeStyle = 'rgba(185,179,201,0.14)';
-          ctx.beginPath(); ctx.moveTo(nodes[e[0]].x, nodes[e[0]].y);
-          ctx.lineTo(nodes[e[1]].x, nodes[e[1]].y); ctx.stroke();
-        }
-        for (i = 0; i < nodes.length; i++) {
-          ctx.fillStyle = i % 4 === 0 ? TERRA + '0.8)' : 'rgba(244,239,230,0.55)';
-          ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, i % 4 === 0 ? 3 : 2, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    function loop(t) {
-      var r = canvas.getBoundingClientRect();
-      var vis = r.top < window.innerHeight && r.bottom > 0;
-      if (vis !== visible) {
-        visible = vis;
-        if (vis && !raf) raf = window.requestAnimationFrame(frame);
-      }
-      window.setTimeout(function () {
-        window.requestAnimationFrame(loop);
-      }, 250); // cheap visibility polling, loop stops off-screen
-    }
-
-    doc.addEventListener('visibilitychange', function () {
-      if (!doc.hidden && visible && !raf) raf = window.requestAnimationFrame(frame);
-    });
-    window.addEventListener('resize', resize);
-    resize();
-    window.requestAnimationFrame(loop);
-  }
-
-  var cta = doc.getElementById('pr-cta-sky');
-  if (cta) makeSky(cta, true);
-  var foot = doc.getElementById('pr-foot-sky');
-  if (foot) makeSky(foot, false);
 })();
 </script>
 <script>
