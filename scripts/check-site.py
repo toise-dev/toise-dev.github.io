@@ -189,6 +189,8 @@ def check_page_from_parser(rel, root, parser, source):
         problems.add((rel, "missing <title>"))
     if not parser.viewport:
         problems.add((rel, "missing viewport meta"))
+    if "GOATCOUNTER_CODE" in source:
+        problems.add((rel, "GoatCounter site code is still the placeholder"))
 
     for tag, attrs in parser.tags:
         for attr_name in ("href", "src"):
