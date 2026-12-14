@@ -1,0 +1,88 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary: the on-call engineer or SRE who, when an alert fires, needs to know
+what changed in the infrastructure just before it, and who works more and more
+through an AI assistant.
+
+Secondary: people who write or connect an OpenTelemetry producer to Toise, and
+open-source contributors.
+
+## Product Purpose
+
+toise.dev presents Toise, an open-source (Apache 2.0) server that keeps a live,
+rewindable graph of an infrastructure (what exists, how it connects, how that
+changed) and serves it over GraphQL and MCP. The site carries the homepage, the
+release blog and the user documentation (MkDocs, published under `/docs/`).
+
+The site succeeds when a visitor:
+- understands what Toise does, even without installing it;
+- installs it (`curl -fsSL https://toise.dev/install.sh | sh`) or downloads a
+  release.
+
+## Positioning
+
+Populated from telemetry rather than curated by hand like a CMDB, and readable
+at any past instant as well as the present. Toise supplies the change evidence
+(`change_digest`, grouped and unranked); the assistant or the engineer names
+the cause. Toise never claims to find the cause itself.
+
+## Operating Context
+
+Read during or after an incident, and while evaluating a brick for an
+open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki,
+Tempo). Visitors arrive from GitHub, search, the release blog and Hacker News.
+
+## Capabilities and Constraints
+
+- Static site on GitHub Pages, no build step: `index.html` with inline CSS and
+  JS, blog under `blog/`, docs deployed from the toise repository by its
+  workflow. `scripts/check-site.py` and `scripts/build-blog-index.py` guard and
+  build the site.
+- English only.
+- GoatCounter (site `toise`) on every page, with `/assets/track.js` counting
+  links, buttons and FAQ openings; new pages keep both tags.
+- Status is exploratory and pre-1.0, with a release most weeks; the data model
+  and APIs can still change, each change stated in the changelog.
+
+## Brand Commitments
+
+- Name: Toise. Initiated and primarily maintained by Sensor Factory; the
+  Sensor Factory mention is an invitation, not a pitch.
+- Voice: factual and calm. Nothing false, nothing self-deprecating; limits are
+  stated positively ("your agent draws the conclusion"). Marketing copy, not a
+  spec: no excess hedging.
+- No mention of AI authorship anywhere on the site or in its commits.
+- No customer names.
+- Existing assets: `logo-full.svg`, `logo-mark.svg`, `logo-mark-dark.svg`,
+  `favicon.svg`, `assets/og-image.png`.
+
+## Evidence on Hand
+
+- Release history and figures from the CHANGELOG and the whats-new pages (for
+  example 7.5 s to 21 ms at 10,000 hosts in 0.16.0).
+- Real screenshot of the debug UI: `assets/debug-ui-changes.webp`.
+- Runs in production at Sensor Factory (host model; network topology in one
+  deployment).
+- No testimonials, user counts, logos or benchmarks against other products:
+  do not invent any.
+
+## Product Principles
+
+1. The on-call engineer's question comes first: what changed before the alert.
+2. Show the real thing (commands that run, real screenshots, measured figures).
+3. Toise gives evidence, the reader concludes; never claim more.
+4. Open source and moving fast is the proof; say it plainly.
+
+## Accessibility & Inclusion
+
+Target WCAG 2.2 AA: text contrast of at least 4.5:1, full keyboard navigation
+with a visible focus, text alternatives for images and diagrams, structured
+headings and labels, and animations that respect `prefers-reduced-motion`.
