@@ -648,6 +648,10 @@ h1 {
     max-width: none;
     margin-top: 12px;
   }
+  /* on phones the card keeps its slot: dimmed until the replay reaches it */
+  .cause-card, .cause-card-out { visibility: visible; opacity: 0.35; filter: grayscale(1); }
+  .cause-card-in { opacity: 1; filter: none; }
+  .cause-card:not(.cause-card-in) > :not(.cause-eyebrow) { visibility: hidden; }
   #quickstart .terminal { padding-top: 48px; }
   .schema-panel { padding: 12px; }
   #chain .tier, #chain .host { font: 600 15px system-ui, sans-serif; }
