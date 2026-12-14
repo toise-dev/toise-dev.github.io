@@ -152,9 +152,9 @@
         "purpose": "Browser-framed debug UI screenshot."
       },
       {
-        "name": "object-cause-card",
+        "name": "object-conclusion-card",
         "value": "0 8px 24px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.08)",
-        "purpose": "Hero cause card."
+        "purpose": "Hero conclusion card (class .cause-card in index.html)."
       },
       {
         "name": "hairline-lift",
@@ -174,9 +174,9 @@
         "purpose": "Scroll reveal, JS-gated."
       },
       {
-        "name": "card-in",
+        "name": "conclusion-card-in",
         "value": "300ms ease",
-        "purpose": "Cause card appearance."
+        "purpose": "Conclusion card appearance."
       },
       {
         "name": "replay-loop",

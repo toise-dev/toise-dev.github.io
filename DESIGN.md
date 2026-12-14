@@ -210,13 +210,13 @@ Breakpoints in use: 480px, 699/700px, 768px, 900px, 1000px.
 
 Flat. Surfaces separate by tone (paper, paper alt, card) and by 1px hairlines,
 not by shadows. Two exceptions carry a shadow because they are objects laid on
-the page: the debug UI screenshot in its browser frame and the cause card in
+the page: the debug UI screenshot in its browser frame and the conclusion card in
 the hero.
 
 **Shadow Vocabulary**
 - `0 12px 34px rgba(26, 26, 26, 0.16)`: the browser-framed screenshot.
 - `0 8px 24px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.08)`: the
-  cause card.
+  conclusion card.
 - `0 1px 3px rgba(26, 26, 26, 0.05)` and `0 4px 12px rgba(0,0,0,0.02)`:
   near-invisible lift on the graph frame and cards.
 
@@ -262,7 +262,7 @@ step, circular markers per step state.
 
 **Signature: the incident hero.** Night ground, a terminal where the agent asks
 `change_digest`, a timeline with ticks lit in #6e2a17 as the replay passes
-them, the topology schema, and the cause card that appears only after the
+them, the topology schema, and the conclusion card that appears only after the
 replay. The card says the agent drew the conclusion.
 
 ## Do's and Don'ts
