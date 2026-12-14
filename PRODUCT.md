@@ -38,7 +38,8 @@ the cause. Toise never claims to find the cause itself.
 
 Read during or after an incident, and while evaluating a brick for an
 open-source observability stack (OpenTelemetry, VictoriaMetrics, Grafana, Loki,
-Tempo). Visitors arrive from GitHub, search, the release blog and Hacker News.
+Tempo). The framing is global, not European. Producers are any OpenTelemetry
+source that emits entity events; the Sensor Factory agent is one example. Visitors arrive from GitHub, search and the release blog.
 
 ## Capabilities and Constraints
 
@@ -66,11 +67,16 @@ Tempo). Visitors arrive from GitHub, search, the release blog and Hacker News.
 
 ## Evidence on Hand
 
-- Release history and figures from the CHANGELOG and the whats-new pages (for
-  example 7.5 s to 21 ms at 10,000 hosts in 0.16.0).
+- Release history and figures from the CHANGELOG and the whats-new pages. A
+  figure keeps its condition: at 10,000 hosts, 0.16.0 answers "what changed
+  in the last hour" in 21 ms for a window holding only heartbeats, against
+  7.5 s before; it is not a general query time.
 - Real screenshot of the debug UI: `assets/debug-ui-changes.webp`.
-- Runs in production at Sensor Factory (host model; network topology in one
-  deployment).
+- Runs in production at Sensor Factory, for several tenants: host model
+  everywhere, network topology (switches, MAC tables) on one of them.
+- Production volumes (about 25,000 live entities and 86,000 events a day
+  across three tenants, measured 2026-12-14): available, pending Matthieu's
+  approval to publish. Not approved.
 - No testimonials, user counts, logos or benchmarks against other products:
   do not invent any.
 
