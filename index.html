@@ -1730,7 +1730,6 @@ html.js-reveal .page-rest .pr-roadmap .roadmap-item.now::before {
   gap: 20px;
 }
 .page-rest .pr-faq-head h2 { margin-bottom: 0; }
-.page-rest .pr-qmark { flex: none; opacity: 0.9; }
 .page-rest .pr-faq-grid { margin-top: 32px; }
 @media (min-width: 900px) {
   .page-rest .pr-faq-grid {
@@ -1759,45 +1758,6 @@ html.js-reveal .page-rest .pr-faq-grid details p {
 }
 
 /* ===== 12. Status & Follow ===== */
-.page-rest .pr-status-strip { margin-top: 24px; }
-.page-rest .pr-status-strip svg { max-width: 320px; display: block; }
-html.js-reveal .page-rest .pr-st-dot { animation: pr-pulse 2.4s ease-in-out infinite; }
-.page-rest .pr-repo-card {
-  margin-top: 24px;
-  background: var(--c-paper);
-  border: 1px solid var(--c-line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--c-muted);
-}
-.page-rest .pr-repo-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.page-rest .pr-repo-head strong { color: var(--c-ink); font-weight: 650; }
-.page-rest .pr-repo-star { margin-left: auto; color: var(--c-terra); }
-.page-rest .pr-repo-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 36px;
-  margin-top: 12px;
-}
-.page-rest .pr-repo-bars i {
-  flex: 1;
-  background: rgba(184, 89, 61, 0.35);
-  border-radius: 2px 2px 0 0;
-}
-html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out infinite alternate; }
-.page-rest .pr-repo-bars i:nth-child(2n) { animation-delay: 0.4s; background: rgba(184, 89, 61, 0.6); }
-.page-rest .pr-repo-bars i:nth-child(3n) { animation-delay: 0.9s; }
-@keyframes pr-bar {
-  from { transform: scaleY(0.55); }
-  to { transform: scaleY(1); }
-}
 
 /* ===== 13. CTA night band ===== */
 .page-rest .pr-cta {
@@ -1806,14 +1766,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   padding: 96px 0;
 }
 .page-rest .pr-cta .pr-cta-in { position: relative; z-index: 1; }
-.page-rest .pr-sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
 
 /* ===== 14. Footer night ===== */
 .page-rest .pr-night {
@@ -1847,8 +1799,6 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
   .page-rest .pr-id-strike,
   .page-rest .pr-id-new,
   .page-rest .pr-id-chip,
-  .page-rest .pr-st-dot,
-  .page-rest .pr-repo-bars i,
   .page-rest .pr-roadmap .roadmap-item.now::before {
     animation: none !important;
   }
@@ -2205,7 +2155,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "Is Toise ready for production?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
+                  "text": "We run it in production, and it is pre-1.0: the data model and APIs can still change between releases. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments."
                 }
               },
               {
@@ -2221,7 +2171,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "How is this different from a CMDB?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present."
+                  "text": "A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed since."
                 }
               },
               {
@@ -2229,7 +2179,7 @@ html.js-reveal .page-rest .pr-repo-bars i { animation: pr-bar 2.6s ease-in-out i
                 "name": "What is MCP?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
+                  "text": "The Model Context Protocol is an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf."
                 }
               }
             ]
@@ -2721,7 +2671,7 @@ function ensureCard(panel) {
 
   const eyebrow = document.createElement("div");
   eyebrow.className = "cause-eyebrow";
-  eyebrow.textContent = "Probable cause";
+  eyebrow.textContent = "Your agent's conclusion";
 
   const headline = document.createElement("div");
   headline.className = "cause-headline";
@@ -3173,7 +3123,7 @@ if (prefersReducedMotion) {
   <section class="section theme-dark" id="quickstart">
     <div class="container">
       <h2>Try it in two minutes</h2>
-      <p class="lead-text">One static binary, no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
+      <p class="lead-text">The server is one static binary, with no database to provision. Install the latest release, start the server, and point the bundled probe at it:</p>
 
       <div class="terminal">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -3355,27 +3305,11 @@ toise-probe --producer agent-a</pre>
       <div class="grid-2">
         <div class="card pr-reveal">
           <h3>Status: exploratory, pre-1.0</h3>
-          <p class="card-text">Toise is an exploratory project, built in the open and moving fast: forty releases since June 2026. The host model runs in production, the network topology model in one production deployment, and an incident query answers in milliseconds on a 10,000-host estate. Until 1.0 the data model and APIs still change between releases; the changelog states each change with its upgrade note.</p>
-          <div class="pr-status-strip" role="img" aria-label="Release status: exploratory, pre-1.0, stabilising toward 1.0">
-            <svg viewBox="0 0 280 86" width="100%" aria-hidden="true">
-              <rect x="12" y="18" width="256" height="50" rx="25" fill="#faf7f2" stroke="#e6ddd0"/>
-              <circle class="pr-st-dot" cx="40" cy="43" r="6" fill="#b8593d"/>
-              <text x="58" y="40" fill="#1a1a1a" font-size="13" font-weight="650" font-family="system-ui, sans-serif">exploratory · pre-1.0</text>
-              <text x="58" y="57" fill="#6b6259" font-size="10" font-family="ui-monospace, monospace">stabilising → 1.0</text>
-              <text x="262" y="48" text-anchor="end" fill="#a94f35" font-size="11" font-family="ui-monospace, monospace">v0.x</text>
-            </svg>
-          </div>
+          <p class="card-text">Toise is an exploratory project with <a href="https://github.com/toise-dev/toise/releases">a release most weeks</a> since June 2026. The host model runs in production, the network topology model in one production deployment. At 10,000 hosts, &ldquo;what changed in the last hour&rdquo; went from 7.5&nbsp;s to 21&nbsp;ms <a href="/docs/latest/whats-new/0.16.0/">in 0.16.0</a>. Until 1.0 the data model and APIs still change between releases; the changelog states each change with its upgrade note.</p>
         </div>
         <div class="card pr-reveal">
           <h3>Follow along</h3>
-          <p class="card-text">Try it on your own estate and tell us where it breaks: open an issue when something does not fit, bring a producer for a source we do not cover yet, or watch the roadmap to see what lands next. A star on GitHub also tells us the idea resonates.</p>
-          <div class="pr-repo-card" aria-hidden="true">
-            <div class="pr-repo-head">
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="#6b6259"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38l-.01-1.5c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              <span>toise-dev / <strong>toise</strong></span>
-              <span class="pr-repo-star">★ star</span>
-            </div>
-          </div>
+          <p class="card-text">Try it on your own estate and tell us where it breaks: open an issue when something does not fit, bring a producer for a source we do not cover yet, or watch the roadmap to see what lands next.</p>
           <div class="btn-row">
             <a href="https://github.com/toise-dev/toise" class="btn">Toise on GitHub</a>
             <a href="https://github.com/toise-dev/toise/blob/main/docs/roadmap.md">Read the roadmap</a>
@@ -3443,10 +3377,6 @@ toise-probe --producer agent-a</pre>
     <div class="container">
       <div class="pr-faq-head pr-reveal">
         <h2>FAQ</h2>
-        <svg class="pr-qmark" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="none" stroke="#b8593d" stroke-width="2" stroke-dasharray="4 6"/>
-          <text x="32" y="44" text-anchor="middle" font-size="34" font-weight="650" fill="#b8593d" font-family="system-ui, sans-serif">?</text>
-        </svg>
       </div>
       <div class="pr-faq-grid">
         <details class="pr-reveal">
@@ -3459,7 +3389,7 @@ toise-probe --producer agent-a</pre>
         </details>
         <details class="pr-reveal">
           <summary>Is Toise ready for production?</summary>
-          <p>Toise is exploratory and pre-1.0: the data model and APIs can still change between releases. The host model runs in production; the network topology model runs in one production deployment and is still stabilising. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
+          <p>We run it in production, and it is pre-1.0: the data model and APIs can still change between releases. Bearer-token auth with per-tenant authorization, TLS, multi-tenant isolation, release binaries and a Docker image ship today. It binds to localhost by default; auth and TLS are opt-in for exposed deployments.</p>
         </details>
         <details class="pr-reveal">
           <summary>How do I feed Toise?</summary>
@@ -3467,11 +3397,11 @@ toise-probe --producer agent-a</pre>
         </details>
         <details class="pr-reveal">
           <summary>How is this different from a CMDB?</summary>
-          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed — not just the present.</p>
+          <p>A CMDB is usually hand-curated and point-in-time. Toise is event-sourced and bi-temporal: it's populated from telemetry, and you can query any past state and exactly what changed since.</p>
         </details>
         <details class="pr-reveal">
           <summary>What is MCP?</summary>
-          <p>The Model Context Protocol — an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
+          <p>The Model Context Protocol is an open standard that lets an AI assistant call tools. Toise ships a native MCP server (on the official Go SDK) over HTTP and stdio, so assistants like Claude Desktop can read the graph on your behalf.</p>
         </details>
       </div>
     </div>
@@ -3479,11 +3409,10 @@ toise-probe --producer agent-a</pre>
 
   <!-- 8. Sensor Factory -->
   <section class="section theme-dark section-cta pr-cta">
-    <canvas id="pr-cta-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container pr-cta-in">
       <h2 class="pr-reveal">Built in the open by Sensor Factory</h2>
-      <p class="cta-text pr-reveal">Sensor Factory designs and runs observability for mid-market and enterprise teams, and maintains Toise. If you want to try it on your estate with the people who build it, we would like to hear from you.</p>
-      <a href="https://sensorfactory.fr/en/contact-us/" class="btn pr-reveal">Get in touch</a>
+      <p class="cta-text pr-reveal">Toise is maintained by Sensor Factory, where we make monitoring software. Questions, bugs and ideas are welcome on GitHub; to try it on your estate with us, <a href="https://sensorfactory.fr/en/contact-us/">write to us</a>.</p>
+      <a href="https://github.com/toise-dev/toise/issues" class="btn pr-reveal">Open an issue</a>
     </div>
   </section>
 
@@ -3492,7 +3421,6 @@ toise-probe --producer agent-a</pre>
 <div class="page-rest">
   <!-- 9. Footer -->
   <div class="theme-dark pr-night">
-    <canvas id="pr-foot-sky" class="pr-sky" aria-hidden="true"></canvas>
     <div class="container">
       <footer class="footer">
         <div class="footer-brand pr-reveal">
@@ -3575,100 +3503,6 @@ toise-probe --producer agent-a</pre>
   window.addEventListener('resize', onScroll);
   check();
 
-  /* ---------- star canvases (CTA band + footer) ---------- */
-  function makeSky(canvas, withGraph) {
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    var stars = [], nodes = [], edges = [];
-    var W = 0, H = 0, dpr = 1, raf = null, visible = false;
-    var TERRA = 'rgba(184,89,61,';
-
-    function resize() {
-      var r = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, Math.round(r.width));
-      H = Math.max(1, Math.round(r.height));
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = [];
-      var n = Math.round(W * H / 4500);
-      for (var i = 0; i < n; i++) {
-        stars.push({ x: Math.random() * W, y: Math.random() * H,
-          r: 0.6 + Math.random() * 1.1, p: Math.random() * Math.PI * 2,
-          s: 0.4 + Math.random() * 0.9 });
-      }
-      if (withGraph) {
-        nodes = []; edges = [];
-        var nn = Math.min(14, Math.max(6, Math.round(W / 90)));
-        for (var j = 0; j < nn; j++) {
-          nodes.push({ x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.08, vy: (Math.random() - 0.5) * 0.08 });
-        }
-        for (var a = 0; a < nn; a++) for (var b = a + 1; b < nn; b++) {
-          var dx = nodes[a].x - nodes[b].x, dy = nodes[a].y - nodes[b].y;
-          if (Math.sqrt(dx * dx + dy * dy) < W / 3.5) edges.push([a, b]);
-        }
-      }
-    }
-
-    function frame(t) {
-      raf = null;
-      if (!visible || doc.hidden) return;
-      ctx.clearRect(0, 0, W, H);
-      var i;
-      for (i = 0; i < stars.length; i++) {
-        var st = stars[i];
-        var a = 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.001 * st.s + st.p));
-        ctx.fillStyle = 'rgba(244,239,230,' + a.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill();
-      }
-      if (withGraph) {
-        for (i = 0; i < nodes.length; i++) {
-          var nd = nodes[i];
-          nd.x += nd.vx; nd.y += nd.vy;
-          if (nd.x < -20) nd.x = W + 20; if (nd.x > W + 20) nd.x = -20;
-          if (nd.y < -20) nd.y = H + 20; if (nd.y > H + 20) nd.y = -20;
-        }
-        ctx.lineWidth = 1;
-        for (i = 0; i < edges.length; i++) {
-          var e = edges[i];
-          ctx.strokeStyle = 'rgba(185,179,201,0.14)';
-          ctx.beginPath(); ctx.moveTo(nodes[e[0]].x, nodes[e[0]].y);
-          ctx.lineTo(nodes[e[1]].x, nodes[e[1]].y); ctx.stroke();
-        }
-        for (i = 0; i < nodes.length; i++) {
-          ctx.fillStyle = i % 4 === 0 ? TERRA + '0.8)' : 'rgba(244,239,230,0.55)';
-          ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, i % 4 === 0 ? 3 : 2, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    function loop(t) {
-      var r = canvas.getBoundingClientRect();
-      var vis = r.top < window.innerHeight && r.bottom > 0;
-      if (vis !== visible) {
-        visible = vis;
-        if (vis && !raf) raf = window.requestAnimationFrame(frame);
-      }
-      window.setTimeout(function () {
-        window.requestAnimationFrame(loop);
-      }, 250); // cheap visibility polling, loop stops off-screen
-    }
-
-    doc.addEventListener('visibilitychange', function () {
-      if (!doc.hidden && visible && !raf) raf = window.requestAnimationFrame(frame);
-    });
-    window.addEventListener('resize', resize);
-    resize();
-    window.requestAnimationFrame(loop);
-  }
-
-  var cta = doc.getElementById('pr-cta-sky');
-  if (cta) makeSky(cta, true);
-  var foot = doc.getElementById('pr-foot-sky');
-  if (foot) makeSky(foot, false);
 })();
 </script>
 <script>
