@@ -2611,7 +2611,7 @@ async function runLoop(token) {
 
       // Phase 3: HOLD
       statusEl.textContent = '3 changes in the 15 minutes before the incident';
-      statusEl.style.color = 'var(--accent)';
+      statusEl.style.color = 'var(--accent-dark)';
       await sleep(2500, token);
 
       // Phase 4: PLAY
@@ -2691,7 +2691,7 @@ function showReducedMotion() {
   trackFill.style.width = '100%';
   trackMarker.style.opacity = '1';
   statusEl.textContent = '3 changes in the 15 minutes before the incident';
-  statusEl.style.color = 'var(--accent)';
+  statusEl.style.color = 'var(--accent-dark)';
   chainSvg.classList.add('dimmed');
   els.incident.style.opacity = '0.3';
   els.alertBadge.style.opacity = '1';
