@@ -189,10 +189,25 @@
         margin: 0;
         color: var(--muted);
       }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        background: var(--accent-dark);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 0 0 8px 0;
+        font-weight: 600;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
     </style>
     <link rel="alternate" type="application/atom+xml" title="Toise blog" href="/blog/feed.xml" />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="wrap">
       <header>
         <a href="/" aria-label="Toise home"><img class="logo" src="/logo-full.svg" alt="Toise" /></a>
@@ -203,6 +218,7 @@
         </nav>
       </header>
 
+      <main id="content">
       <article>
         <p class="eyebrow">Blog</p>
         <h1>Release announcements</h1>
@@ -330,6 +346,7 @@
           </li>
         </ul>
       </article>
+      </main>
 
       <footer>
         <div class="copy">
