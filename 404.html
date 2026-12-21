@@ -15,6 +15,7 @@
         --muted: #6b6259;
         --accent: #b8593d;
         --accent-dark: #9c4631;
+        --link: #a94f35;
       }
 
       * {
@@ -65,19 +66,17 @@
         font-size: 1rem;
         font-weight: 600;
         text-decoration: none;
-        background: var(--accent);
+        background: var(--accent-dark);
         color: var(--bg);
-        border: 1px solid var(--accent);
-        transition: background-color 0.18s ease;
+        border: 1px solid var(--accent-dark);
       }
 
       .btn:hover {
-        background: var(--accent-dark);
-        border-color: var(--accent-dark);
+        text-decoration: underline;
       }
 
       a.plain {
-        color: var(--accent);
+        color: var(--link);
       }
     </style>
   </head>
