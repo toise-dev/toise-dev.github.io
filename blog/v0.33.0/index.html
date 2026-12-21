@@ -270,8 +270,9 @@
           GraphQL <code>changeCounts</code> and MCP <code>change_counts</code>
           return, for each step of a window (one minute or more, up to 1,000
           buckets), the entities created, deleted, changed and recreated and the
-          relations added, removed and changed. Totals come split by
-          <code>delete_source</code> and, on request, by instrumentation scope.
+          relations added, removed and changed, with window totals. Deletions are split by
+          <code>delete_source</code>, and totals can also come per
+          instrumentation scope.
           A changes histogram or a per-producer churn alert now takes one call
           instead of paging through <code>recentChanges</code>.
         </p>
