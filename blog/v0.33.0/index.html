@@ -6,7 +6,7 @@
     <title>Announcing Toise 0.33.0 — search the live graph by name</title>
     <meta
       name="description"
-      content="Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.1 and 0.32.2."
+      content="Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.2."
     />
     <link rel="canonical" href="https://toise.dev/blog/v0.33.0/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -193,7 +193,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Announcing Toise 0.33.0 — search the live graph by name",
-        "description": "Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.1 and 0.32.2.",
+        "description": "Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.2.",
         "datePublished": "2026-12-21",
         "url": "https://toise.dev/blog/v0.33.0/",
         "mainEntityOfPage": "https://toise.dev/blog/v0.33.0/",
@@ -307,22 +307,13 @@
           nothing: which machine holds the identity is settled at the source.
         </p>
 
-        <h2>Fixed</h2>
-        <ul>
-          <li>A GraphQL request that failed validation returned an internal error instead of the real one.</li>
-          <li><code>change_digest</code> is now pinned in the MCP tool contract, so its shape cannot change unnoticed.</li>
-        </ul>
 
         <h2>Since the last post</h2>
         <ul>
           <li>
-            <strong>0.32.1</strong> stops keeping an edge its source no longer
-            lists when the server restarted in between.
-          </li>
-          <li>
             <strong>0.32.2</strong> keeps ingestion fast on large graphs: on a
             graph of 12,000 entities, an export of 4,000 interface records takes
-            about 50&nbsp;ms again, against 1.1&nbsp;s in 0.32.1.
+            about 50&nbsp;ms.
           </li>
         </ul>
 
