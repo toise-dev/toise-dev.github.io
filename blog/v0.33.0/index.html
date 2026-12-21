@@ -282,7 +282,7 @@
           A portal that relays its users through one token can now say who wrote
           an annotation. A token listed in <code>delegating_tokens</code> may send
           <code>Toise-On-Behalf-Of: &lt;user&gt;</code>: the annotation is authored
-          by that user, and the audit record keeps the relay as
+          by that user, and the audit record keeps the credential as
           <code>actor</code> next to the new <code>on_behalf_of</code>. Any other
           caller sending the header gets a 403.
         </p>
@@ -320,7 +320,11 @@
         <h2>Upgrading</h2>
         <ul>
           <li>Nothing to do: every addition is optional.</li>
-          <li>Snapshots are unchanged. An older build ignores the producer field on events.</li>
+          <li>
+            An older build ignores what it does not know (the producer field on
+            events and the new host-claims section of snapshots), so rolling back
+            to 0.32.x is safe.
+          </li>
         </ul>
 
         <hr />
