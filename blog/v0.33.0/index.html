@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Announcing Toise 0.33.0 — search the live graph by name</title>
+    <meta
+      name="description"
+      content="Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.2."
+    />
+    <link rel="canonical" href="https://toise.dev/blog/v0.33.0/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Toise" />
+    <meta property="og:title" content="Announcing Toise 0.33.0 — search the live graph by name" />
+    <meta
+      property="og:description"
+      content="Find an entity from a hostname fragment or an IP, chart changes per time step in one call, and see which producer asserted a thing at any past instant."
+    />
+    <meta property="og:url" content="https://toise.dev/blog/v0.33.0/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* ---- Palette: "old map" — cream paper, anthracite ink, terracotta accent ---- */
+      :root {
+        --bg: #faf7f2;
+        --ink: #1a1a1a;
+        --muted: #6b6259;
+        --accent: #b8593d;
+        --accent-dark: #9c4631;
+        --link: #a94f35;
+        --line: #e6ddd0;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--accent-dark);
+        text-decoration: underline;
+      }
+      header,
+      footer {
+        border-color: var(--line);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      header .logo {
+        height: 26px;
+        display: block;
+      }
+      header nav a,
+      footer nav a {
+        margin-left: 20px;
+        color: var(--ink);
+      }
+      article {
+        padding: 40px 0 8px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 13px;
+        color: var(--link);
+        margin: 0 0 8px;
+      }
+      h1 {
+        font-size: 33px;
+        line-height: 1.2;
+        margin: 0 0 8px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 0 28px;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 34px 0 10px;
+      }
+      p,
+      li {
+        color: var(--ink);
+      }
+      .lead {
+        font-size: 19px;
+      }
+      .notice {
+        border-left: 3px solid var(--accent);
+        background: #f1e9dc;
+        border-radius: 0 7px 7px 0;
+        padding: 12px 16px;
+        margin: 24px 0;
+      }
+      .notice p {
+        margin: 6px 0;
+      }
+      .notice code {
+        background: var(--bg);
+      }
+      code {
+        background: #f1e9dc;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 0.9em;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        background: #f1e9dc;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 14px 16px;
+        overflow: auto;
+      }
+      pre code {
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 34px 0;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 40px;
+        padding: 24px 0 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer .copy {
+        max-width: 60%;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        background: var(--accent-dark);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 0 0 8px 0;
+        font-weight: 600;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+    </style>
+    <!-- seo:begin (generated by scripts/build-blog-index.py) -->
+    <meta property="og:image" content="https://toise.dev/assets/og-image.png?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta name="twitter:image" content="https://toise.dev/assets/og-image.png?v=2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Announcing Toise 0.33.0 — search the live graph by name",
+        "description": "Toise 0.33.0 adds text search over the live graph, change counts per time step, annotations written on behalf of a named person, and the producer behind every event. The post also covers 0.32.2.",
+        "datePublished": "2026-12-21",
+        "url": "https://toise.dev/blog/v0.33.0/",
+        "mainEntityOfPage": "https://toise.dev/blog/v0.33.0/",
+        "image": "https://toise.dev/assets/og-image.png?v=2",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Toise",
+          "url": "https://toise.dev/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Toise",
+          "url": "https://toise.dev/"
+        },
+        "isPartOf": {
+          "@type": "Blog",
+          "name": "Toise blog",
+          "url": "https://toise.dev/blog/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Toise",
+          "softwareVersion": "0.33.0"
+        }
+      }
+    </script>
+    <!-- seo:end -->
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="wrap">
+      <header>
+        <a href="/" aria-label="Toise home"><img class="logo" src="/logo-full.svg" alt="Toise" /></a>
+        <nav aria-label="Primary">
+          <a href="https://github.com/toise-dev/toise">GitHub</a>
+          <a href="/docs/">Docs</a>
+          <a href="/blog/">Blog</a>
+        </nav>
+      </header>
+
+      <main id="content">
+      <article>
+        <p class="eyebrow">Release</p>
+        <h1>Announcing Toise 0.33.0 — search the live graph by name</h1>
+        <p class="meta">Released 2026-12-21</p>
+
+        <p class="lead">
+          An engineer in an incident usually holds a fragment: part of a host
+          name, an IP address, a service name pasted from an alert. Toise 0.33.0
+          turns that fragment into the entity in one call. The release also
+          counts changes per time step, lets a relay write annotations in a
+          person's name, and records which producer wrote every event.
+        </p>
+
+        <h2>Search the live graph by text</h2>
+        <p>
+          GraphQL <code>searchEntities</code> and the MCP tool
+          <code>search_entities</code> run the same search: a case-insensitive
+          match of free text against display names, identity values and
+          identity fingerprint prefixes.
+        </p>
+        <ul>
+          <li>Exact matches rank before prefixes, prefixes before substrings, and <code>matchedOn</code> names the field that matched.</li>
+          <li>Text is 2 to 128 characters; a page returns 20 results by default and up to 50.</li>
+          <li>
+            It reads the live graph in one in-memory pass. For an exact attribute
+            filter or to list a type, <code>find_entities</code> remains the tool.
+          </li>
+        </ul>
+
+        <h2>Change counts per time step</h2>
+        <p>
+          GraphQL <code>changeCounts</code> and MCP <code>change_counts</code>
+          return, for each step of a window (one minute or more, up to 1,000
+          buckets), the entities created, deleted, changed and recreated and the
+          relations added, removed and changed, with window totals. Deletions are split by
+          <code>delete_source</code>, and totals can also come per
+          instrumentation scope.
+          A changes histogram or a per-producer churn alert now takes one call
+          instead of paging through <code>recentChanges</code>.
+        </p>
+
+        <h2>Annotations in a person's name</h2>
+        <p>
+          A portal that relays its users through one token can now say who wrote
+          an annotation. A token listed in <code>delegating_tokens</code> may send
+          <code>Toise-On-Behalf-Of: &lt;user&gt;</code>: the annotation is authored
+          by that user, and the audit record keeps the credential as
+          <code>actor</code> next to the new <code>on_behalf_of</code>. Any other
+          caller sending the header gets a 403.
+        </p>
+
+        <h2>Every event names its producer</h2>
+        <p>
+          Entity and relation events now carry the <code>service.instance.id</code>
+          of the observation that wrote them. A read at a past instant uses it to
+          fill <code>asserted_by</code> and <code>collected_by</code>: the producers
+          whose latest event about the thing falls in the 15 minutes before that
+          instant. The cost is about 30 bytes per event in the store.
+        </p>
+
+        <h2>Host identities claimed twice</h2>
+        <p>
+          Toise now reports a host name shared by several live hosts, a host that
+          replaced others under its name within 30 days, and one
+          <code>host.id</code> sent by several agents, as with machines cloned
+          with the same firmware UUID. The gauge
+          <code>toise_identity_conflicts</code> and a <code>host_claim</code> block
+          on the host in <code>get_entity</code> show them. Toise merges and splits
+          nothing: which machine holds the identity is settled at the source.
+        </p>
+
+
+        <h2>Since the last post</h2>
+        <ul>
+          <li>
+            <strong>0.32.2</strong> keeps ingestion fast on large graphs: on a
+            graph of 12,000 entities, an export of 4,000 interface records takes
+            about 50&nbsp;ms.
+          </li>
+        </ul>
+
+        <h2>Upgrading</h2>
+        <ul>
+          <li>Nothing to do: every addition is optional.</li>
+          <li>
+            An older build ignores what it does not know (the producer field on
+            events and the new host-claims section of snapshots), so rolling back
+            to 0.32.x is safe.
+          </li>
+        </ul>
+
+        <hr />
+
+        <h2>Get it</h2>
+        <pre><code>curl -fsSL https://toise.dev/install.sh | sh</code></pre>
+        <p>
+          Binaries for linux and darwin (amd64 / arm64) are on the
+          <a href="https://github.com/toise-dev/toise/releases/tag/v0.33.0">release</a>,
+          each with a checksum, and the multi-architecture container image is on
+          <a href="https://github.com/toise-dev/toise/pkgs/container/toise">GHCR</a>.
+          See the <a href="/docs/0.33.0/">0.33.0 docs</a> and the
+          <a href="https://github.com/toise-dev/toise/blob/main/CHANGELOG.md">changelog</a>.
+        </p>
+      </article>
+      </main>
+
+      <footer>
+        <div class="copy">
+          © 2026 Toise contributors. Released under the Apache License 2.0.
+          Initiated and primarily maintained by
+          <a href="https://sensorfactory.fr">Sensor Factory</a>.
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://github.com/toise-dev/toise">GitHub</a>
+          <a href="/docs/">Docs</a>
+        </nav>
+      </footer>
+    </div>
+    <script data-goatcounter="https://toise.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script defer src="/assets/track.js"></script>
+  </body>
+</html>
