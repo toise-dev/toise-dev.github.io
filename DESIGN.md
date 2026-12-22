@@ -285,4 +285,5 @@ replay. The card says the agent drew the conclusion.
 - **Don't** add drop shadows to cards; only objects laid on the page get one.
 - **Don't** bring back gradient glows, starfields, VHS effects or glass cards.
 - **Don't** load web fonts or icon packages.
-- **Don't** use em dashes in copy.
+- **Don't** use em dashes in copy. Release post titles
+  are the one exception: "Announcing Toise X.Y.Z — title".
