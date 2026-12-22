@@ -4,6 +4,10 @@ Source of the [toise.dev](https://toise.dev) website.
 
 Static HTML, no build step. Edit `index.html` directly.
 
+Colour tokens live in `assets/tokens.css`, shared by the homepage, the blog and
+the 404. The blog's styles live in `assets/blog.css`: a post carries no inline
+style. `DESIGN.md` says when to use each token.
+
 Served via GitHub Pages, deployed automatically on push to `main`.
 
 ## Publishing a release post

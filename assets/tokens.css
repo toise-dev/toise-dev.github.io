@@ -1,0 +1,21 @@
+/* Colour tokens shared by the homepage, the blog and the 404. See DESIGN.md. */
+:root {
+  --paper: #faf7f2;
+  --paper-alt: #f3eee4;
+  --card-light: #fffdf9;
+  --code-bg: #f1e9dc;
+  --ink: #1a1a1a;
+  --muted: #6b6259;
+  --line: #e6ddd0;
+  --accent: #b8593d;
+  --accent-dark: #9c4631;
+  --link: #a94f35;
+  --night: #0a1024;
+  --night-card: #12141c;
+  --night-border: #2a2d3a;
+  --text-light: #f4efe6;
+  --text-muted: #b9b3c9;
+  --text-dim: #8f89a3;
+  --night-link: #d9825f;
+  --alert: #c93a3f;
+}

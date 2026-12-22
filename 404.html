@@ -7,17 +7,8 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+    <link rel="stylesheet" href="/assets/tokens.css" />
     <style>
-      /* Same "old map" palette as the landing page. */
-      :root {
-        --bg: #faf7f2;
-        --ink: #1a1a1a;
-        --muted: #6b6259;
-        --accent: #b8593d;
-        --accent-dark: #9c4631;
-        --link: #a94f35;
-      }
-
       * {
         box-sizing: border-box;
       }
@@ -28,7 +19,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--bg);
+        background: var(--paper);
         color: var(--ink);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         font-size: 17px;
@@ -67,7 +58,7 @@
         font-weight: 600;
         text-decoration: none;
         background: var(--accent-dark);
-        color: var(--bg);
+        color: var(--paper);
         border: 1px solid var(--accent-dark);
       }
 
