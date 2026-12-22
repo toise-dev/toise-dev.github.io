@@ -10,7 +10,7 @@ The same graph serves inventory and security reviews: when a producer reports in
 
 Toise was initiated and is primarily maintained by Sensor Factory. Current release: 0.33.1 (2026-12-22). Install: `curl -fsSL https://toise.dev/install.sh | sh` (Linux and macOS, amd64 and arm64; verifies the SHA-256).
 
-MCP tools (14): find_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, describe_type, describe_schema, telemetry_keys, group_summary, annotate_entity. All are read-only except annotate_entity.
+MCP tools (16): find_entities, search_entities, get_entity, get_neighbors, find_path, impact_of, entity_history, recent_changes, graph_diff, change_digest, change_counts, describe_type, describe_schema, telemetry_keys, group_summary, annotate_entity. All are read-only except annotate_entity.
 
 For a graph too large to list, `group_summary` (GraphQL `groupSummary`) counts entities and relations per value of one attribute key, such as a site or a namespace, and the relations between groups. Relations carry the identity fingerprint of both ends, so a client joins them to entities whichever replica answers, and `excludeTypes` filters drop types on the server before paging.
 
