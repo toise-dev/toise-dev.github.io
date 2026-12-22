@@ -279,6 +279,11 @@ h1 {
   border: 1px solid var(--muted);
   background: transparent;
 }
+.btn:focus-visible {
+  outline: 2px solid var(--night-link);
+  outline-offset: 2px;
+}
+.btn-replay:focus-visible { outline-color: var(--accent); }
 .btn-replay:hover { background: rgba(0,0,0,0.05); }
 .btn-icon { width: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .btn-icon svg { display: block; }
@@ -351,7 +356,7 @@ h1 {
 .track-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -364,12 +369,12 @@ h1 {
 #chain { width: 100%; height: auto; display: block; }
 #chain .tier, #chain .host { font: 600 13px system-ui, sans-serif; fill: var(--ink); }
 #chain .mono { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4a433d; }
-#chain .mut { font: 11px system-ui, sans-serif; fill: var(--muted); }
+#chain .mut { font: 12px system-ui, sans-serif; fill: var(--muted); }
 #chain .acc, #chain .hot { fill: var(--accent); font-weight: 600; }
 #chain .gone { fill: var(--accent); text-decoration: line-through; }
-#chain .chip { font: 600 10.5px system-ui, sans-serif; fill: #fff; }
-#chain .incwhy { font: 600 11px system-ui, sans-serif; fill: var(--alert); }
-#chain .badge { font: 600 11px system-ui, sans-serif; fill: #fff; }
+#chain .chip { font: 600 11.5px system-ui, sans-serif; fill: #fff; }
+#chain .incwhy { font: 600 12px system-ui, sans-serif; fill: var(--alert); }
+#chain .badge { font: 600 12px system-ui, sans-serif; fill: #fff; }
 #chain .cable { stroke: #9c8f80; stroke-width: 1.6; }
 #chain .dep { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
 #chain .flow { stroke: var(--muted); stroke-width: 1.4; }
@@ -605,6 +610,7 @@ h1 {
 .site-head-nav a:hover {
   color: var(--night-link);
 }
+.site-head-logo:focus-visible,
 .site-head-nav a:focus-visible {
   outline: 2px solid var(--night-link);
   outline-offset: 2px;
@@ -619,9 +625,9 @@ h1 {
   }
 }
 
-/* ---- phones ---- */
-@media (max-width: 699px) {
-  #chain { min-width: 0; } /* viewBox is cropped via JS to the Application + Data tiers */
+/* ---- phones and tablets ---- */
+@media (max-width: 999px) {
+  #chain { min-width: 0; max-width: 440px; margin: 0 auto; } /* viewBox is cropped via JS to the Application + Data tiers */
   #status { min-height: 2.7em; } /* reserve two lines so the layout does not jump */
   .hero .terminal { height: 475px; overflow: hidden; }
   /* the cause card sits below the SVG in static flow instead of overlaying it */
@@ -1011,7 +1017,7 @@ h1 {
     display: flex;
     gap: 24px;
   }
-  .page-rest .footer-links a { color: var(--night-link); }
+  .page-rest .footer-links a { color: var(--night-link); padding: 6px 0; }
   .page-rest .footer-links a:hover { color: var(--text-light); }
 
   /* Responsive */
@@ -2124,7 +2130,7 @@ html.js-reveal .page-rest .pr-faq-grid details p {
       <circle cx="1104" cy="350" r="3" fill="#6b6259"/>
       </g>
       <g class="dim"><polyline points="300,386 300,450 530,450" class="cable" fill="none"/><polyline points="800,386 800,450 670,450" class="cable" fill="none"/>
-      <rect x="530" y="428" width="140" height="44" rx="8" fill="#e9dfcf" stroke="#cbb89e"/><text x="600" y="447" text-anchor="middle" class="host">fw-1</text><text x="600" y="463" text-anchor="middle" class="mut">network.device · firewall</text>
+      <rect x="520" y="428" width="160" height="44" rx="8" fill="#e9dfcf" stroke="#cbb89e"/><text x="600" y="447" text-anchor="middle" class="host">fw-1</text><text x="600" y="463" text-anchor="middle" class="mut">network.device · firewall</text>
       <line x1="600" y1="472" x2="600" y2="506" class="cable" stroke-dasharray="3 4"/><text x="600" y="522" text-anchor="middle" class="mut">Internet uplink · outside the map</text></g>
       </svg>
       <template id="chain-phone"><svg id="chain" viewBox="0 0 360 450" role="img" aria-label="An order application at 14:05, when orders-api raised an alert. Going back fifteen minutes reveals three changes: four hosts with a new os.version between 13:52 and 13:58, the postgres listener on db-1 reported gone at 14:00, and the address 10.0.2.7 moved from db-1 to db-2 at 14:01. Toise lists these changes unranked; the agent, knowing db-2 is a replica, concludes that writes reached a read-only database.">
@@ -2193,9 +2199,9 @@ const btnReplay = document.getElementById('btn-replay');
 const btnPause = document.getElementById('btn-pause');
 const schemaPanel = document.querySelector('.schema-panel');
 
-// Phones get their own vertical drawing of the same story, with the same
+// Phones and tablets get their own vertical drawing of the same story, with the same
 // ids, swapped in for the wide one so the loop below drives either.
-const phoneMq = window.matchMedia('(max-width: 699px)');
+const phoneMq = window.matchMedia('(max-width: 999px)');
 const chainDesktop = chainSvg;
 const chainPhoneTpl = document.getElementById('chain-phone');
 const chainPhone = chainPhoneTpl ? chainPhoneTpl.content.firstElementChild : null;
